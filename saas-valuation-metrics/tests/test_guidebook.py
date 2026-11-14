@@ -423,6 +423,7 @@ def test_pdf_text_stays_clear_of_the_footer():
 def test_final_review_text_fixes(guidebook, sop):
     """T6-120, T6-121, and T6-123."""
     assert "more than any other input" not in guidebook
+    assert "main driver of the multiple" not in guidebook
     assert guidebook.count("more points than any other input except GRR") == 2
     assert "1 years" not in guidebook
     assert "| 300000 or more |" not in guidebook and "| $300,000 or more | 4 |" in guidebook

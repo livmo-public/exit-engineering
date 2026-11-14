@@ -136,5 +136,14 @@ def test_readme_documents_the_drift_check():
 
 def test_readme_headings_are_bare_noun_phrases():
     headings = re.findall(r"^## (.+)$", readme(), flags=re.M)
-    assert "Installation" in headings and "Checks before use" in headings
+    assert "Installation" in headings and "Test status and feedback" in headings
     assert "Install" not in headings and "Before you rely on it" not in headings
+
+
+def test_readme_says_untested_and_asks_for_feedback():
+    text = readme()
+    intro = text.split("\n## ")[0]
+    assert "Status: untested. We are looking for feedback." in intro
+    section = text.split("## Test status and feedback")[1].split("\n## ")[0]
+    assert "untested" in section
+    assert "https://github.com/livmo-public/exit-engineering/issues" in section

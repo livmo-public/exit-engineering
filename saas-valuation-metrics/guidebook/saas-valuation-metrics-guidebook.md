@@ -488,7 +488,7 @@ ARR growth is the rise in ARR over the last 12 months, as a percent. It carries 
 
 #### Why buyers care
 
-Growth is the main driver of the multiple. It shows demand, product fit, and sales execution.
+Buyers pay more for a company that grows. Growth shows demand, product fit, and sales execution.
 
 #### Formula
 

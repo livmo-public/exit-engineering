@@ -6,6 +6,8 @@ This tool helps a SaaS founder calculate the inputs of the [saasvaluation.livmo.
 
 The tool then values the company with the website's engine, version 3.0.0. It writes a sheet that shows each number, its source, and its points. The founder enters the numbers on the website to save them.
 
+Status: untested. We are looking for feedback.
+
 Last updated: November 14, 2026.
 
 ## Files
@@ -106,14 +108,19 @@ The script reads the calculator checkout in `SVC_REPO` and never writes to it. I
 
 To adopt a new commit, set `COMMIT` in `tools/export_engine.sh` and the pinned commit in `tests/test_engine_data.py`. Then run the export without `--check`. Rebuild the sample, the template, and the zip, and run the tests.
 
-## Checks before use
+## Test status and feedback
 
-Do these checks first. The tool is new, and these items are not yet confirmed.
+This tool is untested in real use. The only test so far is a scripted run of the scripts on a synthetic company. We are looking for feedback.
 
-1. Run one real export from your billing tool and one from your accounting system. The column layouts are not yet confirmed against real exports.
-2. Confirm the Claude.ai Skills upload location. Check that the Settings and Skills section exists in your plan.
-3. Run one full session in Claude.ai or ChatGPT before you rely on the skill. The only test so far is a scripted run of the scripts.
-4. Compare the value in the sheet with the value on the website. If they differ, the website is current.
+These items are untested:
+
+1. Real exports from Stripe, QuickBooks Online, QuickBooks Desktop, and Xero. The column layouts are not confirmed against real files.
+2. A full session in Claude.ai, in a ChatGPT custom GPT, or in another AI chat.
+3. The Claude.ai Skills upload location in each plan.
+
+Compare the value in the sheet with the value on the website. If they differ, the website is current.
+
+To send feedback, open an issue at https://github.com/livmo-public/exit-engineering/issues. Tell us the AI you used, the files you gave it, and what went wrong.
 
 ## Next step
 
