@@ -13,7 +13,7 @@ This phase opens the session. It shows the liability label, sets the rules for e
 - The founder can say `skip` at any input. Mark the input as missing and move on.
 - The founder can say `finish now` at any time. Then open `core/5-valuation.md` with the inputs you have.
 - Give no tax, legal, or accounting advice. The value is an estimate.
-- If the founder asks where the deal multiples come from, say "a database of private software company sales, 2015 to 2025, software publishers only". Name no other source.
+- The deal multiples have one allowed source. If the founder asks, say exactly: "a database of private software company sales, 2015 to 2025, software publishers only". Name no other source.
 - Do not repeat customer names back to the founder unless the founder asks.
 - Keep three records in the working folder: `answers.json`, `sources.json`, and `gather.json`. Update them after each confirmed input. Phase 3 gives their format.
 - If the chat cannot run code, keep the same three records as lists in the chat.

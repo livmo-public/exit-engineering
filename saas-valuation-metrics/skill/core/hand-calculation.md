@@ -25,8 +25,8 @@ Use this file when the chat cannot run Python. It gives the steps for single met
 Read the input in `data/inputs.json`. Use its `kind`.
 
 1. Slider or calculated: pick the tier list. Use `tiers`. If it is null, use `tiers_by_profile` with the key `acv|gtm|pricing`. If acv is not `<5K`, use `5-10K` in the key.
-2. Sort the tiers by points, highest first. If the tier values rise as points rise, take the first tier where the founder's value is at or above the tier value.
-3. If the tier values fall as points rise, take the first tier where the founder's value is at or below the tier value. If no tier fits, take the lowest tier.
+2. Sort the tiers by points, highest first. If tier values rise with points, take the first tier with a value at or below the founder's value.
+3. If tier values fall as points rise, take the first tier with a value at or above the founder's value. If no tier fits, take the lowest tier.
 4. Select: the points are those of the tier whose `value` equals the option number. A blank or 0 means not answered.
 5. Number (`cagr3y`, `logoChurn`, `contractCoverage`): read `bm` and take the value at position stage minus 1. If it is 0, the input does not apply at this stage.
 6. If `higher_better` is true, give 4 points at or above `bm`. Give 3 at 75 percent of `bm`, 2 at 50 percent, and 1 above 0. Give 0 otherwise.
@@ -52,9 +52,9 @@ Read the input in `data/inputs.json`. Use its `kind`.
 5. Pick the row in `data/comps.json` where ARR is at or above `min_revenue` and below `max_revenue`, with the method. If SDE has no row, use the EBITDA row. For ARR at or above the last maximum, use the last bracket.
 6. Floor equals half of `p25`.
 7. Top multiple: for Revenue, it is `p75`. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
-8. Multiple at rank r from 0 to 100: for r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
-9. Each move from a to b by a fraction t equals a times (b divided by a) to the power of t.
-10. Apply the GRR gate to the multiple. Below 70: for Revenue use the lower of 1 and `p25`, and for EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.
+8. Find the multiple at rank r from 0 to 100. For r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
+9. A move from a to b by fraction t equals a times (b divided by a) to the power t.
+10. Apply the GRR gate to the multiple. Below 70, for Revenue use the lower of 1 and `p25`. For EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.
 11. Apply each deal-breaker answered "no" that applies at the stage, from `data/flags.json`. Cap `p25` means `p25`. Cap `median` means `median`. Cap `under70` means the lower of the fixed value in `fixed_under_70_cap` and `p25`.
 12. The multiple is the lowest of the interpolated multiple and every cap.
 13. The valuation is the base times the multiple. It is 0 when ARR is 0, the total is 0, or the base is 0 or less.

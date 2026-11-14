@@ -18,7 +18,7 @@ This phase values the company with engine 3.0.0. It shows the value, the range, 
 10. Show every entry of `warnings`.
 11. State the engine version 3.0.0. Say that the website is current if it shows a different value.
 12. If the value is 0, say why. ARR is 0, the total score is 0, or an EBITDA method has a margin of 0 or less.
-13. If many inputs are blank, say that the range is wide because of them. The range runs from 10 percent each way at full coverage to 35 percent each way at 30 percent coverage or less.
+13. If many inputs are blank, say that the range is wide because of them. At full coverage the range is 10 percent each way. At 30 percent coverage or less it is 35 percent each way.
 14. In hand mode, add the label "hand calculation, check on the website" next to the value.
 15. Never call the value an appraisal, a fair market value, or a fairness opinion.
 16. Open `core/6-output.md`.

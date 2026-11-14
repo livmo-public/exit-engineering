@@ -1187,10 +1187,10 @@
       ],
       "where": {
         "stripe": "Billing > Subscriptions > Export. Set the date range to All, the columns to All columns, and the time zone to UTC.",
-        "qbo": "Reports > Standard reports > Sales and customers > Sales by Customer Summary. Display columns by Months. This report shows invoiced sales, so it fits only monthly billing.",
-        "qbd": "Reports > Sales > Sales by Customer Summary. In Customize Report, set the display columns to Month. This report shows invoiced sales, so it fits only monthly billing.",
-        "xero": "Xero has no MRR report. Use the subscription export of your billing tool, or make a generic CSV.",
-        "generic": "A CSV with the columns customer, month, and mrr. One row for each customer for each month. Spread annual plans over 12 months."
+        "qbo": "Reports > Standard reports > Sales and customers > Sales by Customer Summary. Display columns by Months. This report shows invoiced sales, so it fits only monthly billing. Filter it to recurring subscription products only. Leave out setup fees, services, and one-time sales.",
+        "qbd": "Reports > Sales > Sales by Customer Summary. In Customize Report, set the display columns to Month. This report shows invoiced sales, so it fits only monthly billing. Filter it to recurring subscription items only. Leave out setup fees, services, and one-time sales.",
+        "xero": "Xero has no MRR report. Use the subscription export of your billing tool, or make a generic CSV. Include recurring subscription lines only. Leave out setup fees, services, and one-time sales.",
+        "generic": "A CSV with the columns customer, month, and mrr. One row for each customer for each month. Spread annual plans over 12 months. Include recurring subscription lines only. Leave out setup fees, services, and one-time sales."
       }
     },
     {

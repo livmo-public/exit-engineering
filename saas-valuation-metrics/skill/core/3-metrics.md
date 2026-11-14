@@ -77,11 +77,12 @@ The script stops with an error when a file has the wrong shape. Tell the founder
 ## Special inputs
 
 - ARR: Phase 2 collected it. Use the ARR in `profile`. Never replace it with run rate.
+- ARR from a QuickBooks or Xero file: the file must hold recurring subscription lines only. Ask the founder to confirm that it has no setup fees, services, or one-time sales. Do not record ARR before the founder confirms.
 - Customer concentration: the record gives an option number from 1 to 4. Record that number.
 - EBITDA margin: this is adjusted EBITDA. The founder adds back personal costs and one-time costs. The founder does not add back the owner's salary, unless an operator already does the owner's job.
 - Add-backs: ask the founder for each add-back with a label, an amount, and a reason. Never fill an amount yourself. Save them in `addbacks.json` and in `answers.json`.
 - Reported and adjusted EBITDA: show both. Save the reported margin in `values.ebitdaMarginReported`.
-- TTM revenue: the P&L record `ttmRevenue` checks ARR. If ARR is more than 25 percent above TTM revenue, tell the founder that a buyer will ask to reconcile the two.
+- TTM revenue: the P&L record `ttmRevenue` checks ARR. If ARR is more than 25 percent above TTM revenue, tell the founder that a buyer will ask to reconcile.
 - Rule of 40: do not ask. The engine adds growth and EBITDA margin. Show the sum and the points when both are answered. If not, mark it as missing.
 - Years profitable: the P&L needs 24 months or more. If the P&L has fewer, ask for the annual file.
 - ARR per employee: ask for the headcount in full-time equivalents. Pass it with `--fte`.
@@ -97,4 +98,4 @@ If you do not know it, I ask for the file that calculates it. I ask for each fil
 
 Is this right?
 
-You can say `skip` to leave an input out, or `finish now` to see your value with what you gave me.
+Say `skip` to leave an input out. Say `finish now` to see your value with what you gave me.

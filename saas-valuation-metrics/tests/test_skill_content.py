@@ -144,9 +144,35 @@ def test_every_calculable_input_has_hand_steps(guide):
 # ---- style ------------------------------------------------------------------------------------------
 
 def test_sentence_lengths(guide):
+    """Instruction text holds 20 words per sentence. Guide text and the SKILL.md description hold 25."""
     core_text = "\n\n".join(read(CORE / n) for n in CORE_FILES)
-    assert long_sentences(core_text) == []
-    assert [s for s in guide_strings(guide) if long_sentences(s)] == []
+    assert long_sentences(core_text, 20) == []
+    skill = read(SKILL / "SKILL.md")
+    _, front, body = skill.split("---", 2)
+    assert long_sentences(body, 20) == []
+    description = re.search(r"^description:\s*(.+)$", front, flags=re.M).group(1)
+    assert long_sentences(description, 25) == []
+    assert long_sentences(read(SKILL / "gpt-instructions.md"), 20) == []
+    assert long_sentences(read(SKILL / "any-ai-prompt.md"), 20) == []
+    assert [s for s in guide_strings(guide) if long_sentences(s, 25)] == []
+
+
+def test_any_ai_prompt_upload_list_names_every_file_the_scripts_read():
+    prompt = read(SKILL / "any-ai-prompt.md")
+    section = prompt.split("## Files and code")[1].split("\n## ")[0]
+    for path in sorted((SKILL / "data").glob("*.json")) + sorted((SKILL / "scripts").glob("*.py")):
+        assert f"`{path.name}`" in section, path.name
+    for phrase in ("`scripts/`", "`data/`", "`work/`", "sibling"):
+        assert phrase in section, phrase
+
+
+def test_qbo_and_qbd_mrr_where_text_asks_for_recurring_lines_only(guide):
+    mrr = next(f for f in guide["files"] if f["id"] == "mrr")
+    for system in ("qbo", "qbd", "xero", "generic"):
+        text = mrr["where"][system]
+        assert "recurring subscription" in text and "setup fees" in text, system
+    profile = read(CORE / "2-profile.md")
+    assert "Do not record ARR before the founder confirms" in profile
 
 
 def test_no_em_dash(guide):

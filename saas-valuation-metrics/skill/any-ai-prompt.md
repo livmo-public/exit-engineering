@@ -20,10 +20,36 @@ After this text, follow the phases below in order.
 
 A pasted prompt cannot read files. Ask the founder what the chat can do.
 
-- If the chat accepts uploads, ask the founder to upload `guide.json`, `inputs.json`, `ladders.json`, `flags.json`, `comps.json`, and `engine.json` from the `data` folder. Read them when a phase names them.
-- If the chat runs Python, ask the founder to upload the 3 scripts as well: `metrics_from_files.py`, `valuate.py`, and `build_sheet.py`. Use code mode. In code mode, the phases use the paths `scripts/` and `data/`.
+- If the chat accepts uploads, ask the founder to upload the 7 data files below. Read them when a phase names them.
+- If the chat runs Python, ask the founder to upload the 3 scripts below as well. Use code mode.
 - If the chat cannot run Python, use hand mode. Follow the Hand calculation text below.
 - If the chat cannot read the data files, do not invent a benchmark, a score, or a value. Collect the numbers and the sources. Write the Metrics and To gather tables. Tell the founder that the value needs the data files.
+
+Data files:
+
+- `guide.json`
+- `inputs.json`
+- `ladders.json`
+- `flags.json`
+- `comps.json`
+- `engine.json`
+- `export_presets.json`
+
+Scripts:
+
+- `metrics_from_files.py`
+- `valuate.py`
+- `build_sheet.py`
+
+Layout for code mode:
+
+1. Make the folders `scripts/`, `data/`, and `work/`.
+2. Copy each uploaded script into `scripts/`.
+3. Copy each uploaded data file into `data/`.
+4. Copy the founder's files into `work/`.
+5. Run every command from the folder that holds these three folders.
+
+The scripts read `data/` as a sibling of `scripts/`. Do not move them.
 
 ## Rules
 
@@ -45,7 +71,7 @@ This phase opens the session. It shows the liability label, sets the rules for e
 - The founder can say `skip` at any input. Mark the input as missing and move on.
 - The founder can say `finish now` at any time. Then open `core/5-valuation.md` with the inputs you have.
 - Give no tax, legal, or accounting advice. The value is an estimate.
-- If the founder asks where the deal multiples come from, say "a database of private software company sales, 2015 to 2025, software publishers only". Name no other source.
+- The deal multiples have one allowed source. If the founder asks, say exactly: "a database of private software company sales, 2015 to 2025, software publishers only". Name no other source.
 - Do not repeat customer names back to the founder unless the founder asks.
 - Keep three records in the working folder: `answers.json`, `sources.json`, and `gather.json`. Update them after each confirmed input. Phase 3 gives their format.
 - If the chat cannot run code, keep the same three records as lists in the chat.
@@ -82,14 +108,14 @@ This phase collects ARR and 3 profile answers. ARR sets the stage. The stage set
 ## Steps for the model
 
 1. Read the entry for `arr` in `data/guide.json`. Show its `explain` sentences and ask its `question`.
-2. ARR here is contracted ARR. It is the yearly value of the recurring subscriptions that are active on the last day of the last full month.
+2. ARR here is contracted ARR. It is the yearly value of active recurring subscriptions on the last day of the last full month.
 3. Do not accept run rate as ARR. Run rate is revenue of one month times 12, or of one quarter times 4. Setup fees and usage spikes inflate it.
 4. Do not accept cash receipts or invoices as ARR. If the founder gives one of these, explain the difference and ask for the file.
 5. If the founder knows ARR, record it. Ask where it comes from, and record the source.
-6. If the founder does not know ARR, run the file step in `core/3-metrics.md` for `arr`. Use the same steps as for every other input.
+6. If the founder does not know ARR, run the file step in `core/3-metrics.md` for `arr`. Use the same steps as for every other input. If the file comes from QuickBooks or Xero, ask the founder to confirm that it holds recurring subscription lines only. It must not hold setup fees, services, or one-time sales. Do not record ARR before the founder confirms.
 7. State the stage from the ARR bands in Owner text. The website rounds ARR to the nearest $100,000, with a maximum of $50,000,000. Use the rounded value for the stage.
 8. Ask for `acv`, `gtm`, and `pricing`, one at a time. Show the `choices` from `data/guide.json` and record the chosen `value`.
-9. Tell the founder that these 3 answers set the score bands for NRR, new CAC ratio, S&M percent, CAC payback, and expansion ARR.
+9. Tell the founder that these 3 answers set the score bands for 5 inputs. The inputs are NRR, new CAC ratio, S&M percent, CAC payback, and expansion ARR.
 10. If the founder does not know a profile answer, ask for the best guess. Record the source as `estimate`.
 11. Save `profile` in `answers.json`: `{"arr": 1200000, "acv": "10-25K", "gtm": "sales-led", "pricing": "subscription"}`.
 12. Open `core/3-metrics.md`.
@@ -189,11 +215,12 @@ The script stops with an error when a file has the wrong shape. Tell the founder
 ## Special inputs
 
 - ARR: Phase 2 collected it. Use the ARR in `profile`. Never replace it with run rate.
+- ARR from a QuickBooks or Xero file: the file must hold recurring subscription lines only. Ask the founder to confirm that it has no setup fees, services, or one-time sales. Do not record ARR before the founder confirms.
 - Customer concentration: the record gives an option number from 1 to 4. Record that number.
 - EBITDA margin: this is adjusted EBITDA. The founder adds back personal costs and one-time costs. The founder does not add back the owner's salary, unless an operator already does the owner's job.
 - Add-backs: ask the founder for each add-back with a label, an amount, and a reason. Never fill an amount yourself. Save them in `addbacks.json` and in `answers.json`.
 - Reported and adjusted EBITDA: show both. Save the reported margin in `values.ebitdaMarginReported`.
-- TTM revenue: the P&L record `ttmRevenue` checks ARR. If ARR is more than 25 percent above TTM revenue, tell the founder that a buyer will ask to reconcile the two.
+- TTM revenue: the P&L record `ttmRevenue` checks ARR. If ARR is more than 25 percent above TTM revenue, tell the founder that a buyer will ask to reconcile.
 - Rule of 40: do not ask. The engine adds growth and EBITDA margin. Show the sum and the points when both are answered. If not, mark it as missing.
 - Years profitable: the P&L needs 24 months or more. If the P&L has fewer, ask for the annual file.
 - ARR per employee: ask for the headcount in full-time equivalents. Pass it with `--fte`.
@@ -209,7 +236,7 @@ If you do not know it, I ask for the file that calculates it. I ask for each fil
 
 Is this right?
 
-You can say `skip` to leave an input out, or `finish now` to see your value with what you gave me.
+Say `skip` to leave an input out. Say `finish now` to see your value with what you gave me.
 
 # Checkpoint
 
@@ -259,7 +286,7 @@ This phase values the company with engine 3.0.0. It shows the value, the range, 
 10. Show every entry of `warnings`.
 11. State the engine version 3.0.0. Say that the website is current if it shows a different value.
 12. If the value is 0, say why. ARR is 0, the total score is 0, or an EBITDA method has a margin of 0 or less.
-13. If many inputs are blank, say that the range is wide because of them. The range runs from 10 percent each way at full coverage to 35 percent each way at 30 percent coverage or less.
+13. If many inputs are blank, say that the range is wide because of them. At full coverage the range is 10 percent each way. At 30 percent coverage or less it is 35 percent each way.
 14. In hand mode, add the label "hand calculation, check on the website" next to the value.
 15. Never call the value an appraisal, a fair market value, or a fairness opinion.
 16. Open `core/6-output.md`.
@@ -341,8 +368,8 @@ Use this file when the chat cannot run Python. It gives the steps for single met
 Read the input in `data/inputs.json`. Use its `kind`.
 
 1. Slider or calculated: pick the tier list. Use `tiers`. If it is null, use `tiers_by_profile` with the key `acv|gtm|pricing`. If acv is not `<5K`, use `5-10K` in the key.
-2. Sort the tiers by points, highest first. If the tier values rise as points rise, take the first tier where the founder's value is at or above the tier value.
-3. If the tier values fall as points rise, take the first tier where the founder's value is at or below the tier value. If no tier fits, take the lowest tier.
+2. Sort the tiers by points, highest first. If tier values rise with points, take the first tier with a value at or below the founder's value.
+3. If tier values fall as points rise, take the first tier with a value at or above the founder's value. If no tier fits, take the lowest tier.
 4. Select: the points are those of the tier whose `value` equals the option number. A blank or 0 means not answered.
 5. Number (`cagr3y`, `logoChurn`, `contractCoverage`): read `bm` and take the value at position stage minus 1. If it is 0, the input does not apply at this stage.
 6. If `higher_better` is true, give 4 points at or above `bm`. Give 3 at 75 percent of `bm`, 2 at 50 percent, and 1 above 0. Give 0 otherwise.
@@ -368,9 +395,9 @@ Read the input in `data/inputs.json`. Use its `kind`.
 5. Pick the row in `data/comps.json` where ARR is at or above `min_revenue` and below `max_revenue`, with the method. If SDE has no row, use the EBITDA row. For ARR at or above the last maximum, use the last bracket.
 6. Floor equals half of `p25`.
 7. Top multiple: for Revenue, it is `p75`. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
-8. Multiple at rank r from 0 to 100: for r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
-9. Each move from a to b by a fraction t equals a times (b divided by a) to the power of t.
-10. Apply the GRR gate to the multiple. Below 70: for Revenue use the lower of 1 and `p25`, and for EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.
+8. Find the multiple at rank r from 0 to 100. For r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
+9. A move from a to b by fraction t equals a times (b divided by a) to the power t.
+10. Apply the GRR gate to the multiple. Below 70, for Revenue use the lower of 1 and `p25`. For EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.
 11. Apply each deal-breaker answered "no" that applies at the stage, from `data/flags.json`. Cap `p25` means `p25`. Cap `median` means `median`. Cap `under70` means the lower of the fixed value in `fixed_under_70_cap` and `p25`.
 12. The multiple is the lowest of the interpolated multiple and every cap.
 13. The valuation is the base times the multiple. It is 0 when ARR is 0, the total is 0, or the base is 0 or less.

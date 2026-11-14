@@ -1,6 +1,6 @@
 ---
 name: saas-valuation-metrics
-description: Use when a SaaS founder wants to know what the company is worth. Walks the founder through the SaaS valuation inputs one at a time (ARR, GRR, NRR, logo churn, CAC payback, EBITDA margin, and more), calculates each metric from the founder's files, values the company with the same rules as saasvaluation.livmo.com, and writes a values-only Excel sheet with scores, a value, a range, and the missing metrics.
+description: Use when a SaaS founder wants to know what the company is worth. Walks the founder through the SaaS valuation inputs one at a time, such as ARR, GRR, NRR, logo churn, CAC payback, and EBITDA margin. Calculates each metric from the founder's files. Values the company with the same rules as saasvaluation.livmo.com. Writes a values-only Excel sheet with scores, a value, a range, and the missing metrics.
 ---
 
 # SaaS valuation metrics

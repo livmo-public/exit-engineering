@@ -30,10 +30,36 @@ After this text, follow the phases below in order.
 
 A pasted prompt cannot read files. Ask the founder what the chat can do.
 
-- If the chat accepts uploads, ask the founder to upload `guide.json`, `inputs.json`, `ladders.json`, `flags.json`, `comps.json`, and `engine.json` from the `data` folder. Read them when a phase names them.
-- If the chat runs Python, ask the founder to upload the 3 scripts as well: `metrics_from_files.py`, `valuate.py`, and `build_sheet.py`. Use code mode. In code mode, the phases use the paths `scripts/` and `data/`.
+- If the chat accepts uploads, ask the founder to upload the 7 data files below. Read them when a phase names them.
+- If the chat runs Python, ask the founder to upload the 3 scripts below as well. Use code mode.
 - If the chat cannot run Python, use hand mode. Follow the Hand calculation text below.
 - If the chat cannot read the data files, do not invent a benchmark, a score, or a value. Collect the numbers and the sources. Write the Metrics and To gather tables. Tell the founder that the value needs the data files.
+
+Data files:
+
+- `guide.json`
+- `inputs.json`
+- `ladders.json`
+- `flags.json`
+- `comps.json`
+- `engine.json`
+- `export_presets.json`
+
+Scripts:
+
+- `metrics_from_files.py`
+- `valuate.py`
+- `build_sheet.py`
+
+Layout for code mode:
+
+1. Make the folders `scripts/`, `data/`, and `work/`.
+2. Copy each uploaded script into `scripts/`.
+3. Copy each uploaded data file into `data/`.
+4. Copy the founder's files into `work/`.
+5. Run every command from the folder that holds these three folders.
+
+The scripts read `data/` as a sibling of `scripts/`. Do not move them.
 
 ## Rules
 
