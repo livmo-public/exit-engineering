@@ -129,6 +129,9 @@ def test_readme_documents_the_drift_check():
     section = text.split("\n## Drift check\n")[1].split("\n## ")[0]
     assert "bash tools/export_engine.sh --check --commit origin/main" in section
     assert "afb696d" in section
+    assert "`source_commit` line alone means that the rules did not change" in section
+    assert "set `COMMIT` in `tools/export_engine.sh` and the pinned commit in `tests/test_engine_data.py`" in section
+    assert "git fetch" in section
 
 
 def test_readme_headings_are_bare_noun_phrases():

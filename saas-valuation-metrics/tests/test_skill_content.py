@@ -312,8 +312,11 @@ def test_points_step_reuses_the_stated_benchmark():
 
 
 def test_output_check_compares_the_unrounded_value():
-    step = next(l for l in read(CORE / "6-output.md").splitlines() if l.startswith("5. "))
-    assert "unrounded" in step and "the value you showed" not in step
+    """The Summary cell is the valuation rounded to the whole dollar, not the $1,000 value shown in chat."""
+    lines = read(CORE / "6-output.md").splitlines()
+    step = next(l for l in lines if l.startswith("5. "))
+    assert "`valuation` in `result.json`, rounded to the whole dollar" in step
+    assert "Do not compare it with the value you showed" in next(l for l in lines if l.startswith("6. "))
 
 
 def test_hand_calculation_names_the_sde_top_multiple():

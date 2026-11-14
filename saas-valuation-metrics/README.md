@@ -98,7 +98,13 @@ The engine copy follows calculator commit `afb696d`. A maintainer checks for a c
 bash tools/export_engine.sh --check --commit origin/main
 ```
 
-The script reads the calculator checkout in `SVC_REPO` and never writes to it. Exit code 0 means no drift. Exit code 1 prints the differences. Then run the export again without `--check`, rebuild the sample, the template, and the zip, and run the tests.
+The script reads the calculator checkout in `SVC_REPO` and never writes to it. It does not fetch, so run `git fetch` in the checkout first.
+
+- Exit code 0 means no drift.
+- Exit code 1 prints the differences. A difference in the `source_commit` line alone means that the rules did not change.
+- If other lines differ, review the change before you adopt it.
+
+To adopt a new commit, set `COMMIT` in `tools/export_engine.sh` and the pinned commit in `tests/test_engine_data.py`. Then run the export without `--check`. Rebuild the sample, the template, and the zip, and run the tests.
 
 ## Checks before use
 
