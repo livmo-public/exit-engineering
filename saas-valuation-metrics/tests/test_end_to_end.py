@@ -10,6 +10,7 @@ import make_sample
 import package_skill
 import valuate
 
+CRLF, LF = bytes([13, 10]), bytes([10])
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / "examples" / "sample-saas-co"
 SAMPLE_FILES = ("mrr-by-customer.csv", "pnl.csv", "customers.csv", "addbacks.json", "answers-questions.json",
@@ -74,9 +75,7 @@ def test_committed_files_match_the_generator(tmp_path):
     make_sample.write_files(tmp_path)
     for name in ("mrr-by-customer.csv", "pnl.csv", "customers.csv", "addbacks.json"):
         # git may check text files out with CRLF endings, so compare with LF endings
-        assert (tmp_path / name).read_bytes() == (SAMPLE / name).read_bytes().replace(b"
-", b"
-"), name
+        assert (tmp_path / name).read_bytes() == (SAMPLE / name).read_bytes().replace(CRLF, LF), name
 
 
 def test_committed_sheet_matches_the_files(tmp_path):
