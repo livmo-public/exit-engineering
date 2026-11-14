@@ -88,8 +88,15 @@ def num(v):
 
 
 def js_round(x: float) -> int:
-    """JavaScript Math.round: halves round up."""
-    return math.floor(x + 0.5)
+    """JavaScript Math.round: halves round toward +infinity, computed without the x + 0.5 float error."""
+    f = math.floor(x)
+    return f + 1 if x - f >= 0.5 else f
+
+
+def js_to_fixed(x: float, decimals: int) -> str:
+    """JavaScript Number.prototype.toFixed: rounds the exact binary value, a tie goes away from zero."""
+    q = Decimal(1).scaleb(-decimals)
+    return str(Decimal(x).quantize(q, rounding=ROUND_HALF_UP))
 
 
 def fmt_num(v) -> str:
@@ -636,8 +643,11 @@ def _need_number(key: str, value) -> float:
 
 
 def _snap(value: float, step: float, lo: float, hi: float):
-    snapped = round(js_round(value / step) * step, 10)
-    return _clean(max(lo, min(hi, snapped)))
+    """The website's snapToStep(clampToRange(v, min, max), min, step) in lib/livmo/format.ts."""
+    clamped = min(hi, max(lo, value))
+    snapped = lo + js_round((clamped - lo) / step) * step
+    decimals = len((fmt_num(step).split(".") + [""])[1])
+    return _clean(float(js_to_fixed(snapped, decimals)))
 
 
 def _impossible(item: dict, n: float) -> bool:

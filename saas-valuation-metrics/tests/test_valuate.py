@@ -202,3 +202,59 @@ def test_concerns_carry_why_and_fix(engine):
     r = valuate(_answers(_case("lumen-ai")), engine)
     gaps = [c for c in r["concerns"] if c["kind"] == "gap"]
     assert gaps and all(c["why"] and c["fix"] for c in gaps)
+
+
+def test_snap_matches_website_on_ties(engine):
+    for key, given, recorded in (("ltvCacRatio", 1.95, 1.9), ("newCacRatio", 0.85, 0.8)):
+        a = _answers(_case("pocket-ledger"))
+        a["values"] = {**a["values"], key: given}
+        assert prepare(a, engine).entered[key] == recorded, key
+
+
+def _web_to_fixed(x, decimals):
+    """Number.prototype.toFixed written from the spec: n/10^f - x closest to zero, a tie takes the larger n."""
+    from fractions import Fraction
+    neg = x < 0
+    exact = abs(Fraction(x))
+    scale = 10 ** decimals
+    n = int(exact * scale)
+    if exact * scale - n >= Fraction(1, 2):
+        n += 1
+    return (-1 if neg else 1) * Fraction(n, scale)
+
+
+def _web_snap(v, lo, hi, step):
+    """snapToStep(clampToRange(v, min, max), min, step) from lib/livmo/format.ts."""
+    import math
+    c = min(hi, max(lo, v))
+    t = (c - lo) / step
+    rounded = math.floor(t) + (1 if t - math.floor(t) >= 0.5 else 0)  # Math.round
+    snapped = lo + rounded * step
+    text = repr(float(step))
+    decimals = len(text.split(".")[1]) if text.split(".")[1] != "0" else 0
+    return float(_web_to_fixed(snapped, decimals))
+
+
+def test_snap_sweep_matches_website_formula(engine):
+    checked = 0
+    base = {"profile": _case("pocket-ledger")["profile"], "flags": {}}
+    for item in engine.inputs["inputs"]:
+        if item["kind"] not in ("slider", "number"):
+            continue
+        lo, hi, step = item["min"], item["max"], item["step"]
+        if item["kind"] == "slider" and item["key"] == "ruleOf40":
+            continue
+        # 0.01 grid across the range. A range over 200 points wide uses a coarser multiple of 0.01
+        # so the sweep stays under 20,000 values per input.
+        stride = max(1, -(-int(round((hi - lo) * 100)) // 20000))
+        k = 0
+        while True:
+            v = round(lo + k * stride / 100, 2)
+            if v > hi:
+                break
+            k += 1
+            a = {**base, "values": {item["key"]: v}}
+            got = prepare(a, engine).entered[item["key"]]
+            assert got == _web_snap(v, lo, hi, step), (item["key"], v, got)
+            checked += 1
+    assert checked > 10000
