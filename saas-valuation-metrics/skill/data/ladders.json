@@ -1,0 +1,220 @@
+[
+  {
+    "key": "financialQuality",
+    "label": "Financial readiness",
+    "weight": 3,
+    "items": "F1 F2 F3 F4 F5 F6 F9 F10 F11 F12",
+    "rungs": [
+      "Informal records",
+      "Cash-basis books closed quarterly",
+      "Accrual books, SaaS chart of accounts, revenue recognized over the term",
+      "Monthly close in 30 days, billing reconciles to P&L, CPA-reviewed, 2 to 3 years history",
+      "Live dashboard, budget within 10%, 3 years history",
+      "Sell-side QoE in the last 12 months or audited"
+    ],
+    "required": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "why": "Buyers model future cash flow from closed, consistent books. A gap between your metrics pack and your financials signals weak controls.",
+    "fix": "Close the books on a fixed schedule, move to accrual by $500K ARR, reconcile billing ARR to recognized revenue every quarter."
+  },
+  {
+    "key": "managementTeam",
+    "label": "Management depth",
+    "weight": 3,
+    "items": "O3 O5 O6 O7",
+    "rungs": [
+      "Founder closes every deal and runs every function",
+      "A second person closes deals; key employees on agreements",
+      "A sales lead owns the pipeline; retention plan for key staff",
+      "A GM or COO has run operations for 6+ months",
+      "Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals"
+    ],
+    "required": [
+      1,
+      1,
+      3,
+      4,
+      4
+    ],
+    "why": "Founder-led sales is the first thing buyers test. Revenue that depends on you is revenue they discount.",
+    "fix": "Hire or promote a second closer, then a sales lead, then a GM, and put key people on agreements with a retention bonus that vests after close."
+  },
+  {
+    "key": "ownerDependence",
+    "label": "Founder independence",
+    "weight": 3,
+    "items": "O1",
+    "rungs": [
+      "Revenue or service drops if the founder is away a week",
+      "The founder can leave for 2 weeks",
+      "1 month",
+      "3 months",
+      "The business runs without the founder"
+    ],
+    "required": [
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "why": "Buyers price the business they can run without you. Every function that needs the founder is a discount or an earn-out.",
+    "fix": "Take a planned absence and fix what broke. Repeat until a month away changes nothing."
+  },
+  {
+    "key": "operatingSystem",
+    "label": "Operating system",
+    "weight": 1,
+    "items": "O4 O8 O9",
+    "rungs": [
+      "No written roles or processes",
+      "Every role has a written description",
+      "SOPs for every recurring process; org chart current within 90 days",
+      "Hiring and 30-day onboarding documented per role"
+    ],
+    "required": [
+      1,
+      2,
+      3,
+      3,
+      3
+    ],
+    "why": "Documentation is how a buyer takes over operations without you.",
+    "fix": "Write one SOP per recurring process, draw the org chart, and document the hiring steps."
+  },
+  {
+    "key": "engineeringMaturity",
+    "label": "Engineering maturity",
+    "weight": 2,
+    "items": "O2 P2 P3 P4 P6 P7",
+    "rungs": [
+      "One person can deploy; no automated tests",
+      "Version control, deploy script, 2+ people with production access and a runbook",
+      "CI/CD; architecture doc and runbooks; license inventory with no copyleft",
+      "Tests on critical paths; uptime 99.9%+ tracked; 12-month roadmap",
+      "Uptime 99.95%+; a new engineer deploys within a week"
+    ],
+    "required": [
+      1,
+      2,
+      3,
+      3,
+      4
+    ],
+    "why": "Technical diligence starts with the repo. A single engineer who holds the system is a key-person risk buyers price in.",
+    "fix": "Cross-train a second engineer, set up CI/CD, write the architecture doc, run a license scan."
+  },
+  {
+    "key": "securityPosture",
+    "label": "Security posture",
+    "weight": 2,
+    "items": "P5",
+    "rungs": [
+      "No formal controls",
+      "MFA, tested backups, access control",
+      "Written security policy and annual penetration test",
+      "SOC 2 Type II"
+    ],
+    "required": [
+      1,
+      1,
+      2,
+      3,
+      3
+    ],
+    "why": "Enterprise buyers verify security before the LOI. Gaps become indemnity items.",
+    "fix": "Turn on MFA and backups now, write the policy, book a pen test, then start the SOC 2 clock 12 months before a sale."
+  },
+  {
+    "key": "customerOperations",
+    "label": "Customer operations",
+    "weight": 2,
+    "items": "C2 C4 C5 C6 C7",
+    "rungs": [
+      "Customer list in a spreadsheet",
+      "One system holds every customer with MRR, start date, plan, contract",
+      "Onboarding documented, under 5 founder hours per customer",
+      "Named support owner who is not the founder; response time tracked; annual NPS",
+      "CS lead with renewal and expansion targets; quarterly NPS 40+"
+    ],
+    "required": [
+      2,
+      3,
+      3,
+      4,
+      4
+    ],
+    "why": "Support is where founder dependence shows up first. Satisfaction data predicts retention before churn shows in the numbers.",
+    "fix": "Make billing or CRM the single customer source, write the onboarding checklist, appoint a support owner, run an annual NPS."
+  },
+  {
+    "key": "revenueOperations",
+    "label": "Revenue operations",
+    "weight": 1,
+    "items": "R6 R8 R10 U6",
+    "rungs": [
+      "Flat pricing, no dunning",
+      "Automated failed-payment recovery",
+      "2+ pricing tiers or a usage path",
+      "Cohort retention by month with 24 months history; CAC by channel"
+    ],
+    "required": [
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "why": "Flat pricing caps NRR at 100%. Blended churn hides cohort decay. Buyers want to know which channels work.",
+    "fix": "Turn on dunning, add a tier or usage meter, build a monthly cohort table from billing data."
+  },
+  {
+    "key": "marketIntelligence",
+    "label": "Market intelligence",
+    "weight": 1,
+    "items": "M1 M3 M4 M5",
+    "rungs": [
+      "No written customer profile",
+      "ICP written; 70%+ of new customers match",
+      "Market growth cited from a third-party source",
+      "Competitor map with 12 months of win rate",
+      "Last 10 acquisitions in the category tracked"
+    ],
+    "required": [
+      1,
+      1,
+      3,
+      4,
+      4
+    ],
+    "why": "A clear ICP lets a buyer judge the market and the growth plan. Buyer activity in your category sets the comparable multiples.",
+    "fix": "Write a 1-page ICP, cite a market growth source, keep a competitor map with win rate."
+  },
+  {
+    "key": "legalReadiness",
+    "label": "Legal readiness",
+    "weight": 2,
+    "items": "L1 L3 L4 L6 L7 L8",
+    "rungs": [
+      "Informal",
+      "Corporation or LLC; clean cap table; founder agreements and customer terms current",
+      "Trademark registered; all domains in a company account",
+      "Top 10 vendor contracts assignable; compliance map with no open gaps",
+      "Data inventory current within 12 months"
+    ],
+    "required": [
+      1,
+      2,
+      4,
+      4,
+      4
+    ],
+    "why": "Buyers buy a legal entity. Ownership, brand assets, and vendor terms must transfer cleanly or they become escrow items.",
+    "fix": "Confirm the cap table with counsel, register the mark, review the top 10 vendor contracts for change-of-control clauses."
+  }
+]

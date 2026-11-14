@@ -1,0 +1,6309 @@
+{
+  "engine_version": "3.0.0",
+  "source_commit": "afb696d",
+  "profile": [
+    {
+      "key": "arr",
+      "label": "Total Revenue (ARR)",
+      "min": 0,
+      "max": 50000000,
+      "step": 100000
+    },
+    {
+      "key": "acv",
+      "label": "Average contract value",
+      "options": [
+        {
+          "label": "< $5K",
+          "value": "<5K"
+        },
+        {
+          "label": "$5K - $10K",
+          "value": "5-10K"
+        },
+        {
+          "label": "$10K - $25K",
+          "value": "10-25K"
+        },
+        {
+          "label": "$25K - $50K",
+          "value": "25-50K"
+        },
+        {
+          "label": "> $50K",
+          "value": ">50K"
+        }
+      ]
+    },
+    {
+      "key": "gtm",
+      "label": "Go-to-market motion",
+      "options": [
+        {
+          "label": "Sales-led",
+          "value": "sales-led"
+        },
+        {
+          "label": "Product-led",
+          "value": "product-led"
+        },
+        {
+          "label": "Marketing-led",
+          "value": "marketing-led"
+        }
+      ]
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing model",
+      "options": [
+        {
+          "label": "Subscription",
+          "value": "subscription"
+        },
+        {
+          "label": "Usage-based",
+          "value": "usage"
+        },
+        {
+          "label": "Hybrid",
+          "value": "hybrid"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "key": "growthRate",
+      "label": "ARR Growth Rate (YoY)",
+      "kind": "slider",
+      "section": "growth",
+      "weight": 3,
+      "min": -20,
+      "max": 250,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 40,
+          "points": 5
+        },
+        {
+          "label": "Solid",
+          "value": 25,
+          "points": 4
+        },
+        {
+          "label": "Moderate",
+          "value": 10,
+          "points": 3
+        },
+        {
+          "label": "Stagnant",
+          "value": 0,
+          "points": 2
+        },
+        {
+          "label": "Declining",
+          "value": -100,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "grr",
+      "label": "Gross Revenue Retention (GRR) - Annual %",
+      "kind": "slider",
+      "section": "growth",
+      "weight": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 95,
+          "points": 4
+        },
+        {
+          "label": "Strong",
+          "value": 90,
+          "points": 3
+        },
+        {
+          "label": "Acceptable",
+          "value": 80,
+          "points": 2
+        },
+        {
+          "label": "Concerning",
+          "value": 70,
+          "points": 1
+        },
+        {
+          "label": "Critical",
+          "value": 0,
+          "points": 0
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "nrr",
+      "label": "Net Revenue Retention (NRR) - Annual %",
+      "kind": "slider",
+      "section": "growth",
+      "weight": 3,
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": {
+        "<5K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "<5K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "5-10K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "10-25K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        "25-50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 110,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 90,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 125,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 110,
+            "points": 3
+          },
+          {
+            "label": "Healthy",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ],
+        ">50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 115,
+            "points": 4
+          },
+          {
+            "label": "Healthy",
+            "value": 105,
+            "points": 3
+          },
+          {
+            "label": "Stable",
+            "value": 100,
+            "points": 2
+          },
+          {
+            "label": "Shrinking",
+            "value": 80,
+            "points": 1
+          },
+          {
+            "label": "Critical",
+            "value": 0,
+            "points": 0
+          }
+        ]
+      }
+    },
+    {
+      "key": "ltvCacRatio",
+      "label": "LTV:CAC Ratio",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 3,
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "unit": null,
+      "options": null,
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "value": 5,
+          "points": 4
+        },
+        {
+          "label": "Efficient",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Borderline",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Unsustainable",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "newCacRatio",
+      "label": "New Customer CAC Ratio",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 2,
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": {
+        "<5K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 0.8,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.2,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 1.5,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 1,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 1.5,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 2,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "salesMarketingPercent",
+      "label": "S&M % of Revenue",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 2,
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": {
+        "<5K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 50,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 60,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 25,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 45,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 35,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 45,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 55,
+            "points": 2
+          },
+          {
+            "label": "High",
+            "value": 100,
+            "points": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "grossMargin",
+      "label": "Gross Margin",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 2,
+      "min": 5,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 80,
+          "points": 4
+        },
+        {
+          "label": "Good",
+          "value": 70,
+          "points": 3
+        },
+        {
+          "label": "Average",
+          "value": 60,
+          "points": 2
+        },
+        {
+          "label": "Low",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "ebitdaMargin",
+      "label": "EBITDA Margin (Annual %)",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 2,
+      "min": -30,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 20,
+          "points": 4
+        },
+        {
+          "label": "Good",
+          "value": 10,
+          "points": 3
+        },
+        {
+          "label": "Breakeven",
+          "value": 0,
+          "points": 2
+        },
+        {
+          "label": "Burning Cash",
+          "value": -100,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "yearsProfitable",
+      "label": "Consecutive years profitable (EBITDA above 0)",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 3,
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": " years",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Proven",
+          "value": 3,
+          "points": 4
+        },
+        {
+          "label": "Established",
+          "value": 2,
+          "points": 3
+        },
+        {
+          "label": "Emerging",
+          "value": 1,
+          "points": 2
+        },
+        {
+          "label": "Not yet profitable",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "ruleOf40",
+      "label": "Rule of 40 (Calculated)",
+      "kind": "calculated",
+      "section": "profit",
+      "weight": 3,
+      "min": -30,
+      "max": 300,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 40,
+          "points": 4
+        },
+        {
+          "label": "Solid",
+          "value": 30,
+          "points": 3
+        },
+        {
+          "label": "Acceptable",
+          "value": 20,
+          "points": 2
+        },
+        {
+          "label": "Needs Improvement",
+          "value": -100,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "cacPaybackPeriod",
+      "label": "CAC Payback Period",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 2,
+      "min": 3,
+      "max": 36,
+      "step": 1,
+      "unit": " months",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": {
+        "<5K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 6,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 9,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 12,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 12,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 18,
+            "points": 3
+          },
+          {
+            "label": "Acceptable",
+            "value": 24,
+            "points": 2
+          },
+          {
+            "label": "Inefficient",
+            "value": 100,
+            "points": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "expansionArrPercent",
+      "label": "Expansion ARR %",
+      "kind": "slider",
+      "section": "growth",
+      "weight": 2,
+      "min": 5,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": {
+        "<5K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "<5K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "5-10K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "10-25K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        "25-50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|sales-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|product-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|subscription": [
+          {
+            "label": "Excellent",
+            "value": 30,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 20,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 10,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|usage": [
+          {
+            "label": "Excellent",
+            "value": 50,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 35,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ],
+        ">50K|marketing-led|hybrid": [
+          {
+            "label": "Excellent",
+            "value": 40,
+            "points": 4
+          },
+          {
+            "label": "Good",
+            "value": 30,
+            "points": 3
+          },
+          {
+            "label": "Average",
+            "value": 20,
+            "points": 2
+          },
+          {
+            "label": "Low",
+            "value": 0,
+            "points": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "arrPerEmployee",
+      "label": "ARR per Employee",
+      "kind": "slider",
+      "section": "profit",
+      "weight": 1,
+      "min": 50000,
+      "max": 2000000,
+      "step": 10000,
+      "unit": null,
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 300000,
+          "points": 4
+        },
+        {
+          "label": "Good",
+          "value": 200000,
+          "points": 3
+        },
+        {
+          "label": "Average",
+          "value": 150000,
+          "points": 2
+        },
+        {
+          "label": "Low",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "companyAge",
+      "label": "Company Age",
+      "kind": "slider",
+      "section": "company",
+      "weight": 3,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": " years",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Mature",
+          "value": 7,
+          "points": 4
+        },
+        {
+          "label": "Established",
+          "value": 5,
+          "points": 3
+        },
+        {
+          "label": "Growing",
+          "value": 3,
+          "points": 2
+        },
+        {
+          "label": "Early Stage",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "recurringRevenuePercent",
+      "label": "Recurring Revenue %",
+      "kind": "slider",
+      "section": "company",
+      "weight": 3,
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": [
+        {
+          "label": "Excellent",
+          "value": 95,
+          "points": 4
+        },
+        {
+          "label": "Strong",
+          "value": 90,
+          "points": 3
+        },
+        {
+          "label": "Good",
+          "value": 80,
+          "points": 2
+        },
+        {
+          "label": "Concerning",
+          "value": 0,
+          "points": 1
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "customerConcentration",
+      "label": "Customer Concentration",
+      "kind": "select",
+      "section": "company",
+      "weight": 2,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "High Risk (>30% from top customer)",
+          "value": 1
+        },
+        {
+          "label": "Moderate Risk (20-30%)",
+          "value": 2
+        },
+        {
+          "label": "Diversified (10-20%)",
+          "value": 3
+        },
+        {
+          "label": "Well Diversified (<10%)",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "deliveryModel",
+      "label": "Delivery Model",
+      "kind": "select",
+      "section": "product",
+      "weight": 2,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "High-Touch / Custom",
+          "value": 1
+        },
+        {
+          "label": "Hybrid Model",
+          "value": 2
+        },
+        {
+          "label": "Self-Service",
+          "value": 3
+        },
+        {
+          "label": "Fully Automated",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "productDifferentiation",
+      "label": "Product Differentiation",
+      "kind": "select",
+      "section": "product",
+      "weight": 3,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Commodity / Me-Too",
+          "value": 1
+        },
+        {
+          "label": "Some Unique Features",
+          "value": 2
+        },
+        {
+          "label": "Clear Differentiation",
+          "value": 3
+        },
+        {
+          "label": "Category Leader / Moat",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "technologyPlatform",
+      "label": "Technology Platform",
+      "kind": "select",
+      "section": "product",
+      "weight": 3,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Outdated & Fragile (Legacy)",
+          "value": 1
+        },
+        {
+          "label": "Functional but Clunky",
+          "value": 2
+        },
+        {
+          "label": "Modern & Stable",
+          "value": 3
+        },
+        {
+          "label": "Scalable & Extensible (APIs)",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "marketGrowth",
+      "label": "Market Growth",
+      "kind": "select",
+      "section": "product",
+      "weight": 2,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Stagnant / Declining",
+          "value": 1
+        },
+        {
+          "label": "Modest (5-10%)",
+          "value": 2
+        },
+        {
+          "label": "Healthy (10-15%)",
+          "value": 3
+        },
+        {
+          "label": "Strong (>15%)",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "marketAttractiveness",
+      "label": "Market Attractiveness",
+      "kind": "select",
+      "section": "product",
+      "weight": 1,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Challenging",
+          "value": 1
+        },
+        {
+          "label": "Moderate",
+          "value": 2
+        },
+        {
+          "label": "Attractive",
+          "value": 3
+        },
+        {
+          "label": "Highly Attractive",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "totalAddressableMarket",
+      "label": "Total Addressable Market (TAM)",
+      "kind": "select",
+      "section": "product",
+      "weight": 1,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Narrow (<$100M)",
+          "value": 1
+        },
+        {
+          "label": "Modest ($100-200M)",
+          "value": 2
+        },
+        {
+          "label": "Well-Defined ($200-500M)",
+          "value": 3
+        },
+        {
+          "label": "Large (>$500M)",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "marketPosition",
+      "label": "Market Position",
+      "kind": "select",
+      "section": "product",
+      "weight": 1,
+      "min": null,
+      "max": null,
+      "step": null,
+      "unit": null,
+      "options": [
+        {
+          "label": "Weak / Unclear",
+          "value": 1
+        },
+        {
+          "label": "Competitive Player",
+          "value": 2
+        },
+        {
+          "label": "Established Leader",
+          "value": 3
+        },
+        {
+          "label": "Dominant / Preferred",
+          "value": 4
+        }
+      ],
+      "tiers": [
+        {
+          "label": "Poor",
+          "value": 1,
+          "points": 1
+        },
+        {
+          "label": "Average",
+          "value": 2,
+          "points": 2
+        },
+        {
+          "label": "Good",
+          "value": 3,
+          "points": 3
+        },
+        {
+          "label": "Excellent",
+          "value": 4,
+          "points": 4
+        }
+      ],
+      "tiers_by_profile": null
+    },
+    {
+      "key": "financialQuality",
+      "label": "Financial readiness",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 3,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "managementTeam",
+      "label": "Management depth",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 3,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "ownerDependence",
+      "label": "Founder independence",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 3,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "operatingSystem",
+      "label": "Operating system",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 1,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "engineeringMaturity",
+      "label": "Engineering maturity",
+      "kind": "ladder",
+      "section": "product",
+      "weight": 2,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "securityPosture",
+      "label": "Security posture",
+      "kind": "ladder",
+      "section": "product",
+      "weight": 2,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "customerOperations",
+      "label": "Customer operations",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 2,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "revenueOperations",
+      "label": "Revenue operations",
+      "kind": "ladder",
+      "section": "operations",
+      "weight": 1,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "marketIntelligence",
+      "label": "Market intelligence",
+      "kind": "ladder",
+      "section": "product",
+      "weight": 1,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "legalReadiness",
+      "label": "Legal readiness",
+      "kind": "ladder",
+      "section": "product",
+      "weight": 2,
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": null,
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null
+    },
+    {
+      "key": "cagr3y",
+      "label": "3-year ARR CAGR",
+      "kind": "number",
+      "section": "growth",
+      "weight": 3,
+      "min": -50,
+      "max": 300,
+      "step": 1,
+      "unit": "%",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null,
+      "bm": [
+        40,
+        30,
+        20,
+        20,
+        15
+      ],
+      "higher_better": true
+    },
+    {
+      "key": "logoChurn",
+      "label": "Monthly logo churn",
+      "kind": "number",
+      "section": "growth",
+      "weight": 2,
+      "min": 0,
+      "max": 20,
+      "step": 0.1,
+      "unit": "%",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null,
+      "bm": [
+        5,
+        5,
+        3,
+        2,
+        1.5
+      ],
+      "higher_better": false
+    },
+    {
+      "key": "contractCoverage",
+      "label": "Annual or multi-year contract coverage",
+      "kind": "number",
+      "section": "growth",
+      "weight": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "% of ARR",
+      "options": null,
+      "tiers": null,
+      "tiers_by_profile": null,
+      "bm": [
+        0,
+        30,
+        50,
+        60,
+        70
+      ],
+      "higher_better": true
+    }
+  ]
+}

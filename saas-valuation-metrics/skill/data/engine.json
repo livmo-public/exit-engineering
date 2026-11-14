@@ -1,0 +1,29 @@
+{
+  "engine_version": "3.0.0",
+  "stage_bounds": [
+    500000,
+    2000000,
+    5000000,
+    20000000
+  ],
+  "ebitda_ceiling_percentile": [
+    60,
+    60,
+    60,
+    65,
+    65
+  ],
+  "blend_full_profit_margin": 25,
+  "range_half_width_min": 0.1,
+  "range_half_width_max": 0.35,
+  "range_coverage_floor": 0.3,
+  "low_coverage": 0.6,
+  "max_concerns": 5,
+  "fixed_under_70_cap": {
+    "Revenue": 1,
+    "EBITDA": 4,
+    "SDE": 4
+  },
+  "ladder_max_points": 4,
+  "number_max_points": 4
+}
