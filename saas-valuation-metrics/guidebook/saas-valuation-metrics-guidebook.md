@@ -107,7 +107,9 @@ Each file below answers several inputs. Ask for each file once. The steps list o
 - Xero: This is a number from you. Count contractors as fractions of a full-time job.
 - Any other system: This is a number from you. Count contractors as fractions of a full-time job.
 
-### Total Revenue (ARR)
+### ARR
+
+On the website: Total Revenue (ARR)
 
 #### What it is
 
@@ -178,6 +180,8 @@ ARR sets the stage.
 
 ### Average contract value
 
+On the website: Average contract value
+
 #### What it is
 
 Average contract value is the average yearly value of one customer contract. It shows buyers your pricing power and your sales effort. Your answer picks the score bands for 5 inputs.
@@ -219,6 +223,8 @@ This field has no points. Your answer picks the score bands for 5 inputs: NRR, n
 - Do not include one-time fees in contract value.
 
 ### Go-to-market motion
+
+On the website: Go-to-market motion
 
 #### What it is
 
@@ -263,6 +269,8 @@ This field has no points. Your answer picks the score bands for 5 inputs: NRR, n
 
 ### Pricing model
 
+On the website: Pricing model
+
 #### What it is
 
 Pricing model is how customers pay you: subscription, usage-based, or hybrid. Usage pricing moves revenue with customer activity, so buyers set different targets. Pick the model that bills most of your ARR.
@@ -304,7 +312,9 @@ This field has no points. Your answer picks the score bands for 5 inputs: NRR, n
 - A small usage add-on does not make you usage-based.
 - Pick the model that bills most of your ARR.
 
-### Company Age
+### Company age
+
+On the website: Company Age
 
 #### What it is
 
@@ -312,7 +322,7 @@ Company age is the number of years since the company was founded. A company with
 
 #### Why buyers care
 
-Mature companies with proven track records are less risky investments. However, very young high-growth companies can also command premiums.
+A buyer treats years of operation as proof that the product survived more than one market cycle. A young company can offset its age with high growth.
 
 #### Formula
 
@@ -345,14 +355,16 @@ The bands do not change with the stage.
 | Growing | 3 years or more | 2 |
 | Early Stage | Any other value | 1 |
 
-To raise the score: Focus on building sustainable growth and operational maturity over time.
+To raise the score: Build a record of steady growth and clean operations. Time helps, and you cannot speed it.
 
 #### Common mistakes
 
 - Count from the date of founding.
 - Do not restart the count after a rename or a pivot.
 
-### Recurring Revenue %
+### Recurring revenue percent
+
+On the website: Recurring Revenue %
 
 #### What it is
 
@@ -360,7 +372,7 @@ Recurring revenue percent is the share of your revenue that comes from subscript
 
 #### Why buyers care
 
-Recurring revenue is predictable and valuable. One-time revenue is discounted heavily by buyers.
+A buyer pays a higher multiple for revenue that repeats. Services and one-time fees earn a lower multiple.
 
 #### Formula
 
@@ -401,14 +413,16 @@ The bands do not change with the stage.
 | Good | 80% or more | 2 |
 | Concerning | Any other value | 1 |
 
-To raise the score: Convert one-time services to recurring subscriptions. Focus on subscription-based pricing.
+To raise the score: Convert services and one-time fees into subscription plans. Package setup work into the plan price.
 
 #### Common mistakes
 
 - Do not count setup fees, services, or usage overages as recurring revenue.
 - They belong in other revenue.
 
-### Customer Concentration
+### Customer concentration
+
+On the website: Customer Concentration
 
 #### What it is
 
@@ -416,7 +430,7 @@ Customer concentration is the share of revenue that comes from your largest cust
 
 #### Why buyers care
 
-High customer concentration creates significant risk. If your biggest customer leaves, it could cripple the business.
+If your largest customer leaves, revenue can fall sharply. A buyer prices that risk into the multiple or into the deal terms.
 
 #### Formula
 
@@ -457,14 +471,16 @@ The bands do not change with the stage.
 | Average | Moderate Risk (20-30%) | 2 |
 | Poor | High Risk (>30% from top customer) | 1 |
 
-To raise the score: Diversify your customer base, avoid over-dependence on any single client.
+To raise the score: Add customers in your smaller segments. Lower the share of your largest customer each year.
 
 #### Common mistakes
 
 - Treat a parent company and its subsidiaries as one customer.
 - A buyer does the same.
 
-### ARR Growth Rate (YoY)
+### ARR growth rate
+
+On the website: ARR Growth Rate (YoY)
 
 #### What it is
 
@@ -472,7 +488,7 @@ ARR growth is the rise in ARR over the last 12 months, as a percent. It drives t
 
 #### Why buyers care
 
-This is the most important driver of valuation multiples. High growth signals strong market demand, product-market fit, and execution.
+Growth is the main driver of the multiple. It shows demand, product fit, and sales execution.
 
 #### Formula
 
@@ -514,7 +530,7 @@ The bands do not change with the stage.
 | Stagnant | 0% or more | 2 |
 | Declining | Any other value | 1 |
 
-To raise the score: Focus on a combination of new customer acquisition and expansion from existing customers (NRR). Invest in high-ROI sales and marketing channels.
+To raise the score: Win new customers and expand existing ones. Put spend into the channels with the best return.
 
 #### Common mistakes
 
@@ -523,13 +539,15 @@ To raise the score: Focus on a combination of new customer acquisition and expan
 
 ### 3-year ARR CAGR
 
+On the website: 3-year ARR CAGR
+
 #### What it is
 
 The 3-year CAGR is the yearly growth rate of ARR over 3 years. Buyers want a record of 2 to 3 years, not one good year.
 
 #### Why buyers care
 
-Buyers read growth as a 2 to 3 year track record, not one good year.
+One strong year can come from luck. Three years of growth show that the result repeats.
 
 #### Formula
 
@@ -573,14 +591,16 @@ The benchmark changes with the stage. The points are:
 | 4 | 20% |
 | 5 | 15% |
 
-To raise the score: Show 3 years of growth with no down year, and explain any dip with a one-line cause.
+To raise the score: Show 3 years of growth with no down year. Explain any dip with a one-line cause.
 
 #### Common mistakes
 
 - Do not use 3 years of calendar revenue.
 - Use ARR on the same day, 36 months apart. A file of 37 months of MRR gives it.
 
-### Gross Revenue Retention (GRR) - Annual %
+### Gross revenue retention
+
+On the website: Gross Revenue Retention (GRR) - Annual %
 
 #### What it is
 
@@ -588,7 +608,7 @@ GRR is the share of last year's revenue that you kept, with upsell left out. Buy
 
 #### Why buyers care
 
-This is the truest measure of customer satisfaction and product stickiness. A high GRR proves your customer base is stable and 'non-leaky,' a fundamental requirement for a premium valuation.
+A low GRR caps your multiple, whatever your growth. A buyer prices retention before any other fact.
 
 #### Formula
 
@@ -633,7 +653,7 @@ The bands do not change with the stage.
 | Concerning | 70% or more | 1 |
 | Critical | Any other value | 0 |
 
-To raise the score: Deeply analyze churn reasons. Strengthen customer success playbooks and onboarding processes. Monitor at-risk accounts with health scoring and proactive outreach.
+To raise the score: Find out why customers leave. Fix onboarding and support first, then lock in customers with annual contracts.
 
 #### Common mistakes
 
@@ -642,7 +662,9 @@ To raise the score: Deeply analyze churn reasons. Strengthen customer success pl
 - Check logo churn next to GRR.
 - Enter a whole percent such as 92, not a fraction such as 0.92.
 
-### Net Revenue Retention (NRR) - Annual %
+### Net revenue retention
+
+On the website: Net Revenue Retention (NRR) - Annual %
 
 #### What it is
 
@@ -650,7 +672,7 @@ NRR is the share of last year's revenue that you kept, with upsell included. An 
 
 #### Why buyers care
 
-An NRR over 100% means your business grows revenue *even if you don't sign a single new customer*. This is a powerful indicator of product value, pricing power, and capital efficiency.
+A high NRR shows that customers spend more after they buy. A buyer values that growth because it costs little.
 
 #### Formula
 
@@ -695,7 +717,7 @@ The bands depend on your average contract value, your motion, and your pricing m
 | Shrinking | 80% or more | 1 |
 | Critical | Any other value | 0 |
 
-To raise the score: Implement usage-based pricing tiers, create valuable add-on modules, and empower your Customer Success team to own and drive expansion revenue.
+To raise the score: Add paid tiers and extra seats that customers can buy later. Track expansion for each customer.
 
 #### Common mistakes
 
@@ -705,13 +727,15 @@ To raise the score: Implement usage-based pricing tiers, create valuable add-on 
 
 ### Monthly logo churn
 
+On the website: Monthly logo churn
+
 #### What it is
 
 Monthly logo churn is the share of customers that leave in one month. It sets the cost to replace your growth, and buyers model it first.
 
 #### Why buyers care
 
-Logo churn is the churn buyers model first. It sets the replacement cost of your growth.
+Each lost customer needs a replacement. A buyer uses churn to model the cost to keep your revenue level.
 
 #### Formula
 
@@ -732,6 +756,8 @@ mean of 12 monthly rates = 1.042% (monthly logo churn, 12 months to 2026-10)
 Result: 1.0% a month
 
 Score at stage 1: 4 points of 4 (Meets benchmark).
+
+<!-- pagebreak -->
 
 #### File that calculates it
 
@@ -755,14 +781,16 @@ The benchmark changes with the stage. The points are:
 | 4 | 2% |
 | 5 | 1.5% |
 
-To raise the score: Find the cohort that stays and sell only to it. Fix onboarding for the rest.
+To raise the score: Contact each customer that leaves and record the reason. Fix the top reason first.
 
 #### Common mistakes
 
 - Do not enter a yearly churn rate.
 - This input is a monthly rate.
 
-### Expansion ARR %
+### Expansion ARR percent
+
+On the website: Expansion ARR %
 
 #### What it is
 
@@ -770,7 +798,7 @@ Expansion ARR percent is the share of new ARR that comes from existing customers
 
 #### Why buyers care
 
-High expansion indicates strong product value and reduces dependence on costly new customer acquisition.
+Expansion shows that customers find more value after they buy. It also lowers your need for new sales spend.
 
 #### Formula
 
@@ -811,14 +839,16 @@ The bands depend on your average contract value, your motion, and your pricing m
 | Average | 10% or more | 2 |
 | Low | Any other value | 1 |
 
-To raise the score: Create expansion opportunities through usage tiers, add-ons, and customer success programs.
+To raise the score: Add upgrade paths, extra seats, and add-on products. Offer them to customers at renewal.
 
 #### Common mistakes
 
 - Do not count a new customer as expansion.
 - The first MRR of a new customer is new ARR.
 
-### Annual or multi-year contract coverage
+### Contract coverage
+
+On the website: Annual or multi-year contract coverage
 
 #### What it is
 
@@ -826,7 +856,7 @@ Contract coverage is the share of ARR on annual or multi-year contracts. A contr
 
 #### Why buyers care
 
-Contract term is the contractual floor under your revenue. Buyers model month-to-month revenue as at risk.
+A contract holds revenue in place for its term. A buyer treats month-to-month revenue as revenue that can leave at any time.
 
 #### Formula
 
@@ -873,14 +903,16 @@ The benchmark changes with the stage. The points are:
 | 4 | 60% |
 | 5 | 70% |
 
-To raise the score: Offer a discount for annual prepay and auto-renew terms.
+To raise the score: Offer a discount for annual prepayment. Add auto-renewal terms to every contract.
 
 #### Common mistakes
 
 - Count the contract term, not the billing interval.
 - A monthly bill on a 12-month contract is covered.
 
-### Gross Margin
+### Gross margin
+
+On the website: Gross Margin
 
 #### What it is
 
@@ -888,7 +920,7 @@ Gross margin is the share of revenue left after the direct cost of delivery. Buy
 
 #### Why buyers care
 
-High margins indicate a scalable, efficient business model. Low margins can signal operational issues or underpricing.
+Gross margin shows how much of each sales dollar is left to pay for growth and profit. A high margin signals a model that scales.
 
 #### Formula
 
@@ -931,7 +963,7 @@ The bands do not change with the stage.
 | Average | 60% or more | 2 |
 | Low | Any other value | 1 |
 
-To raise the score: Accurately track all COGS. Optimize infrastructure costs, automate support processes, and review pricing.
+To raise the score: Cut the hosting and support cost for each customer. Raise prices on plans with a low margin.
 
 #### Common mistakes
 
@@ -939,7 +971,9 @@ To raise the score: Accurately track all COGS. Optimize infrastructure costs, au
 - Keep engineering for new features in R&D.
 - Put hosting, support, and customer success in COGS.
 
-### EBITDA Margin (Annual %)
+### EBITDA margin
+
+On the website: EBITDA Margin (Annual %)
 
 #### What it is
 
@@ -947,7 +981,7 @@ EBITDA margin here is adjusted EBITDA divided by revenue, for the last 12 months
 
 #### Why buyers care
 
-Measures operating profitability and cash generation. A clear path to positive EBITDA is critical for valuation.
+A buyer values profit, and EBITDA is the usual measure. Adjusted EBITDA shows the profit that a new owner can expect.
 
 #### Formula
 
@@ -997,14 +1031,16 @@ The bands do not change with the stage.
 | Breakeven | 0% or more | 2 |
 | Burning Cash | Any other value | 1 |
 
-To raise the score: Control operating expenses, improve gross margin, and ensure revenue scales faster than costs.
+To raise the score: Cut costs that do not drive growth. Document each add-back with an amount and a reason.
 
 #### Common mistakes
 
 - Do not add back the owner's salary unless an operator does the owner's job.
 - Do not add back a cost that you cannot document.
 
-### Consecutive years profitable (EBITDA above 0)
+### Years profitable
+
+On the website: Consecutive years profitable (EBITDA above 0)
 
 #### What it is
 
@@ -1012,7 +1048,7 @@ Years profitable is the number of years in a row with EBITDA above 0. One profit
 
 #### Why buyers care
 
-Buyers pay for earnings they can underwrite. One profitable year can be a one-off. Three or more show the business funds itself through cycles, which widens the buyer pool and supports an earnings-based price.
+One profitable year can be a one-off. Several years show that the business pays for itself.
 
 #### Formula
 
@@ -1056,14 +1092,16 @@ The bands do not change with the stage.
 | Emerging | 1 years or more | 2 |
 | Not yet profitable | Any other value | 1 |
 
-To raise the score: Hold EBITDA above zero every year. Cut discretionary spend before a sale year rather than after. Keep clean, closed books so the streak is provable.
+To raise the score: Hold EBITDA above 0 each year. Cut spend that does not pay back in the same year.
 
 #### Common mistakes
 
 - A year that is profitable only after add-backs does not count.
 - The count uses reported EBITDA.
 
-### Rule of 40 (Calculated)
+### Rule of 40
+
+On the website: Rule of 40 (Calculated)
 
 #### What it is
 
@@ -1071,7 +1109,7 @@ The Rule of 40 adds your ARR growth percent to your EBITDA margin percent. A sum
 
 #### Why buyers care
 
-A score > 40% demonstrates a healthy trade-off between growth and profit, indicating a high-performing and efficient SaaS business.
+The Rule of 40 tests the balance of growth and profit. A sum of 40 or more shows a company that does not trade one for the other.
 
 #### Formula
 
@@ -1108,14 +1146,16 @@ The bands do not change with the stage.
 | Acceptable | 20% or more | 2 |
 | Needs Improvement | Any other value | 1 |
 
-To raise the score: Balance growth investments with profitability. Focus on efficient growth channels.
+To raise the score: Raise growth or margin, and track both each quarter. Pick the lever with the lower cost.
 
 #### Common mistakes
 
 - The Rule of 40 is weak under $50M of ARR.
 - A small company can pass it with one burst of growth or one cut in costs.
 
-### LTV:CAC Ratio
+### LTV to CAC ratio
+
+On the website: LTV:CAC Ratio
 
 #### What it is
 
@@ -1167,14 +1207,16 @@ The bands do not change with the stage.
 | Borderline | 2 or more | 2 |
 | Unsustainable | Any other value | 1 |
 
-To raise the score: Increase LTV by improving retention (lower churn) and driving upsells. Decrease CAC by optimizing ad spend, improving website conversion rates, and focusing on more efficient acquisition channels.
+To raise the score: Lower churn and the cost to win a customer. Raise gross margin through price or delivery cost.
 
 #### Common mistakes
 
 - Do not leave sales salaries and commissions out of the spend.
 - A low CAC from missing costs fails diligence.
 
-### New Customer CAC Ratio
+### New customer CAC ratio
+
+On the website: New Customer CAC Ratio
 
 #### What it is
 
@@ -1182,7 +1224,7 @@ The new customer CAC ratio is the sales and marketing spend for each dollar of n
 
 #### Why buyers care
 
-Directly measures the efficiency of your new customer acquisition engine. Lower is better.
+This ratio shows what each new dollar of ARR costs you. A low ratio means efficient sales. A buyer also questions a ratio near zero.
 
 #### Formula
 
@@ -1204,6 +1246,8 @@ Result: 22.5
 
 Score with the sample profile: 1 points of 4 (High).
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 The skill calculates this input from:
@@ -1224,14 +1268,16 @@ The bands depend on your average contract value, your motion, and your pricing m
 | Average | 2 or less | 2 |
 | High | Any other value | 1 |
 
-To raise the score: Optimize ad spend, improve sales conversion rates, focus on high-ROI marketing.
+To raise the score: Move spend to the channels that win ARR at the lowest cost. Stop the channels that do not pay back.
 
 #### Common mistakes
 
 - Do not enter $0 of spend as a good result.
 - Include sales salaries and commissions in the spend.
 
-### S&M % of Revenue
+### Sales and marketing percent of revenue
+
+On the website: S&M % of Revenue
 
 #### What it is
 
@@ -1239,7 +1285,7 @@ Sales and marketing percent is the share of revenue that you spend to win custom
 
 #### Why buyers care
 
-Indicates go-to-market efficiency. Lower is better, assuming growth targets are met.
+A buyer compares your sales cost with your growth. High spend with low growth shows a weak sales engine.
 
 #### Formula
 
@@ -1261,6 +1307,8 @@ Result: 34.6%
 
 Score with the sample profile: 4 points of 4 (Excellent).
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 The skill calculates this input from:
@@ -1280,14 +1328,16 @@ The bands depend on your average contract value, your motion, and your pricing m
 | Average | 60% or less | 2 |
 | High | Any other value | 1 |
 
-To raise the score: Focus on lower-cost acquisition channels, improve conversion funnels.
+To raise the score: Compare spend by channel with the ARR that each channel wins. Cut the weak channels and keep the rest.
 
 #### Common mistakes
 
 - $0 in S&M is a red flag.
 - It usually means that sales cost sits in other lines, or that the founder sells for free.
 
-### CAC Payback Period
+### CAC payback period
+
+On the website: CAC Payback Period
 
 #### What it is
 
@@ -1295,7 +1345,7 @@ CAC payback is the number of months of gross profit that repay the cost of one n
 
 #### Why buyers care
 
-A vital measure of capital efficiency. Shorter payback fuels faster growth.
+A short payback lets you reinvest cash into growth sooner. A buyer reads a long payback as a risk to cash.
 
 #### Formula
 
@@ -1317,6 +1367,8 @@ Result: 157.5 months
 
 Score with the sample profile: 1 points of 4 (Inefficient).
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 The skill calculates this input from:
@@ -1337,14 +1389,16 @@ The bands depend on your average contract value, your motion, and your pricing m
 | Acceptable | 24 months or less | 2 |
 | Inefficient | Any other value | 1 |
 
-To raise the score: Reduce CAC by optimizing channels, or increase ARPA via pricing.
+To raise the score: Shorten the sales cycle and raise the first-year price. Cut the cost of each new customer.
 
 #### Common mistakes
 
 - Use gross profit to repay CAC, not revenue.
 - Revenue makes the payback look shorter than a buyer will find it.
 
-### ARR per Employee
+### ARR per employee
+
+On the website: ARR per Employee
 
 #### What it is
 
@@ -1352,7 +1406,7 @@ ARR per employee is your ARR divided by your full-time-equivalent headcount. Buy
 
 #### Why buyers care
 
-Measures operational efficiency and scalability. Higher ratios indicate lean, efficient operations.
+A high ARR per employee shows a lean team. A buyer reads it as room to grow with the same staff.
 
 #### Formula
 
@@ -1392,14 +1446,16 @@ The bands do not change with the stage.
 | Average | 150000 or more | 2 |
 | Low | Any other value | 1 |
 
-To raise the score: Automate processes, improve employee productivity, focus on high-value activities.
+To raise the score: Automate repeat work before you hire. Check each open role against the ARR that it adds.
 
 #### Common mistakes
 
 - Count contractors as fractions of a full-time job.
 - Leaving them out makes the number look high.
 
-### Delivery Model
+### Delivery model
+
+On the website: Delivery Model
 
 #### What it is
 
@@ -1407,7 +1463,7 @@ Delivery model is how much hands-on work each customer needs. Self-service deliv
 
 #### Why buyers care
 
-Scalable delivery models command higher multiples. High-touch models limit growth potential.
+Self-service delivery scales with no added staff. High-touch delivery adds cost for each new customer.
 
 #### Formula
 
@@ -1445,14 +1501,16 @@ The bands do not change with the stage.
 | Average | Hybrid Model | 2 |
 | Poor | High-Touch / Custom | 1 |
 
-To raise the score: Automate onboarding, reduce custom work, build self-service capabilities.
+To raise the score: Move repeat work into the product. Document each hands-on task and automate the common ones.
 
 #### Common mistakes
 
 - Do not rate a service-heavy setup as self-service.
 - A buyer reads the support hours for each customer.
 
-### Product Differentiation
+### Product differentiation
+
+On the website: Product Differentiation
 
 #### What it is
 
@@ -1460,7 +1518,7 @@ Product differentiation is how hard it is for a customer to replace you. A diffe
 
 #### Why buyers care
 
-Differentiated products have pricing power and are harder to replace. Commodities compete on price.
+A product that is hard to replace keeps its price and its customers. A commodity product competes on price.
 
 #### Formula
 
@@ -1498,14 +1556,16 @@ The bands do not change with the stage.
 | Average | Some Unique Features | 2 |
 | Poor | Commodity / Me-Too | 1 |
 
-To raise the score: Double down on solving a specific niche problem better than anyone else.
+To raise the score: Invest in the features that customers cite when they renew. Collect proof such as retention and win rates.
 
 #### Common mistakes
 
 - Do not rely on a feature list.
 - A buyer asks why customers stay, and the answer needs proof such as retention.
 
-### Technology Platform
+### Technology platform
+
+On the website: Technology Platform
 
 #### What it is
 
@@ -1513,7 +1573,7 @@ Technology platform is the state of your code and infrastructure. A modern stack
 
 #### Why buyers care
 
-A modern tech stack reduces maintenance costs and makes post-acquisition integration easier. Legacy code is technical debt.
+A modern platform costs less to maintain. A buyer also integrates it faster.
 
 #### Formula
 
@@ -1551,14 +1611,16 @@ The bands do not change with the stage.
 | Average | Functional but Clunky | 2 |
 | Poor | Outdated & Fragile (Legacy) | 1 |
 
-To raise the score: Invest in refactoring, improve documentation, migrate to scalable infrastructure.
+To raise the score: Retire old code that slows you down. Document the architecture.
 
 #### Common mistakes
 
 - Do not hide old code.
 - A technical review finds it, and a hidden problem costs more than a stated one.
 
-### Market Growth
+### Market growth
+
+On the website: Market Growth
 
 #### What it is
 
@@ -1566,7 +1628,7 @@ Market growth is the yearly growth rate of your market. A growing market gives y
 
 #### Why buyers care
 
-A business in a growing market has natural tailwinds that reduce risk and increase upside potential.
+A growing market lifts your results with less effort. A shrinking market adds risk for a buyer.
 
 #### Formula
 
@@ -1604,14 +1666,16 @@ The bands do not change with the stage.
 | Average | Modest (5-10%) | 2 |
 | Poor | Stagnant / Declining | 1 |
 
-To raise the score: Position your company within the fastest-growing segments of your market. Use credible third-party research to validate market growth claims.
+To raise the score: Pick a segment that grows faster than the whole market. Cite a source for your growth number.
 
 #### Common mistakes
 
 - Quote a growth number from a source that you can name.
 - A guess does not hold in diligence.
 
-### Market Attractiveness
+### Market attractiveness
+
+On the website: Market Attractiveness
 
 #### What it is
 
@@ -1619,7 +1683,7 @@ Market attractiveness is how favorable your market is for a buyer. Buyers look f
 
 #### Why buyers care
 
-Buyers look for structurally favorable markets with room for consolidation and high customer LTV.
+A buyer looks for markets with room for consolidation and a high lifetime value for each customer.
 
 #### Formula
 
@@ -1657,14 +1721,16 @@ The bands do not change with the stage.
 | Average | Moderate | 2 |
 | Poor | Challenging | 1 |
 
-To raise the score: Focus on sub-markets where your solution is sticky. Map out the buyer universe and highlight why your niche is a strategic entry point.
+To raise the score: Focus on segments with a high lifetime value and few strong rivals. Test the segment with data.
 
 #### Common mistakes
 
 - Do not describe the market you wish you served.
 - Describe the market of your current customers.
 
-### Total Addressable Market (TAM)
+### Total addressable market
+
+On the website: Total Addressable Market (TAM)
 
 #### What it is
 
@@ -1672,7 +1738,7 @@ TAM is the total yearly revenue available to your product if you won every custo
 
 #### Why buyers care
 
-A large and clearly defined TAM tells buyers your business has long-term headroom for growth.
+A large market gives a buyer room to grow the business. A small market caps the upside.
 
 #### Formula
 
@@ -1710,14 +1776,16 @@ The bands do not change with the stage.
 | Average | Modest ($100-200M) | 2 |
 | Poor | Narrow (<$100M) | 1 |
 
-To raise the score: Build a bottoms-up TAM model (Number of Ideal Customers x ACV). Define adjacent markets you can expand into.
+To raise the score: Build the figure from customer counts and price. Show the buyer the source of each count.
 
 #### Common mistakes
 
 - Do not multiply every company in the world by your price.
 - Count only the customers that you can reach.
 
-### Market Position
+### Market position
+
+On the website: Market Position
 
 #### What it is
 
@@ -1725,7 +1793,7 @@ Market position is your rank in your segment. A company that owns its segment ha
 
 #### Why buyers care
 
-A company that 'owns' its segment commands pricing power, attracts inbound interest, and fends off competitors.
+A leader in its segment holds pricing power and gets inbound interest. A follower must pay for growth.
 
 #### Formula
 
@@ -1763,7 +1831,7 @@ The bands do not change with the stage.
 | Average | Competitive Player | 2 |
 | Poor | Weak / Unclear | 1 |
 
-To raise the score: Invest in brand clarity and consistent messaging to your ICP. Publish case studies and competitive win stories.
+To raise the score: Narrow your segment until you lead it. Show the evidence, such as your share of new deals.
 
 #### Common mistakes
 
@@ -1772,13 +1840,15 @@ To raise the score: Invest in brand clarity and consistent messaging to your ICP
 
 ### Financial readiness
 
+On the website: Financial readiness
+
 #### What it is
 
 Financial readiness is the quality of your books and your reporting. A buyer models future cash flow from closed, consistent books. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Buyers model future cash flow from closed, consistent books. A gap between your metrics pack and your financials signals weak controls.
+A buyer builds a cash flow model from your books. Closed and consistent books make that model reliable. A gap between your metrics and your financials points to weak controls.
 
 #### Formula
 
@@ -1821,7 +1891,7 @@ The stage sets the level that a buyer expects.
 | 4 | 4 | Live dashboard, budget within 10%, 3 years history |
 | 5 | 5 | Sell-side QoE in the last 12 months or audited |
 
-To raise the score: Close the books on a fixed schedule, move to accrual by $500K ARR, reconcile billing ARR to recognized revenue every quarter.
+To raise the score: Close the books on a fixed schedule. Move to accrual books by $500K of ARR. Reconcile billing ARR to recognized revenue each quarter.
 
 #### Common mistakes
 
@@ -1830,13 +1900,15 @@ To raise the score: Close the books on a fixed schedule, move to accrual by $500
 
 ### Management depth
 
+On the website: Management depth
+
 #### What it is
 
 Management depth is how many leaders run the company besides you. A buyer pays for a team that stays after the sale. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Founder-led sales is the first thing buyers test. Revenue that depends on you is revenue they discount.
+A buyer tests founder-led sales first. Revenue that depends on you earns a discount.
 
 #### Formula
 
@@ -1860,6 +1932,8 @@ Result: level 2
 
 Score: 4 points of 4 at stage 1, where the required level is 1. 2 points of 4 at stage 5, where the required level is 4.
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 None. You answer this input as a question.
@@ -1876,7 +1950,7 @@ The stage sets the level that a buyer expects.
 | 4 | 4 | Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals |
 | 5 | 4 | Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals |
 
-To raise the score: Hire or promote a second closer, then a sales lead, then a GM. Put key people on agreements with a retention bonus that vests after close.
+To raise the score: Hire or promote a second closer, then a sales lead, then a general manager. Put key people on agreements with a retention bonus that vests after close.
 
 #### Common mistakes
 
@@ -1885,13 +1959,15 @@ To raise the score: Hire or promote a second closer, then a sales lead, then a G
 
 ### Founder independence
 
+On the website: Founder independence
+
 #### What it is
 
 Founder independence is how long the business runs without you. A buyer prices the business that the buyer can run without you. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Buyers price the business they can run without you. Every function that needs the founder is a discount or an earn-out.
+A buyer pays less for a business that stops when you leave. Each function that needs you adds a discount or an earn-out.
 
 #### Formula
 
@@ -1915,6 +1991,8 @@ Result: level 2
 
 Score: 4 points of 4 at stage 1, where the required level is 1. 2 points of 4 at stage 5, where the required level is 3.
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 None. You answer this input as a question.
@@ -1931,7 +2009,7 @@ The stage sets the level that a buyer expects.
 | 4 | 3 | 3 months |
 | 5 | 3 | 3 months |
 
-To raise the score: Take a planned absence and fix what broke. Repeat until a month away changes nothing.
+To raise the score: Plan an absence and note what breaks. Fix it and repeat until a month away changes nothing.
 
 #### Common mistakes
 
@@ -1940,13 +2018,15 @@ To raise the score: Take a planned absence and fix what broke. Repeat until a mo
 
 ### Operating system
 
+On the website: Operating system
+
 #### What it is
 
 Operating system is how well your roles and processes are written down. Written processes let a new owner run the company. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Documentation is how a buyer takes over operations without you.
+Written roles and processes let a new owner run the company. They also cut the risk of lost knowledge.
 
 #### Formula
 
@@ -1985,7 +2065,7 @@ The stage sets the level that a buyer expects.
 | 4 | 3 | Hiring and 30-day onboarding documented per role |
 | 5 | 3 | Hiring and 30-day onboarding documented per role |
 
-To raise the score: Write one SOP per recurring process, draw the org chart, and document the hiring steps.
+To raise the score: Write one page for each role and each repeat process. Keep an org chart and update it each quarter.
 
 #### Common mistakes
 
@@ -1994,13 +2074,15 @@ To raise the score: Write one SOP per recurring process, draw the org chart, and
 
 ### Engineering maturity
 
+On the website: Engineering maturity
+
 #### What it is
 
 Engineering maturity is how safely and how fast your team ships code. A buyer checks deployment, testing, and who has production access. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Technical diligence starts with the repo. A single engineer who holds the system is a key-person risk buyers price in.
+A buyer checks how you deploy, test, and control access to production. Weak practice means risk and cost after the sale.
 
 #### Formula
 
@@ -2024,6 +2106,8 @@ Result: level 2
 
 Score: 4 points of 4 at stage 1, where the required level is 1. 2 points of 4 at stage 5, where the required level is 4.
 
+<!-- pagebreak -->
+
 #### File that calculates it
 
 None. You answer this input as a question.
@@ -2040,7 +2124,7 @@ The stage sets the level that a buyer expects.
 | 4 | 3 | Tests on critical paths; uptime 99.9%+ tracked; 12-month roadmap |
 | 5 | 4 | Uptime 99.95%+; a new engineer deploys within a week |
 
-To raise the score: Cross-train a second engineer, set up CI/CD, write the architecture doc, run a license scan.
+To raise the score: Require code review and automated tests before release. Limit and log access to production.
 
 #### Common mistakes
 
@@ -2049,13 +2133,15 @@ To raise the score: Cross-train a second engineer, set up CI/CD, write the archi
 
 ### Security posture
 
+On the website: Security posture
+
 #### What it is
 
 Security posture is the set of controls that protect customer data. Buyers ask for proof, such as a SOC 2 report. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Enterprise buyers verify security before the LOI. Gaps become indemnity items.
+A buyer asks for proof of security, such as a SOC 2 report. A gap can delay the deal or add a holdback.
 
 #### Formula
 
@@ -2103,13 +2189,15 @@ To raise the score: Turn on MFA and backups now, write the policy, and book a pe
 
 ### Customer operations
 
+On the website: Customer operations
+
 #### What it is
 
 Customer operations is how you onboard, support, and keep customers. A buyer wants a system, not a founder who does it all. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Support is where founder dependence shows up first. Satisfaction data predicts retention before churn shows in the numbers.
+A system for onboarding, support, and renewals shows that the business does not depend on the founder. It also protects retention.
 
 #### Formula
 
@@ -2151,7 +2239,7 @@ The stage sets the level that a buyer expects.
 | 4 | 4 | CS lead with renewal and expansion targets; quarterly NPS 40+ |
 | 5 | 4 | CS lead with renewal and expansion targets; quarterly NPS 40+ |
 
-To raise the score: Make billing or CRM the single customer source, write the onboarding checklist, appoint a support owner, run an annual NPS.
+To raise the score: Write the onboarding and renewal steps. Track health for each customer and review it each month.
 
 #### Common mistakes
 
@@ -2160,13 +2248,15 @@ To raise the score: Make billing or CRM the single customer source, write the on
 
 ### Revenue operations
 
+On the website: Revenue operations
+
 #### What it is
 
 Revenue operations is how you bill, collect, and price. Failed-payment recovery and pricing tiers add revenue with no new customers. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Flat pricing caps NRR at 100%. Blended churn hides cohort decay. Buyers want to know which channels work.
+Good billing and collection recover revenue that you already earned. Pricing tiers add revenue with no new customers.
 
 #### Formula
 
@@ -2205,7 +2295,7 @@ The stage sets the level that a buyer expects.
 | 4 | 3 | Cohort retention by month with 24 months history; CAC by channel |
 | 5 | 3 | Cohort retention by month with 24 months history; CAC by channel |
 
-To raise the score: Turn on dunning, add a tier or usage meter, build a monthly cohort table from billing data.
+To raise the score: Set up failed-payment recovery and review pricing each year. Report billing and collections each month.
 
 #### Common mistakes
 
@@ -2214,13 +2304,15 @@ To raise the score: Turn on dunning, add a tier or usage meter, build a monthly 
 
 ### Market intelligence
 
+On the website: Market intelligence
+
 #### What it is
 
 Market intelligence is how well you know your customer and your competitors. A buyer trusts a growth plan that rests on written data. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-A clear ICP lets a buyer judge the market and the growth plan. Buyer activity in your category sets the comparable multiples.
+A growth plan that rests on written customer and competitor data earns more trust from a buyer.
 
 #### Formula
 
@@ -2260,7 +2352,7 @@ The stage sets the level that a buyer expects.
 | 4 | 4 | Last 10 acquisitions in the category tracked |
 | 5 | 4 | Last 10 acquisitions in the category tracked |
 
-To raise the score: Write a 1-page ICP, cite a market growth source, keep a competitor map with win rate.
+To raise the score: Run a win-loss review each quarter and write the results. List your top competitors and their prices.
 
 #### Common mistakes
 
@@ -2269,13 +2361,15 @@ To raise the score: Write a 1-page ICP, cite a market growth source, keep a comp
 
 ### Legal readiness
 
+On the website: Legal readiness
+
 #### What it is
 
 Legal readiness is the state of your company structure, IP, and contracts. Gaps in this area become holdbacks and delays at closing. Each level builds on the level before it. Pick the highest level that is true today.
 
 #### Why buyers care
 
-Buyers buy a legal entity. Ownership, brand assets, and vendor terms must transfer cleanly or they become escrow items.
+Gaps in structure, IP, and contracts turn into holdbacks and delays at closing.
 
 #### Formula
 
@@ -2317,7 +2411,7 @@ The stage sets the level that a buyer expects.
 | 4 | 4 | Data inventory current within 12 months |
 | 5 | 4 | Data inventory current within 12 months |
 
-To raise the score: Confirm the cap table with counsel, register the mark, review the top 10 vendor contracts for change-of-control clauses.
+To raise the score: Get an IP assignment from every code author. Clean up contracts and the cap table before you list.
 
 #### Common mistakes
 
@@ -2364,15 +2458,23 @@ Your ARR picks the row. The score picks a point in that row. A score of 0 gives 
 
 ### Method and blend
 
-The skill uses one of three methods. It picks the method from your answers.
+The skill picks one of three methods. It tests the rules below in this order. The first rule that applies wins.
 
-- **SDE.** Use SDE when the founder independence level is 0 or 1. A buyer then prices the earnings of an owner-operator.
-- **Revenue.** Use Revenue when the EBITDA margin is blank, 0, or below.
-- **EBITDA.** Use EBITDA when the margin is 25 percent or more.
+1. The founder independence level is 0 or 1, and the SDE base is above 0. Use SDE. A buyer then prices the earnings of an owner-operator. The SDE base is ARR times the EBITDA margin.
+2. The founder independence level is 0 or 1, and the SDE base is 0 or less. Use Revenue.
+3. In every other case, read the EBITDA margin. A margin of 0 or less, or a blank, gives Revenue. A margin of 25 percent or more gives EBITDA. A margin between 0 and 25 percent gives a blend.
 
-A margin between 0 and 25 percent gives a blend. The profit weight is the margin divided by 25. The value is the Revenue value times one minus the profit weight, plus the EBITDA value times the profit weight.
+A founder at level 1 with a 30 percent margin matches rules 1 and 3. Rule 1 wins, so the method is SDE.
 
-For the EBITDA method, a ceiling limits the top multiple. The ceiling is the median times the ratio of the 75th percentile to the median. That ratio is raised to the power of the ceiling percentile minus 50, divided by 25. The ceiling percentile is 60, 60, 60, 65, 65 for stages 1 to 5.
+The profit weight of a blend is the margin divided by 25. The value is the Revenue value times one minus the profit weight, plus the EBITDA value times the profit weight.
+
+The multiple table has no SDE rows at $5M and above. For SDE at those sizes, the skill uses the EBITDA row.
+
+A ceiling limits the top multiple. It applies to every EBITDA row and to both parts of a blend. A pure Revenue value keeps the 75th percentile as its top multiple.
+
+The ceiling is the median times the ratio of the 75th percentile to the median. That ratio is raised to the power of the ceiling percentile minus 50, divided by 25. The ceiling percentile is 60, 60, 60, 65, 65 for stages 1 to 5.
+
+Example: in the $0 to $2M Revenue row at stage 1, the ceiling percentile is 60. The blended top multiple is 1.80 times (2.91 divided by 1.80) to the power of 0.4, which is 2.18x. A pure Revenue value keeps 2.91x.
 
 ### Caps
 

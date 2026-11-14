@@ -115,7 +115,7 @@ def inline(text: str) -> str:
             out.append(f"<code>{esc(part)}</code>")
             continue
         safe = esc(part)
-        safe = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", safe)
+        safe = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", safe).replace("*", "")
         safe = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', safe)
         out.append(safe)
     return "".join(out)

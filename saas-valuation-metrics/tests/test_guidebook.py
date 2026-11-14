@@ -8,6 +8,7 @@ import pytest
 
 import build_guidebook
 import metrics_from_files as mff
+import valuate
 from helpers import long_sentences
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,7 @@ ADDBACKS = [
     {"label": "Owner personal vehicle", "amount": 12000, "reason": "Personal cost in the books"},
 ]
 FTE = 6
+MAX_PHASE_WORDS = 300
 
 
 # ---- helpers ------------------------------------------------------------------
@@ -87,9 +89,19 @@ def sop() -> str:
 
 
 @pytest.fixture(scope="module")
-def part2(guidebook) -> dict[str, str]:
+def part2_by_heading(guidebook) -> dict[str, str]:
     body = guidebook.split("## Part 2 ")[1].split("\n## Part 3 ")[0]
     return split_headings(body, "###")
+
+
+@pytest.fixture(scope="module")
+def part2(part2_by_heading) -> dict[str, str]:
+    """Part 2 sections keyed by the website label that each section names on its 'On the website' line."""
+    out = {}
+    for heading, body in part2_by_heading.items():
+        match = re.search(r"^On the website: (.+)$", body, flags=re.M)
+        out[match.group(1).strip() if match else heading] = body
+    return out
 
 
 @pytest.fixture(scope="module")
@@ -221,6 +233,8 @@ def test_labels(guidebook, sop):
 def test_sop_phases(sop):
     assert re.findall(r"^## (Phase \d .+)$", sop, flags=re.M) == PHASES
     for name, body in split_headings(sop, "##").items():
+        if not name.startswith("Phase"):
+            continue
         assert re.search(r"^Time: .*\d+ (minutes?|hours?|days?|weeks?)", body, flags=re.M), name
 
 
@@ -268,6 +282,106 @@ def test_part_4_links(guidebook):
     assert "saasvaluation.livmo.com" in part4
     assert "https://saasvaluation.livmo.com" in part4
     assert "Sellability Checklist" in part4 and "QoE Readiness" in part4
+
+
+# ---- fix round 1: Part 3 rules, STE text, headings, SOP length ------------------------
+
+def test_part_3_method_rules_match_the_engine(guidebook):
+    part3 = split_headings(guidebook.split("## Part 3 ")[1].split("\n## Part 4 ")[0], "###")
+    text = re.sub(r"\s+", " ", part3["Method and blend"])
+    order = [text.index(s) for s in (
+        "The founder independence level is 0 or 1, and the SDE base is above 0. Use SDE.",
+        "and the SDE base is 0 or less. Use Revenue.",
+        "In every other case, read the EBITDA margin.")]
+    assert order == sorted(order)
+    assert "The first rule that applies wins." in text
+    assert "A margin of 0 or less, or a blank, gives Revenue." in text
+    assert "A margin of 25 percent or more gives EBITDA." in text
+    assert "weighted" in text or "margin divided by 25" in text
+    assert "no SDE rows at $5M and above" in text and "the skill uses the EBITDA row" in text
+    assert "applies to every EBITDA row and to both parts of a blend" in text
+    assert "A pure Revenue value keeps the 75th percentile" in text
+    assert "2.18x" in text and "2.91x" in text
+
+
+def test_part_3_worked_example_equals_evaluate(guidebook):
+    case = next(c for c in json.loads(read(ROOT / "tests" / "fixtures" / "engine_cases.json"))
+                if c["id"] == "grr-70-revenue-way")
+    answers = {"profile": case["profile"], "values": {**case["values"], "grr": 75}, "flags": case["flags"]}
+    result = valuate.evaluate(answers, valuate.load_engine(DATA))
+    part3 = split_headings(guidebook.split("## Part 3 ")[1].split("\n## Part 4 ")[0], "###")
+    text = part3["Worked example"]
+    assert f"${case['profile']['arr']:,}" in text
+    assert f"The score is {result['rank']}." in text
+    assert f"{result['multiple']:.2f}x" in text
+    assert f"${result['valuation']:,.0f}" in text
+    assert f"${result['low']:,.0f} to ${result['high']:,.0f}" in text
+    assert result["method"] == "Revenue" and "the method is Revenue" in text
+
+
+def sentences_of(body: str, start: str) -> str:
+    """The lines of a subsection of an input section, from the start line to the next subheading."""
+    return body.split(start)[1].split("\n#### ")[0] if start.startswith("#### ") else body
+
+
+def test_why_and_fix_text_follow_ste(part2):
+    forbidden = re.compile(r"[<>%\"*_]|\bHowever\b|\bwill be\b|\bis being\b")
+    for label, body in part2.items():
+        if "#### Why buyers care" not in body:
+            continue
+        why = sentences_of(body, "#### Why buyers care\n")
+        fixes = [line for line in body.splitlines() if line.startswith("To raise the score:")]
+        for text in [why] + fixes:
+            assert not forbidden.search(text), (label, text)
+        assert long_sentences(why, 25) == [] and long_sentences("\n".join(fixes), 25) == [], label
+
+
+def test_why_does_not_repeat_what_it_is(part2):
+    for label, body in part2.items():
+        if "#### Why buyers care" not in body:
+            continue
+        what = sentences_of(body, "#### What it is\n")
+        for sentence in (s.strip() for s in re.split(r"(?<=[.])\s+", sentences_of(body, "#### Why buyers care\n"))):
+            if sentence:
+                assert sentence not in what, (label, sentence)
+
+
+def test_no_literal_asterisk_in_guidebook_html():
+    text = re.sub(r"<style>.*?</style>", "", read(GUIDEBOOK_HTML), flags=re.S)
+    assert "*" not in re.sub(r"<[^>]+>", "", text)
+
+
+PROPER = {"SaaS", "QuickBooks", "Stripe", "Xero", "LIVMO", "Online", "Desktop"}
+
+
+def sentence_case_problems(heading: str) -> list[str]:
+    heading = re.sub(r"^(Part|Phase) \d+ ", "", heading)
+    words = heading.split()
+    return [w for w in words[1:] if w[0].isupper() and not (w in PROPER or re.search(r"[A-Z]{2,}|\d", w))]
+
+
+@pytest.mark.parametrize("name", ["guidebook", "sop"])
+def test_headings_are_sentence_case_with_no_colon_or_dash(name, guidebook, sop):
+    text = guidebook if name == "guidebook" else sop
+    for heading in re.findall(r"^#{1,4} (.+)$", text, flags=re.M):
+        assert ":" not in heading and " - " not in heading and "–" not in heading, heading
+        assert sentence_case_problems(heading) == [], heading
+
+
+def test_sop_phase_length_fits_one_page(sop):
+    """A printed page holds about 450 words at 11 pt. Each phase stays at 300 words or fewer."""
+    phases = {k: v for k, v in split_headings(sop, "##").items() if k.startswith("Phase")}
+    assert len(phases) == 5
+    for name, body in phases.items():
+        assert len(body.split()) <= MAX_PHASE_WORDS, (name, len(body.split()))
+
+
+def test_sop_appendix_holds_the_export_steps(sop):
+    appendix = split_headings(sop, "##")["Export steps by system"]
+    for system in ("Stripe", "QuickBooks Online", "QuickBooks Desktop", "Xero"):
+        assert f"### {system}" in appendix
+    assert "Export steps by system" in split_headings(sop, "##")["Phase 1 File gathering"] or "appendix" in \
+        split_headings(sop, "##")["Phase 1 File gathering"]
 
 
 # ---- build --------------------------------------------------------------------
