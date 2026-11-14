@@ -219,3 +219,64 @@ def test_non_ladder_inputs_have_why_and_fix(inputs):
         if i["kind"] == "ladder":
             continue
         assert i.get("why") and i.get("fix"), i["key"]
+
+
+FORM_SECTIONS = ["company", "growth", "profit", "operations", "product", "flags"]
+
+
+def test_form_order_covers_every_input_once(inputs, data_dir):
+    """form_order comes from the website form at the pinned commit: page order, then render order in each section."""
+    order = inputs["form_order"]
+    assert [s["section"] for s in order] == FORM_SECTIONS
+    assert all(s["title"] and s["keys"] for s in order)
+    placed = [k for s in order if s["section"] != "flags" for k in s["keys"]]
+    assert len(placed) == len(set(placed)) == 36
+    assert set(placed) == {i["key"] for i in inputs["inputs"]}
+    flags = [f["key"] for f in _load(data_dir / "flags.json")]
+    assert order[-1]["keys"] == flags
+
+
+def test_form_order_is_the_website_order(inputs):
+    by = {s["section"]: s["keys"] for s in inputs["form_order"]}
+    assert by["company"] == ["companyAge", "recurringRevenuePercent", "customerConcentration"]
+    assert by["growth"][:2] == ["growthRate", "cagr3y"]
+    # Rule of 40 is the callout between the margin rows and the efficiency rows.
+    assert by["profit"][2:5] == ["yearsProfitable", "ruleOf40", "ltvCacRatio"]
+    assert by["operations"][0] == "financialQuality"
+    assert by["product"][3] == "engineeringMaturity"
+    sections = {i["key"]: i["section"] for i in inputs["inputs"]}
+    for section, keys in by.items():
+        if section != "flags":
+            assert {sections[k] for k in keys} == {section}
+
+
+def _git_bash():
+    """Git Bash, not the WSL bash that a bare "bash" can resolve to on Windows."""
+    import shutil
+    from pathlib import Path
+    git = shutil.which("git")
+    if git:
+        for candidate in (Path(git).parent.parent / "bin" / "bash.exe", Path(git).parent / "bash.exe"):
+            if candidate.is_file():
+                return str(candidate)
+    return shutil.which("bash")
+
+
+@pytest.mark.parametrize("args", [["--bogus"], ["--commit"], ["--check", "--commit", ""]])
+def test_export_script_rejects_bad_options(svm_root, args):
+    """The option parse runs before the script touches the calculator checkout."""
+    import subprocess
+    bash = _git_bash()
+    if not bash:
+        pytest.skip("no bash found")
+    result = subprocess.run([bash, str(svm_root / "tools" / "export_engine.sh"), *args],
+                            capture_output=True, text=True)
+    assert result.returncode == 2
+    assert "--commit <ref>" in result.stderr
+
+
+def test_export_script_takes_a_commit_option(svm_root):
+    text = (svm_root / "tools" / "export_engine.sh").read_text(encoding="utf-8")
+    assert 'COMMIT="afb696d"' in text
+    assert 'SVM_COMMIT="$SHORT"' in text
+    assert "components app/page.tsx" in text

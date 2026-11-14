@@ -8,6 +8,7 @@
 import { describe, it } from 'vitest'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { METRICS_CONFIG } from '../lib/metrics-config'
 import { LADDERS, FLAGS, NUMBER_INPUTS, STAGES, ladderTopRung, LADDER_MAX_POINTS, NUMBER_MAX_POINTS } from '../lib/checklist'
@@ -149,6 +150,96 @@ function buildEngine() {
     ladder_max_points: LADDER_MAX_POINTS,
     number_max_points: NUMBER_MAX_POINTS,
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Form order
+//
+// The website form shows the inputs in its own order, which differs from the engine order. The order lives in
+// app/page.tsx (the order of the section components) and in each components/calculator/*-section.tsx file
+// (the key arrays, such as ORDER, and the order in which the JSX renders them). The export reads these files
+// as text from the archived copy. Any parse that finds nothing, or that misses or repeats an input key, throws.
+
+const COPY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const PAGE_FILE = 'app/page.tsx'
+
+function readCopy(relative: string): string {
+  const file = path.join(COPY_ROOT, relative)
+  if (!fs.existsSync(file)) throw new Error(`form order: ${relative} is not in the archived copy`)
+  return fs.readFileSync(file, 'utf8')
+}
+
+/** The section components in page order: [component name, file stem]. */
+function pageSections(): [string, string][] {
+  const page = readCopy(PAGE_FILE)
+  const imports = new Map<string, string>()
+  for (const m of page.matchAll(/import\s*\{\s*(\w+Section)\s*\}\s*from\s*["']@\/components\/calculator\/([\w-]+)["']/g)) {
+    imports.set(m[1], m[2])
+  }
+  const used = [...page.matchAll(/<(\w+Section)\s+number="\d+"/g)].map((m) => m[1]).filter((n) => imports.has(n))
+  if (used.length === 0) throw new Error(`form order: no calculator section components found in ${PAGE_FILE}`)
+  if (new Set(used).size !== used.length) throw new Error(`form order: a section component renders twice in ${PAGE_FILE}`)
+  return used.map((n) => [n, imports.get(n)!])
+}
+
+/** The input keys of one section file, in render order. */
+function sectionKeys(stem: string, inputKeys: Set<string>, calculatedKeys: string[]) {
+  const relative = `components/calculator/${stem}.tsx`
+  const text = readCopy(relative)
+  const title = /<SectionCard[\s\S]*?\btitle="([^"]+)"/.exec(text)?.[1]
+  if (!title) throw new Error(`form order: no SectionCard title in ${relative}`)
+  // String arrays declared `as const`. The [^\[\]] class keeps one match inside one array literal.
+  const arrays = new Map<string, string[]>()
+  for (const m of text.matchAll(/const\s+([A-Z_]+)\s*=\s*\[([^\[\]]*)\]\s*as\s+const/g)) {
+    const keys = [...m[2].matchAll(/["'](\w+)["']/g)].map((k) => k[1])
+    if (keys.length > 0 && keys.every((k) => inputKeys.has(k))) arrays.set(m[1], keys)
+  }
+  const body = text.slice(text.indexOf('export function'))
+  const events: { at: number; keys: string[]; flags?: boolean }[] = []
+  for (const [name, keys] of arrays) {
+    const uses = [...body.matchAll(new RegExp(`\\b${name}\\.map\\(`, 'g'))]
+    if (uses.length !== 1) throw new Error(`form order: ${name} in ${relative} renders ${uses.length} times, expected 1`)
+    events.push({ at: uses[0].index!, keys })
+  }
+  for (const m of body.matchAll(/<CalcCallout\b/g)) {
+    const named = calculatedKeys.filter((k) => text.includes(`"${k}"`) || text.includes(`'${k}'`))
+    if (named.length !== 1) throw new Error(`form order: the CalcCallout in ${relative} names ${named.length} calculated inputs, expected 1`)
+    events.push({ at: m.index!, keys: named })
+  }
+  const flagUse = /\bFLAGS\.map\(/.exec(body)
+  if (flagUse) events.push({ at: flagUse.index, keys: FLAG_KEYS, flags: true })
+  events.sort((a, b) => a.at - b.at)
+  return { title, keys: events.flatMap((e) => e.keys), flags: events.some((e) => e.flags) }
+}
+
+function buildFormOrder() {
+  const sectionOf = new Map(WEIGHT_TABLE.map((w) => [w.key as string, w.section as string]))
+  const inputKeys = new Set(sectionOf.keys())
+  const calculatedKeys = WEIGHT_TABLE.filter((w) => w.kind === 'calculated').map((w) => w.key as string)
+  const order: { section: string; title: string; keys: string[] }[] = []
+  for (const [component, stem] of pageSections()) {
+    const { title, keys, flags } = sectionKeys(stem, inputKeys, calculatedKeys)
+    if (keys.length === 0) throw new Error(`form order: ${component} (${stem}.tsx) renders no input keys`)
+    if (flags) {
+      if (keys.some((k) => !FLAG_KEYS.includes(k))) throw new Error(`form order: ${stem}.tsx mixes deal-breakers and inputs`)
+      order.push({ section: 'flags', title, keys })
+      continue
+    }
+    const sections = new Set(keys.map((k) => sectionOf.get(k)))
+    if (sections.size !== 1) throw new Error(`form order: ${stem}.tsx mixes engine sections ${[...sections].join(', ')}`)
+    order.push({ section: [...sections][0]!, title, keys })
+  }
+  const placed = order.filter((s) => s.section !== 'flags').flatMap((s) => s.keys)
+  const missing = [...inputKeys].filter((k) => !placed.includes(k))
+  const repeated = placed.filter((k, i) => placed.indexOf(k) !== i)
+  if (missing.length || repeated.length || placed.length !== 36) {
+    throw new Error(`form order: expected the 36 input keys once each; missing [${missing.join(', ')}], repeated [${repeated.join(', ')}]`)
+  }
+  const flagSections = order.filter((s) => s.section === 'flags')
+  if (flagSections.length !== 1 || flagSections[0].keys.join() !== FLAG_KEYS.join()) {
+    throw new Error('form order: expected one deal-breakers section with the 6 flags in FLAGS order')
+  }
+  return order
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -341,7 +432,10 @@ describe('export engine rules and cases', () => {
     const out = process.env.SVM_OUT
     if (!out) throw new Error('SVM_OUT is not set')
     if (ENGINE_VERSION !== '3.0.0') throw new Error(`engine version ${ENGINE_VERSION}, expected 3.0.0`)
-    write(out, 'skill/data/inputs.json', { engine_version: ENGINE_VERSION, source_commit: SOURCE_COMMIT, profile: buildProfile(), inputs: buildInputs() })
+    write(out, 'skill/data/inputs.json', {
+      engine_version: ENGINE_VERSION, source_commit: SOURCE_COMMIT, profile: buildProfile(), inputs: buildInputs(),
+      form_order: buildFormOrder(),
+    })
     write(out, 'skill/data/ladders.json', buildLadders())
     write(out, 'skill/data/flags.json', buildFlags())
     write(out, 'skill/data/comps.json', buildComps())

@@ -122,3 +122,16 @@ def test_license_scope():
 def test_mit_license_files(folder):
     text = (ROOT / folder / "LICENSE").read_text(encoding="utf-8")
     assert text.startswith("MIT License") and "Copyright (c) 2026 LIVMO" in text
+
+
+def test_readme_documents_the_drift_check():
+    text = readme()
+    section = text.split("\n## Drift check\n")[1].split("\n## ")[0]
+    assert "bash tools/export_engine.sh --check --commit origin/main" in section
+    assert "afb696d" in section
+
+
+def test_readme_headings_are_bare_noun_phrases():
+    headings = re.findall(r"^## (.+)$", readme(), flags=re.M)
+    assert "Installation" in headings and "Checks before use" in headings
+    assert "Install" not in headings and "Before you rely on it" not in headings

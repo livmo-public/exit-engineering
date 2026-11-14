@@ -22,7 +22,7 @@ Last updated: November 14, 2026.
 
 The guidebook is also available as [HTML](guidebook/saas-valuation-metrics-guidebook.html).
 
-## Install
+## Installation
 
 ### Claude.ai
 
@@ -90,7 +90,17 @@ python tools/make_sample.py examples/sample-saas-co
 
 The scripts need Python 3 and the `openpyxl` package. A rebuild gives the same files each time.
 
-## Before you rely on it
+## Drift check
+
+The engine copy follows calculator commit `afb696d`. A maintainer checks for a calculator change with this command, from the `saas-valuation-metrics/` folder:
+
+```
+bash tools/export_engine.sh --check --commit origin/main
+```
+
+The script reads the calculator checkout in `SVC_REPO` and never writes to it. Exit code 0 means no drift. Exit code 1 prints the differences. Then run the export again without `--check`, rebuild the sample, the template, and the zip, and run the tests.
+
+## Checks before use
 
 Do these checks first. The tool is new, and these items are not yet confirmed.
 

@@ -1,25 +1,34 @@
 #!/usr/bin/env bash
 # Export the SaaS valuation engine rules and test cases to JSON.
 #
-# Usage: tools/export_engine.sh [--check]
+# Usage: tools/export_engine.sh [--check] [--commit <ref>]
 #
 # Without --check, the script writes into skill/data/ and tests/fixtures/.
 # With --check, it exports to a temporary folder, diffs the result against the committed files,
 # prints the differences, and exits 1 if there are any.
+# --commit picks the calculator commit to export. The default is the pinned commit afb696d.
+# `--check --commit origin/main` reports any drift between the committed files and the calculator's main branch.
+# The written source_commit is the short hash of the commit that the ref names.
 #
-# The script only reads the calculator checkout (SVC_REPO). It uses `git archive` at a pinned commit
+# The script only reads the calculator checkout (SVC_REPO). It uses `git archive` at one commit
 # and links the checkout's node_modules into a temporary copy with a Windows junction.
+# The archive holds components/ and app/page.tsx. The export reads them as text for the form order.
 # It removes the junction with (Get-Item).Delete(), never with a recursive delete, because a
 # recursive delete through the junction would destroy the real node_modules.
 set -euo pipefail
 
 COMMIT="afb696d"
 MODE="write"
-case "${1:-}" in
-  "") ;;
-  --check) MODE="check" ;;
-  *) echo "usage: export_engine.sh [--check]" >&2; exit 2 ;;
-esac
+USAGE="usage: export_engine.sh [--check] [--commit <ref>]"
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --check) MODE="check"; shift ;;
+    --commit)
+      [ "$#" -ge 2 ] && [ -n "$2" ] || { echo "$USAGE" >&2; exit 2; }
+      COMMIT="$2"; shift 2 ;;
+    *) echo "$USAGE" >&2; exit 2 ;;
+  esac
+done
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
@@ -29,6 +38,9 @@ FILES=(skill/data/inputs.json skill/data/ladders.json skill/data/flags.json skil
 
 [ -d "$SVC/.git" ] || { echo "SVC_REPO is not a git checkout: $SVC_WIN" >&2; exit 1; }
 [ -d "$SVC/node_modules/vitest" ] || { echo "no node_modules/vitest in $SVC_WIN" >&2; exit 1; }
+
+SHORT="$(git -C "$SVC" rev-parse --verify --quiet --short=7 "$COMMIT^{commit}")" || {
+  echo "the calculator checkout has no commit named $COMMIT" >&2; exit 1; }
 
 STATUS_BEFORE="$(git -C "$SVC" status --porcelain)"
 TMP="$(mktemp -d)"
@@ -48,8 +60,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Archiving $COMMIT from $SVC_WIN"
-git -C "$SVC" archive "$COMMIT" lib data tests package.json tsconfig.json vitest.config.ts | tar -x -C "$TMP"
+echo "Archiving $COMMIT ($SHORT) from $SVC_WIN"
+git -C "$SVC" archive "$SHORT" lib data tests components app/page.tsx package.json tsconfig.json vitest.config.ts   | tar -x -C "$TMP"
 
 # Keep the vite cache inside the temp copy, so the run writes nothing into the calculator's node_modules.
 sed -i "s#plugins: \[react()\],#plugins: [react()], cacheDir: '.vite-cache',#" "$TMP/vitest.config.ts"
@@ -59,7 +71,7 @@ powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path '$(cygpath
 cp "$HERE/export_engine/export.test.ts" "$TMP/tests/__export__.test.ts"
 
 echo "Running the export (this takes 1 to 3 minutes)"
-(cd "$TMP" && SVM_OUT="$(cygpath -m "$OUT")" SVM_COMMIT="$COMMIT" npx vitest run tests/__export__.test.ts)
+(cd "$TMP" && SVM_OUT="$(cygpath -m "$OUT")" SVM_COMMIT="$SHORT" npx vitest run tests/__export__.test.ts)
 
 for f in "${FILES[@]}"; do
   [ -s "$OUT/$f" ] || { echo "export did not write $f" >&2; exit 1; }

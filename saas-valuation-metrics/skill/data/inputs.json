@@ -6357,5 +6357,85 @@
       "why": "Contract term is the contractual floor under your revenue. Buyers model month-to-month revenue as at risk.",
       "fix": "Offer a discount for annual prepay and auto-renew terms."
     }
+  ],
+  "form_order": [
+    {
+      "section": "company",
+      "title": "Your company",
+      "keys": [
+        "companyAge",
+        "recurringRevenuePercent",
+        "customerConcentration"
+      ]
+    },
+    {
+      "section": "growth",
+      "title": "Growth and retention",
+      "keys": [
+        "growthRate",
+        "cagr3y",
+        "grr",
+        "nrr",
+        "logoChurn",
+        "expansionArrPercent",
+        "contractCoverage"
+      ]
+    },
+    {
+      "section": "profit",
+      "title": "Profitability and efficiency",
+      "keys": [
+        "grossMargin",
+        "ebitdaMargin",
+        "yearsProfitable",
+        "ruleOf40",
+        "ltvCacRatio",
+        "newCacRatio",
+        "salesMarketingPercent",
+        "cacPaybackPeriod",
+        "arrPerEmployee"
+      ]
+    },
+    {
+      "section": "operations",
+      "title": "How the business runs",
+      "keys": [
+        "financialQuality",
+        "managementTeam",
+        "ownerDependence",
+        "operatingSystem",
+        "customerOperations",
+        "revenueOperations"
+      ]
+    },
+    {
+      "section": "product",
+      "title": "Product, market and legal",
+      "keys": [
+        "deliveryModel",
+        "productDifferentiation",
+        "technologyPlatform",
+        "engineeringMaturity",
+        "securityPosture",
+        "legalReadiness",
+        "marketIntelligence",
+        "marketGrowth",
+        "marketAttractiveness",
+        "totalAddressableMarket",
+        "marketPosition"
+      ]
+    },
+    {
+      "section": "flags",
+      "title": "Deal-breakers",
+      "keys": [
+        "litigation",
+        "ipAssignment",
+        "taxCurrent",
+        "noDownYear",
+        "cashStable",
+        "assignableContracts"
+      ]
+    }
   ]
 }
