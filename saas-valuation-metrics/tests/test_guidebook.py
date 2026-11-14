@@ -418,3 +418,16 @@ def test_pdf_text_stays_clear_of_the_footer():
             assert [w["text"] for w in body if w["bottom"] > top - 4] == [], f"page {number} reaches the footer"
             assert all(0 <= w["x0"] and w["x1"] <= page.width + 0.5 and w["bottom"] <= page.height
                        for w in words), f"page {number} has text outside the page"
+
+
+def test_final_review_text_fixes(guidebook, sop):
+    """T6-120, T6-121, and T6-123."""
+    assert "more than any other input" not in guidebook
+    assert guidebook.count("more points than any other input except GRR") == 2
+    assert "1 years" not in guidebook
+    assert "| 300000 or more |" not in guidebook and "| $300,000 or more | 4 |" in guidebook
+    assert "| $150,000 or more | 2 |" in guidebook
+    assert "If ARR is more than 25 percent above TTM revenue" in sop
+    phase5 = sop.split("## Phase 5")[1].split("\n## ")[0]
+    assert "Reuse your sheet" not in phase5 and "`answers.json`" in phase5
+    assert "`answers.json`" in sop.split("## Phase 2")[1].split("\n## ")[0]

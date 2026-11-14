@@ -47,7 +47,7 @@ Goal: answer every input that you can, and list the files for the rest.
 6. Upload the file when the skill asks for it. The skill calculates the number.
 7. Check each formula and each number. Approve it or correct it.
 8. Say "finish now" to stop early. The skill values the company with the inputs it has.
-9. Save the output sheet.
+9. Save the output sheet and the `answers.json` file. Phase 5 uses the file next quarter.
 
 Output: a values-only sheet with 4 tabs, and the valuation with its range.
 
@@ -59,7 +59,7 @@ Goal: test the sheet before you trust it.
 
 1. Open the Summary tab. Read the value, the range, the method, and the score.
 2. Read the percent answered. A low percent gives a wide range.
-3. Check the note on ARR and TTM revenue. If ARR is 25 percent above TTM revenue, reconcile the 2 numbers.
+3. Check the note on ARR and TTM revenue. If ARR is more than 25 percent above TTM revenue, reconcile the 2 numbers.
 4. Open the Metrics tab. Check each calculated value against what you know of your business.
 5. Check each add-back on the EBITDA row. Each one needs an amount and a reason.
 6. Open the Deal-breakers tab. Check each "no" and each "not sure".
@@ -93,7 +93,7 @@ Goal: track your value over time.
 
 1. Set a calendar reminder for each quarter.
 2. Export the same files again. Use the list from Phase 1.
-3. Run the skill again. Reuse your sheet from the last quarter.
+3. Run the skill again. Give the skill the `answers.json` file that you saved last quarter.
 4. Compare the score and the value with the last quarter.
 5. Name the gap that you worked on. Check if its input moved.
 6. Enter the changed values at the website. Save them.

@@ -39,7 +39,7 @@ A small company needs a clean base: sound books and a customer base without one 
 A buyer reads four groups of facts, in this order.
 
 1. **Retention.** Customers that stay make revenue repeat. A low GRR caps the multiple.
-2. **Growth.** Growth drives the multiple more than any other input.
+2. **Growth.** Growth carries more points than any other input except GRR.
 3. **Profit and efficiency.** Margin, years of profit, and the cost to win a customer show if the model works.
 4. **Sellability.** Books, team, systems, and legal files decide how fast and how cleanly a deal closes.
 
@@ -484,7 +484,7 @@ On the website: ARR Growth Rate (YoY)
 
 #### What it is
 
-ARR growth is the rise in ARR over the last 12 months, as a percent. It drives the multiple more than any other input.
+ARR growth is the rise in ARR over the last 12 months, as a percent. It carries more points than any other input except GRR.
 
 #### Why buyers care
 
@@ -1089,7 +1089,7 @@ The bands do not change with the stage.
 |---|---|---|
 | Proven | 3 years or more | 4 |
 | Established | 2 years or more | 3 |
-| Emerging | 1 years or more | 2 |
+| Emerging | 1 year or more | 2 |
 | Not yet profitable | Any other value | 1 |
 
 To raise the score: Hold EBITDA above 0 each year. Cut spend that does not pay back in the same year.
@@ -1441,9 +1441,9 @@ The bands do not change with the stage.
 
 | Level | Threshold | Points |
 |---|---|---|
-| Excellent | 300000 or more | 4 |
-| Good | 200000 or more | 3 |
-| Average | 150000 or more | 2 |
+| Excellent | $300,000 or more | 4 |
+| Good | $200,000 or more | 3 |
+| Average | $150,000 or more | 2 |
 | Low | Any other value | 1 |
 
 To raise the score: Automate repeat work before you hire. Check each open role against the ARR that it adds.
