@@ -111,7 +111,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "This is the most important driver of valuation multiples. High growth signals strong market demand, product-market fit, and execution.",
+      "fix": "Focus on a combination of new customer acquisition and expansion from existing customers (NRR). Invest in high-ROI sales and marketing channels."
     },
     {
       "key": "grr",
@@ -151,7 +153,9 @@
           "points": 0
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "This is the truest measure of customer satisfaction and product stickiness. A high GRR proves your customer base is stable and 'non-leaky,' a fundamental requirement for a premium valuation.",
+      "fix": "Deeply analyze churn reasons. Strengthen customer success playbooks and onboarding processes. Monitor at-risk accounts with health scoring and proactive outreach."
     },
     {
       "key": "nrr",
@@ -1381,7 +1385,9 @@
             "points": 0
           }
         ]
-      }
+      },
+      "why": "An NRR over 100% means your business grows revenue *even if you don't sign a single new customer*. This is a powerful indicator of product value, pricing power, and capital efficiency.",
+      "fix": "Implement usage-based pricing tiers, create valuable add-on modules, and empower your Customer Success team to own and drive expansion revenue."
     },
     {
       "key": "ltvCacRatio",
@@ -1416,7 +1422,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "This is the ultimate measure of your go-to-market profitability. It answers the question: 'For every dollar we spend to get a customer, how many dollars of gross profit do we get back?' A high ratio proves your growth engine is scalable and sustainable.",
+      "fix": "Increase LTV by improving retention (lower churn) and driving upsells. Decrease CAC by optimizing ad spend, improving website conversion rates, and focusing on more efficient acquisition channels."
     },
     {
       "key": "newCacRatio",
@@ -2421,7 +2429,9 @@
             "points": 1
           }
         ]
-      }
+      },
+      "why": "Directly measures the efficiency of your new customer acquisition engine. Lower is better.",
+      "fix": "Optimize ad spend, improve sales conversion rates, focus on high-ROI marketing."
     },
     {
       "key": "salesMarketingPercent",
@@ -3426,7 +3436,9 @@
             "points": 1
           }
         ]
-      }
+      },
+      "why": "Indicates go-to-market efficiency. Lower is better, assuming growth targets are met.",
+      "fix": "Focus on lower-cost acquisition channels, improve conversion funnels."
     },
     {
       "key": "grossMargin",
@@ -3461,7 +3473,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "High margins indicate a scalable, efficient business model. Low margins can signal operational issues or underpricing.",
+      "fix": "Accurately track all COGS. Optimize infrastructure costs, automate support processes, and review pricing."
     },
     {
       "key": "ebitdaMargin",
@@ -3496,7 +3510,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Measures operating profitability and cash generation. A clear path to positive EBITDA is critical for valuation.",
+      "fix": "Control operating expenses, improve gross margin, and ensure revenue scales faster than costs."
     },
     {
       "key": "yearsProfitable",
@@ -3531,7 +3547,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Buyers pay for earnings they can underwrite. One profitable year can be a one-off. Three or more show the business funds itself through cycles, which widens the buyer pool and supports an earnings-based price.",
+      "fix": "Hold EBITDA above zero every year. Cut discretionary spend before a sale year rather than after. Keep clean, closed books so the streak is provable."
     },
     {
       "key": "ruleOf40",
@@ -3566,7 +3584,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "A score > 40% demonstrates a healthy trade-off between growth and profit, indicating a high-performing and efficient SaaS business.",
+      "fix": "Balance growth investments with profitability. Focus on efficient growth channels."
     },
     {
       "key": "cacPaybackPeriod",
@@ -4571,7 +4591,9 @@
             "points": 1
           }
         ]
-      }
+      },
+      "why": "A vital measure of capital efficiency. Shorter payback fuels faster growth.",
+      "fix": "Reduce CAC by optimizing channels, or increase ARPA via pricing."
     },
     {
       "key": "expansionArrPercent",
@@ -5576,7 +5598,9 @@
             "points": 1
           }
         ]
-      }
+      },
+      "why": "High expansion indicates strong product value and reduces dependence on costly new customer acquisition.",
+      "fix": "Create expansion opportunities through usage tiers, add-ons, and customer success programs."
     },
     {
       "key": "arrPerEmployee",
@@ -5611,7 +5635,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Measures operational efficiency and scalability. Higher ratios indicate lean, efficient operations.",
+      "fix": "Automate processes, improve employee productivity, focus on high-value activities."
     },
     {
       "key": "companyAge",
@@ -5646,7 +5672,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Mature companies with proven track records are less risky investments. However, very young high-growth companies can also command premiums.",
+      "fix": "Focus on building sustainable growth and operational maturity over time."
     },
     {
       "key": "recurringRevenuePercent",
@@ -5681,7 +5709,9 @@
           "points": 1
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Recurring revenue is predictable and valuable. One-time revenue is discounted heavily by buyers.",
+      "fix": "Convert one-time services to recurring subscriptions. Focus on subscription-based pricing."
     },
     {
       "key": "customerConcentration",
@@ -5733,7 +5763,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "High customer concentration creates significant risk. If your biggest customer leaves, it could cripple the business.",
+      "fix": "Diversify your customer base, avoid over-dependence on any single client."
     },
     {
       "key": "deliveryModel",
@@ -5785,7 +5817,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Scalable delivery models command higher multiples. High-touch models limit growth potential.",
+      "fix": "Automate onboarding, reduce custom work, build self-service capabilities."
     },
     {
       "key": "productDifferentiation",
@@ -5837,7 +5871,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Differentiated products have pricing power and are harder to replace. Commodities compete on price.",
+      "fix": "Double down on solving a specific niche problem better than anyone else."
     },
     {
       "key": "technologyPlatform",
@@ -5889,7 +5925,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "A modern tech stack reduces maintenance costs and makes post-acquisition integration easier. Legacy code is technical debt.",
+      "fix": "Invest in refactoring, improve documentation, migrate to scalable infrastructure."
     },
     {
       "key": "marketGrowth",
@@ -5941,7 +5979,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "A business in a growing market has natural tailwinds that reduce risk and increase upside potential.",
+      "fix": "Position your company within the fastest-growing segments of your market. Use credible third-party research to validate market growth claims."
     },
     {
       "key": "marketAttractiveness",
@@ -5993,7 +6033,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "Buyers look for structurally favorable markets with room for consolidation and high customer LTV.",
+      "fix": "Focus on sub-markets where your solution is sticky. Map out the buyer universe and highlight why your niche is a strategic entry point."
     },
     {
       "key": "totalAddressableMarket",
@@ -6045,7 +6087,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "A large and clearly defined TAM tells buyers your business has long-term headroom for growth.",
+      "fix": "Build a bottoms-up TAM model (Number of Ideal Customers x ACV). Define adjacent markets you can expand into."
     },
     {
       "key": "marketPosition",
@@ -6097,7 +6141,9 @@
           "points": 4
         }
       ],
-      "tiers_by_profile": null
+      "tiers_by_profile": null,
+      "why": "A company that 'owns' its segment commands pricing power, attracts inbound interest, and fends off competitors.",
+      "fix": "Invest in brand clarity and consistent messaging to your ICP. Publish case studies and competitive win stories."
     },
     {
       "key": "financialQuality",
@@ -6259,7 +6305,9 @@
         20,
         15
       ],
-      "higher_better": true
+      "higher_better": true,
+      "why": "Buyers read growth as a 2 to 3 year track record, not one good year.",
+      "fix": "Show 3 years of growth with no down year, and explain any dip with a one-line cause."
     },
     {
       "key": "logoChurn",
@@ -6281,7 +6329,9 @@
         2,
         1.5
       ],
-      "higher_better": false
+      "higher_better": false,
+      "why": "Logo churn is the churn buyers model first. It sets the replacement cost of your growth.",
+      "fix": "Find the cohort that stays and sell only to it. Fix onboarding for the rest."
     },
     {
       "key": "contractCoverage",
@@ -6303,7 +6353,9 @@
         60,
         70
       ],
-      "higher_better": true
+      "higher_better": true,
+      "why": "Contract term is the contractual floor under your revenue. Buyers model month-to-month revenue as at risk.",
+      "fix": "Offer a discount for annual prepay and auto-renew terms."
     }
   ]
 }

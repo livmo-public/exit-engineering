@@ -4,9 +4,10 @@
 Function names follow lib/valuation-engine.ts, lib/metrics-config.ts and lib/checklist/*.ts in snake_case.
 The rules load from the JSON files in skill/data. Standard library only.
 
-  valuate(answers, engine)   the engine as written: no snapping, no range check (parity with the website)
-  prepare(answers, engine)   validates and snaps answers the way the form does
-  evaluate(answers, engine)  prepare, then valuate; the CLI uses this
+  evaluate(answers, engine)  the public entry point (CLI, build_sheet, the skill): prepare, then valuate.
+                             Returns the valuate dict with `entered` and `warnings` filled in.
+  prepare(answers, engine)   validates and snaps answers the way the website form does
+  valuate(answers, engine)   the raw engine port: no snapping, no range check. Parity tests call this.
 """
 from __future__ import annotations
 
@@ -568,7 +569,10 @@ def _entered_from(answers: dict, engine: Engine) -> dict:
 
 
 def valuate(answers: dict, engine: Engine, prepared: Prepared | None = None) -> dict:
-    """The engine as written: scores the answers as given. Call prepare() first to validate and snap them."""
+    """The raw engine port: scores the answers as given, with no validation or snapping.
+
+    This is the function the parity tests call. Application code calls evaluate() instead.
+    """
     profile = answers.get("profile") or {}
     values = answers.get("values") or {}
     flags = answers.get("flags") or {}
@@ -636,15 +640,31 @@ def _snap(value: float, step: float, lo: float, hi: float):
     return _clean(max(lo, min(hi, snapped)))
 
 
+def _impossible(item: dict, n: float) -> bool:
+    """True for a value the form could never record: it raises instead of clamping."""
+    if item["kind"] in ("select", "ladder"):
+        return True
+    if item["min"] >= 0 and n < 0:
+        return True
+    return (item.get("unit") or "").startswith("%") and item["max"] == 100 and n > 100
+
+
+def _clamp_warning(key: str, n: float, item: dict, recorded) -> str:
+    return (f"{key} {fmt_num(n)} is outside the website range {_range_text(item)}. "
+            f"The website records {fmt_num(recorded)}.")
+
+
 def _prepare_profile(profile: dict, engine: Engine, warnings: list) -> dict:
     out = dict(profile)
     arr_spec = next(p for p in engine.inputs["profile"] if p["key"] == "arr")
     if num(profile.get("arr")) is None:
         raise InputError("arr: a number is required (the contracted ARR in dollars)")
     arr = float(profile["arr"])
-    if not arr_spec["min"] <= arr <= arr_spec["max"]:
+    if arr < arr_spec["min"]:
         raise InputError(f"arr: {fmt_num(arr)} is outside the allowed range {_range_text(arr_spec)}")
     out["arr"] = _snap(arr, arr_spec["step"], arr_spec["min"], arr_spec["max"])
+    if arr > arr_spec["max"]:
+        warnings.append(_clamp_warning("arr", arr, arr_spec, out["arr"]))
     for spec in engine.inputs["profile"]:
         if "options" not in spec:
             continue
@@ -668,20 +688,27 @@ def _prepare_value(item: dict, value, warnings: list):
         if n not in allowed:
             raise InputError(f"{key}: {fmt_num(n)} is not one of the allowed values {allowed}")
         return _clean(n)
-    if not item["min"] <= n <= item["max"]:
+    out_of_range = not item["min"] <= n <= item["max"]
+    if out_of_range and _impossible(item, n):
         raise InputError(f"{key}: {fmt_num(n)} is outside the allowed range {_range_text(item)}")
-    if (item.get("unit") or "").startswith("%") and 0 < n <= FRACTION_WARN_MAX:
+    snapped = _snap(n, item["step"], item["min"], item["max"])
+    if out_of_range:
+        warnings.append(_clamp_warning(key, n, item, snapped))
+    elif (item.get("unit") or "").startswith("%") and item["max"] >= 100 and 0 < n <= FRACTION_WARN_MAX:
         pct = fmt_num(round(n * 100, 6))
         warnings.append(f"{key} {fmt_num(n)} looks like a fraction. The input is a percent, so {fmt_num(n)} means "
                         f"{fmt_num(n)} percent. Enter {pct} if you mean {pct} percent.")
-    return _snap(n, item["step"], item["min"], item["max"])
+    return snapped
 
 
 def prepare(answers: dict, engine: Engine) -> Prepared:
     """Validate answers and apply the form's step and clamp rules.
 
-    Raises InputError for a value outside min to max. Warns for a percent input from 0 to 1.5 and for a
-    profile option outside the form list. Select values of 0 become None (unanswered).
+    Raises InputError only for a value the form cannot record: a percent input with max 100 above 100, a
+    negative value on an input with min 0 or more, a ladder rung or select value that does not exist.
+    Any other value outside min to max is clamped like the website, with a warning. Also warns for a percent
+    input (max 100 or more) from 0 to 1.5, which may be a fraction, and for a profile option outside the form
+    list. Select values of 0 become None (unanswered).
     """
     warnings: list = []
     profile = _prepare_profile(answers.get("profile") or {}, engine, warnings)
@@ -709,7 +736,10 @@ def prepare(answers: dict, engine: Engine) -> Prepared:
 
 
 def evaluate(answers: dict, engine: Engine) -> dict:
-    """prepare(), then valuate() on the prepared answers."""
+    """The public entry point: prepare() the answers, then valuate() them.
+
+    Returns the valuate() dict plus `entered` (the values as the form records them) and `warnings`.
+    """
     prepared = prepare(answers, engine)
     return valuate(prepared.answers, engine, prepared)
 

@@ -38,7 +38,7 @@ def test_matches_engine(case, engine):
     assert [c["key"] for c in r["concerns"]] == e["concerns"]
     assert abs(r["valuation"] - e["valuation"]) <= 1
     assert abs(r["low"] - e["low"]) <= 1 and abs(r["high"] - e["high"]) <= 1
-    # The fixture rounds coverage to 6 places.
+    # Tolerance 1e-6, not 1e-9: the fixture rounds coverage to 6 places (controller ruling).
     assert abs(r["coverage"] - e["coverage"]) < 1e-6
     assert abs(r["multiple"] - e["multiple"]) < 1e-5
 
@@ -156,3 +156,49 @@ def test_cli_writes_result_and_exits_2_on_input_error(tmp_path, svm_root):
                           "--out", str(out)], capture_output=True, text=True)
     assert run.returncode == 2
     assert "grr" in run.stderr
+
+
+def test_clamps_possible_out_of_range(engine):
+    case = _case("lumen-ai")
+    p = prepare(_answers(case), engine)
+    assert p.answers["values"]["ebitdaMargin"] == -30
+    assert any("ebitdaMargin" in w and "-60" in w and "-30" in w and "-30 to" in w for w in p.warnings)
+
+
+@pytest.mark.parametrize("cid", ["lumen-ai", "harbor-studio"])
+def test_fixture_cases_run_through_evaluate(cid, engine):
+    r = evaluate(_answers(_case(cid)), engine)
+    assert r["warnings"]
+
+
+def test_negative_on_nonnegative_input_raises(engine):
+    a = _answers(_case("pocket-ledger"))
+    a["values"] = {**a["values"], "logoChurn": -1}
+    with pytest.raises(InputError, match="logoChurn"):
+        prepare(a, engine)
+
+
+def test_ladder_rung_below_zero_raises(engine):
+    a = _answers(_case("pocket-ledger"))
+    a["values"] = {**a["values"], "financialQuality": -1}
+    with pytest.raises(InputError, match="financialQuality"):
+        prepare(a, engine)
+
+
+def test_select_outside_options_raises(engine):
+    a = _answers(_case("pocket-ledger"))
+    a["values"] = {**a["values"], "deliveryModel": 9}
+    with pytest.raises(InputError, match="deliveryModel"):
+        prepare(a, engine)
+
+
+def test_low_percent_with_small_max_never_warns(engine):
+    a = _answers(_case("pocket-ledger"))
+    a["values"] = {**a["values"], "logoChurn": 1.0}
+    assert not any("logoChurn" in w for w in prepare(a, engine).warnings)
+
+
+def test_concerns_carry_why_and_fix(engine):
+    r = valuate(_answers(_case("lumen-ai")), engine)
+    gaps = [c for c in r["concerns"] if c["kind"] == "gap"]
+    assert gaps and all(c["why"] and c["fix"] for c in gaps)

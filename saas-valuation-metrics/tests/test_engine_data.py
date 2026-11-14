@@ -209,3 +209,10 @@ def test_no_vendor_name(svm_root, denylist):
             continue
         hits += [(str(path.relative_to(svm_root)), term) for term in denylist if term in text]
     assert hits == []
+
+
+def test_non_ladder_inputs_have_why_and_fix(inputs):
+    for i in inputs["inputs"]:
+        if i["kind"] == "ladder":
+            continue
+        assert i.get("why") and i.get("fix"), i["key"]

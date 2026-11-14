@@ -72,6 +72,11 @@ function profileTiers(metric: any) {
   return { tiers: null, tiers_by_profile: byProfile }
 }
 
+/** The why and fix text the engine's metricEducation returns. */
+function education(m: any) {
+  return { why: m.education?.whyItMatters ?? null, fix: m.education?.howToImprove ?? null }
+}
+
 function buildInputs() {
   const inputs = WEIGHT_TABLE.map((w) => {
     const base: Record<string, unknown> = {
@@ -80,20 +85,20 @@ function buildInputs() {
     }
     if (w.kind === 'slider' || w.kind === 'calculated') {
       const m: any = metricByKey(w.key)
-      return { ...base, min: m.min, max: m.max, step: m.step, unit: m.unit ?? null, ...profileTiers(m) }
+      return { ...base, min: m.min, max: m.max, step: m.step, unit: m.unit ?? null, ...profileTiers(m), ...education(m) }
     }
     if (w.kind === 'select') {
       const m: any = metricByKey(w.key)
       // The select component stores option i (0-based) as the value i + 1. Zero means unanswered.
       const options = m.options.map((o: any, i: number) => ({ label: o.label, value: i + 1 }))
-      return { ...base, options, ...profileTiers(m) }
+      return { ...base, options, ...profileTiers(m), ...education(m) }
     }
     if (w.kind === 'ladder') {
       const l = LADDERS.find((x) => x.key === w.key)!
       return { ...base, min: 0, max: ladderTopRung(l), step: 1 }
     }
     const n = NUMBER_INPUTS.find((x) => x.key === w.key)!
-    return { ...base, min: n.min, max: n.max, step: n.step, unit: n.unit, bm: [...n.bm], higher_better: n.higherBetter }
+    return { ...base, min: n.min, max: n.max, step: n.step, unit: n.unit, bm: [...n.bm], higher_better: n.higherBetter, why: n.why, fix: n.fix }
   })
   const total = inputs.reduce((s, i: any) => s + i.weight, 0)
   if (inputs.length !== 36 || total !== 81) throw new Error(`expected 36 inputs and weight 81, got ${inputs.length} and ${total}`)
