@@ -1,4 +1,5 @@
 """Checks on the exported engine rules and test cases (skill/data and tests/fixtures)."""
+import re
 import json
 
 import pytest
@@ -207,6 +208,8 @@ def test_no_vendor_name(svm_root, denylist):
             text = path.read_text(encoding="utf-8").lower()
         except UnicodeDecodeError:
             continue
+        # Embedded fonts and logos in the guidebook HTML are base64; a short term can match inside them by chance.
+        text = re.sub(r"base64,[a-z0-9+/=]+", "base64,", text)
         hits += [(str(path.relative_to(svm_root)), term) for term in denylist if term in text]
     assert hits == []
 
