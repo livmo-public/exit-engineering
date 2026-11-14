@@ -403,3 +403,44 @@ def test_cli_refuses_billing_lumps(tmp_path, fixtures, scripts_dir):
          "--out", str(tmp_path / "x.json")], capture_output=True, text=True)
     assert result.returncode != 0
     assert "MRR" in result.stderr
+
+
+def _flat_rows(months, customers=4, skip=()):
+    return [{"customer": f"C{c}", "month": month, "mrr": 100.0}
+            for month in months for c in range(customers) if (c, month) not in skip]
+
+
+MONTHS_14 = [f"2025-{n:02d}" for n in range(1, 13)] + ["2026-01", "2026-02"]
+
+
+def test_month_missing_for_every_customer_is_rejected():
+    """4 customers at 100 a month for 14 months, 2025-07 absent for all: refuse and name it."""
+    rows = _flat_rows([mo for mo in MONTHS_14 if mo != "2025-07"])
+    with pytest.raises(m.FileShapeError) as error:
+        m.compute_from_mrr(rows)
+    assert "2025-07" in str(error.value)
+    assert "every month" in str(error.value)
+
+
+def test_all_missing_months_are_named():
+    rows = _flat_rows([mo for mo in MONTHS_14 if mo not in ("2025-07", "2025-09")])
+    with pytest.raises(m.FileShapeError) as error:
+        m.compute_from_mrr(rows)
+    assert "2025-07" in str(error.value) and "2025-09" in str(error.value)
+
+
+def test_as_of_outside_file_is_rejected():
+    rows = _flat_rows(MONTHS_14)
+    for bad in ("2024-12", "2026-03"):
+        with pytest.raises(m.FileShapeError):
+            m.compute_from_mrr(rows, as_of=bad)
+
+
+def test_one_customer_missing_one_month_still_computes():
+    """C0 has no row in 2025-07 (3 other customers do). C0 counts as churned in 2025-07 and
+    new again in 2025-08. 12 months to M = 2026-02 are 2025-03 to 2026-02. In 2025-07 the prior
+    month has 4 active and 1 is absent: 25%. In 2025-08 the prior month has 3 active and none is
+    lost: 0%. All other months are 0%. Mean = 25 / 12 = 2.0833%."""
+    rows = _flat_rows(MONTHS_14, skip={(0, "2025-07")})
+    metrics = by_key(m.compute_from_mrr(rows))
+    assert metrics["logoChurn"].value == pytest.approx(25 / 12)

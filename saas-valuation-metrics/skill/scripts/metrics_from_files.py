@@ -343,7 +343,19 @@ def _check_not_billing_lumps(series: dict, first: int, last: int) -> None:
 
 
 def compute_from_mrr(rows: list[dict], as_of: str | None = None) -> list[Metric]:
+    """Calculate the MRR metrics as of a month.
+
+    A month inside the file range with no rows at all raises FileShapeError, because it would
+    count as 100% churn. One customer missing one month stays as it is: that customer counts
+    as churned in the gap month and as new when it returns.
+    """
     series, first, last = _build_series(rows)
+    present = {_idx(r["month"]) for r in rows}
+    holes = [_month(i) for i in range(first, last + 1) if i not in present]
+    if holes:
+        raise FileShapeError(
+            f"the file has no rows for {', '.join(holes)}. Export MRR again with every month "
+            f"from {_month(first)} to {_month(last)}.")
     _check_not_billing_lumps(series, first, last)
     cur = _idx(as_of) if as_of else last
     if not first <= cur <= last:
