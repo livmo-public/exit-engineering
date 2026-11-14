@@ -161,11 +161,12 @@ Also keep a list of the files in hand and a list of the files already asked for.
 
 ## Steps for the model
 
-1. Read `data/guide.json`. Walk the `inputs` in the order given. Skip the 4 profile keys. Phase 2 collected them.
-2. For each input, run the loop below. The `section` field names the group: `company`, `growth`, `profit`, `product`, `ladders`, or `flags`.
-3. After the last input with the section `growth`, open `core/4-checkpoint.md`. Then return here and continue with `profit`.
-4. When the last input is done, open `core/5-valuation.md`.
-5. If the founder says `finish now`, stop. Open `core/5-valuation.md`. Do not ask for the other inputs.
+1. Read `data/guide.json`. Walk the `inputs` in the order given. It is the order of the website form and of the sheet.
+2. Skip the 4 profile keys. Phase 2 collected them.
+3. For each input, run the loop below. The `section` field names the form section: `company`, `growth`, `profit`, `operations`, `product`, or `flags`.
+4. After the last input with the section `growth`, open `core/4-checkpoint.md`. Then return here and continue with `profit`.
+5. When the last input is done, open `core/5-valuation.md`.
+6. If the founder says `finish now`, stop. Open `core/5-valuation.md`. Do not ask for the other inputs.
 
 ## The loop for one input
 
@@ -409,8 +410,12 @@ Read the input in `data/inputs.json`. Use its `kind`.
 
 1. Write the 4 tables as Markdown in this order: Summary, Metrics, To gather, Deal-breakers.
 2. Use these Metrics columns: Input, Exact value, Value to enter on the website, Source, Points, Max points, Weight, Benchmark, Status.
-3. Use these To gather columns: Input, File, Where to find it, Unlocks.
-4. Use these Deal-breakers columns: Deal-breaker, Your answer, Cap if "no", Why buyers care.
+3. Put the 4 profile fields first in the Metrics rows. Then put the inputs in the order of `form_order` in `data/inputs.json`.
+4. Put the reported EBITDA margin right after the EBITDA margin. Put the add-backs last.
+5. In the website column, write a select as its number and label, such as `3: Clear Differentiation`.
+6. Write a ladder as its level and the level text. Write a profile answer as its label, such as `Sales-led`.
+7. Use these To gather columns: Input, File, Where to find it, Unlocks.
+8. Use these Deal-breakers columns: Deal-breaker, Your answer, Cap if "no", Why buyers care.
 
 ## Owner text
 

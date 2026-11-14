@@ -95,19 +95,73 @@ def test_summary_labels(tmp_path, engine):
     assert "https://saasvaluation.livmo.com" in links
 
 
+def _form_labels(spec):
+    """The profile labels, then the 36 input labels in website form order, with the reported EBITDA row."""
+    labels = {i["key"]: i["label"] for i in spec["inputs"]}
+    expected = [p["label"] for p in spec["profile"]]
+    for section in spec["form_order"]:
+        if section["section"] == "flags":
+            continue
+        for key in section["keys"]:
+            expected.append(labels[key])
+            if key == "ebitdaMargin":
+                expected.append("EBITDA margin, reported (not scored)")
+    return expected
+
+
 def test_metrics_rows_in_website_order(tmp_path, engine, data_dir):
-    path, *_ = _build(tmp_path, engine)
+    path, *_ = _build(tmp_path, engine, addbacks=[{"label": "Owner car", "amount": 12000, "reason": "Personal"}])
     rows = _rows(load_workbook(path)["Metrics"])
     assert rows[0][:9] == HEADER
     spec = json.loads((data_dir / "inputs.json").read_text(encoding="utf-8"))
-    expected = [p["label"] for p in spec["profile"]]
-    for item in spec["inputs"]:
-        expected.append(item["label"])
-        if item["key"] == "ebitdaMargin":
-            expected.append("EBITDA margin, reported (not scored)")
+    expected = _form_labels(spec)
     labels = [r[0] for r in rows[1:]]
     assert labels[:len(expected)] == expected
     assert len(expected) == 4 + 36 + 1
+    assert labels[len(expected):] == ["Add-back: Owner car"]
+    # The website form order, not the engine order: company first, then growth with the 3-year CAGR second.
+    assert labels[4:9] == ["Company Age", "Recurring Revenue %", "Customer Concentration", "ARR Growth Rate (YoY)",
+                           "3-year ARR CAGR"]
+
+
+def test_form_order_keys_refuses_a_bad_order(data_dir):
+    spec = json.loads((data_dir / "inputs.json").read_text(encoding="utf-8"))
+    assert len(build_sheet.form_order_keys(spec)) == 36
+    with pytest.raises(ValueError, match="form_order"):
+        build_sheet.form_order_keys({**spec, "form_order": []})
+    short = [dict(s, keys=s["keys"][1:]) if s["section"] == "growth" else s for s in spec["form_order"]]
+    with pytest.raises(ValueError, match="form_order"):
+        build_sheet.form_order_keys({**spec, "form_order": short})
+
+
+def test_website_column_shows_the_website_labels(tmp_path, engine):
+    answers = _answers()
+    answers["values"].update({"productDifferentiation": 3, "financialQuality": 2, "customerConcentration": 4})
+    result = evaluate(answers, engine)
+    path = build_sheet.build_sheet(answers, result, {}, [], "Acme", date(2026, 11, 14), None, tmp_path / "l.xlsx")
+    by = {r[0]: r for r in _rows(load_workbook(path)["Metrics"])}
+    assert by["Product Differentiation"][1] == 3
+    assert by["Product Differentiation"][2] == "3: Clear Differentiation"
+    assert by["Customer Concentration"][2] == "4: Well Diversified (<10%)"
+    assert by["Financial readiness"][1] == 2
+    assert by["Financial readiness"][2] == "2: Accrual books, SaaS chart of accounts, revenue recognized over the term"
+    assert by["Average contract value"][1] == "5-10K" and by["Average contract value"][2] == "$5K - $10K"
+    assert by["Go-to-market motion"][2] == "Sales-led"
+    assert by["Pricing model"][2] == "Subscription"
+    assert by["Total Revenue (ARR)"][2] == 2000000
+    assert by[GRR_LABEL][2] == 90
+    assert by["Market Growth"][2] is None
+
+
+def test_website_column_keeps_a_profile_value_outside_the_form_list(tmp_path, engine):
+    answers = _answers()
+    answers["profile"]["acv"] = "5-25K"
+    answers["profile"]["pricing"] = "usage"
+    result = evaluate(answers, engine)
+    path = build_sheet.build_sheet(answers, result, {}, [], "Acme", date(2026, 11, 14), None, tmp_path / "p.xlsx")
+    by = {r[0]: r for r in _rows(load_workbook(path)["Metrics"])}
+    assert by["Average contract value"][2] == "5-25K"
+    assert by["Pricing model"][2] == "Usage-based"
 
 
 def test_metrics_values(tmp_path, engine):
@@ -255,7 +309,7 @@ def test_template_is_empty_layout(tmp_path, data_dir):
         "https://saasvaluation.livmo.com"]
     spec = json.loads((data_dir / "inputs.json").read_text(encoding="utf-8"))
     rows = _rows(wb["Metrics"])
-    assert rows[5][0] == spec["inputs"][0]["label"]
+    assert [r[0] for r in rows[1:]] == _form_labels(spec)
     assert len(rows) == 1 + 4 + 36 + 1
     for r in rows[1:]:
         assert r[1] is None and r[2] is None and r[3] is None and r[4] is None

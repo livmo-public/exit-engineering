@@ -94,7 +94,27 @@ def _load(data_dir: Path | None) -> dict:
     def read(name):
         return json.loads((folder / name).read_text(encoding="utf-8"))
 
-    return {"inputs": read("inputs.json"), "flags": read("flags.json"), "engine": read("engine.json")}
+    return {"inputs": read("inputs.json"), "flags": read("flags.json"), "engine": read("engine.json"),
+            "ladders": read("ladders.json")}
+
+
+def form_order_keys(inputs_spec: dict) -> list:
+    """The 36 input keys in website form order, from form_order in inputs.json.
+
+    Raises ValueError when form_order is absent or does not hold each input key once. There is no fallback to
+    the engine order, because the founder enters the values in the order of the sheet.
+    """
+    order = inputs_spec.get("form_order") or []
+    keys = [k for section in order if section.get("section") != "flags" for k in section.get("keys") or []]
+    known = [i["key"] for i in inputs_spec["inputs"]]
+    if not keys or len(keys) != len(set(keys)) or sorted(keys) != sorted(known):
+        raise ValueError("inputs.json form_order must hold each of the input keys once. Run tools/export_engine.sh.")
+    return keys
+
+
+def _form_inputs(spec: dict) -> list:
+    by_key = {i["key"]: i for i in spec["inputs"]["inputs"]}
+    return [by_key[k] for k in form_order_keys(spec["inputs"])]
 
 
 def _label_map(spec: dict) -> dict:
@@ -188,6 +208,24 @@ def _source_text(source: dict | None, answered: bool, fallback: str = "told") ->
     return f"{kind}: {detail}" if detail else kind
 
 
+def _option_label(options: list, value):
+    return next((o["label"] for o in options or [] if o["value"] == value), None)
+
+
+def _website_value(item: dict, entered, spec: dict):
+    """The value as the website shows it: a select as "3: label", a ladder as "rung: label", a number as is."""
+    if entered is None:
+        return None
+    if item["kind"] == "select":
+        label = _option_label(item.get("options"), entered)
+    elif item["kind"] == "ladder":
+        rungs = next((l["rungs"] for l in spec["ladders"] if l["key"] == item["key"]), [])
+        label = rungs[int(entered)] if float(entered).is_integer() and 0 <= int(entered) < len(rungs) else None
+    else:
+        return entered
+    return f"{valuate.fmt_num(entered)}: {label}" if label else entered
+
+
 def _profile_rows(spec: dict, answers: dict, result: dict, sources: dict) -> list:
     profile = answers.get("profile") or {}
     entered = result.get("entered") or {}
@@ -196,17 +234,20 @@ def _profile_rows(spec: dict, answers: dict, result: dict, sources: dict) -> lis
         key = field["key"]
         raw = profile.get(key)
         answered = raw is not None
-        shown = entered.get("arr", raw) if key == "arr" else raw
+        if key == "arr":
+            shown = entered.get("arr", raw)
+        else:
+            shown = _option_label(field.get("options"), raw) or raw
         rows.append((field["label"], raw, shown, _source_text(sources.get(key), answered), None, None, None,
                     "", "answered" if answered else "missing"))
     return rows
 
 
-def _input_row(item: dict, row: dict, answers: dict, result: dict, sources: dict) -> tuple:
+def _input_row(item: dict, row: dict, answers: dict, result: dict, sources: dict, spec: dict) -> tuple:
     key = item["key"]
     profile = answers.get("profile") or {}
     exact = valuate.num((answers.get("values") or {}).get(key))
-    entered = (result.get("entered") or {}).get(key)
+    entered = _website_value(item, (result.get("entered") or {}).get(key), spec)
     answered = bool(row["answered"])
     if not row["applicable"]:
         status = NOT_ASKED
@@ -219,12 +260,12 @@ def _input_row(item: dict, row: dict, answers: dict, result: dict, sources: dict
 
 
 def metrics_table(spec: dict, answers: dict, result: dict, sources: dict) -> list:
-    """The Metrics rows in website order: profile, then the inputs, then the add-backs (ruling D)."""
+    """The Metrics rows: profile, then the inputs in website form order, then the add-backs (ruling D)."""
     rows = [METRICS_HEADER, *_profile_rows(spec, answers, result, sources)]
     by_key = {r["key"]: r for r in result["inputs"]}
     reported = valuate.num((answers.get("values") or {}).get(REPORTED_KEY))
-    for item in spec["inputs"]["inputs"]:
-        rows.append(_input_row(item, by_key[item["key"]], answers, result, sources))
+    for item in _form_inputs(spec):
+        rows.append(_input_row(item, by_key[item["key"]], answers, result, sources, spec))
         if item["key"] == "ebitdaMargin":
             rows.append((REPORTED_LABEL, reported, None, _source_text(sources.get(REPORTED_KEY), reported is not None),
                          None, None, None, "", "answered" if reported is not None else "missing"))
@@ -270,7 +311,7 @@ def empty_tables(spec: dict) -> dict:
     metrics = [METRICS_HEADER]
     for field in spec["inputs"]["profile"]:
         metrics.append((field["label"],) + (None,) * 8)
-    for item in spec["inputs"]["inputs"]:
+    for item in _form_inputs(spec):
         metrics.append((item["label"], None, None, None, None, None, item["weight"], None, None))
         if item["key"] == "ebitdaMargin":
             metrics.append((REPORTED_LABEL,) + (None,) * 8)

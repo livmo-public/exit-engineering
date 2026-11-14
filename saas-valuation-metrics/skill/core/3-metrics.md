@@ -23,11 +23,12 @@ Also keep a list of the files in hand and a list of the files already asked for.
 
 ## Steps for the model
 
-1. Read `data/guide.json`. Walk the `inputs` in the order given. Skip the 4 profile keys. Phase 2 collected them.
-2. For each input, run the loop below. The `section` field names the group: `company`, `growth`, `profit`, `product`, `ladders`, or `flags`.
-3. After the last input with the section `growth`, open `core/4-checkpoint.md`. Then return here and continue with `profit`.
-4. When the last input is done, open `core/5-valuation.md`.
-5. If the founder says `finish now`, stop. Open `core/5-valuation.md`. Do not ask for the other inputs.
+1. Read `data/guide.json`. Walk the `inputs` in the order given. It is the order of the website form and of the sheet.
+2. Skip the 4 profile keys. Phase 2 collected them.
+3. For each input, run the loop below. The `section` field names the form section: `company`, `growth`, `profit`, `operations`, `product`, or `flags`.
+4. After the last input with the section `growth`, open `core/4-checkpoint.md`. Then return here and continue with `profit`.
+5. When the last input is done, open `core/5-valuation.md`.
+6. If the founder says `finish now`, stop. Open `core/5-valuation.md`. Do not ask for the other inputs.
 
 ## The loop for one input
 

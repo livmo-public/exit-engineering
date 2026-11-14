@@ -475,6 +475,206 @@
       ]
     },
     {
+      "key": "financialQuality",
+      "section": "operations",
+      "explain": [
+        "Financial readiness is the quality of your books and your reporting.",
+        "A buyer models future cash flow from closed, consistent books.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes financial readiness in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Informal records"
+        },
+        {
+          "value": 1,
+          "label": "Cash-basis books closed quarterly"
+        },
+        {
+          "value": 2,
+          "label": "Accrual books, SaaS chart of accounts, revenue recognized over the term"
+        },
+        {
+          "value": 3,
+          "label": "Monthly close in 30 days, billing reconciles to P&L, CPA-reviewed, 2 to 3 years history"
+        },
+        {
+          "value": 4,
+          "label": "Live dashboard, budget within 10%, 3 years history"
+        },
+        {
+          "value": 5,
+          "label": "Sell-side QoE in the last 12 months or audited"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "managementTeam",
+      "section": "operations",
+      "explain": [
+        "Management depth is how many leaders run the company besides you.",
+        "A buyer pays for a team that stays after the sale.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes management depth in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Founder closes every deal and runs every function"
+        },
+        {
+          "value": 1,
+          "label": "A second person closes deals; key employees on agreements"
+        },
+        {
+          "value": 2,
+          "label": "A sales lead owns the pipeline; retention plan for key staff"
+        },
+        {
+          "value": 3,
+          "label": "A GM or COO has run operations for 6+ months"
+        },
+        {
+          "value": 4,
+          "label": "Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "ownerDependence",
+      "section": "operations",
+      "explain": [
+        "Founder independence is how long the business runs without you.",
+        "A buyer prices the business that the buyer can run without you.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes founder independence in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Revenue or service drops if the founder is away a week"
+        },
+        {
+          "value": 1,
+          "label": "The founder can leave for 2 weeks"
+        },
+        {
+          "value": 2,
+          "label": "1 month"
+        },
+        {
+          "value": 3,
+          "label": "3 months"
+        },
+        {
+          "value": 4,
+          "label": "The business runs without the founder"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "operatingSystem",
+      "section": "operations",
+      "explain": [
+        "Operating system is how well your roles and processes are written down.",
+        "Written processes let a new owner run the company.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes operating system in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No written roles or processes"
+        },
+        {
+          "value": 1,
+          "label": "Every role has a written description"
+        },
+        {
+          "value": 2,
+          "label": "SOPs for every recurring process; org chart current within 90 days"
+        },
+        {
+          "value": 3,
+          "label": "Hiring and 30-day onboarding documented per role"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "customerOperations",
+      "section": "operations",
+      "explain": [
+        "Customer operations is how you onboard, support, and keep customers.",
+        "A buyer wants a system, not a founder who does it all.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes customer operations in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Customer list in a spreadsheet"
+        },
+        {
+          "value": 1,
+          "label": "One system holds every customer with MRR, start date, plan, contract"
+        },
+        {
+          "value": 2,
+          "label": "Onboarding documented, under 5 founder hours per customer"
+        },
+        {
+          "value": 3,
+          "label": "Named support owner who is not the founder; response time tracked; annual NPS"
+        },
+        {
+          "value": 4,
+          "label": "CS lead with renewal and expansion targets; quarterly NPS 40+"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "revenueOperations",
+      "section": "operations",
+      "explain": [
+        "Revenue operations is how you bill, collect, and price.",
+        "Failed-payment recovery and pricing tiers add revenue with no new customers.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes revenue operations in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Flat pricing, no dunning"
+        },
+        {
+          "value": 1,
+          "label": "Automated failed-payment recovery"
+        },
+        {
+          "value": 2,
+          "label": "2+ pricing tiers or a usage path"
+        },
+        {
+          "value": 3,
+          "label": "Cohort retention by month with 24 months history; CAC by channel"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
       "key": "deliveryModel",
       "section": "product",
       "explain": [
@@ -556,6 +756,138 @@
         {
           "value": 4,
           "label": "Scalable & Extensible (APIs)"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "engineeringMaturity",
+      "section": "product",
+      "explain": [
+        "Engineering maturity is how safely and how fast your team ships code.",
+        "A buyer checks deployment, testing, and who has production access.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes engineering maturity in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "One person can deploy; no automated tests"
+        },
+        {
+          "value": 1,
+          "label": "Version control, deploy script, 2+ people with production access and a runbook"
+        },
+        {
+          "value": 2,
+          "label": "CI/CD; architecture doc and runbooks; license inventory with no copyleft"
+        },
+        {
+          "value": 3,
+          "label": "Tests on critical paths; uptime 99.9%+ tracked; 12-month roadmap"
+        },
+        {
+          "value": 4,
+          "label": "Uptime 99.95%+; a new engineer deploys within a week"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "securityPosture",
+      "section": "product",
+      "explain": [
+        "Security posture is the set of controls that protect customer data.",
+        "Buyers ask for proof, such as a SOC 2 report.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes security posture in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No formal controls"
+        },
+        {
+          "value": 1,
+          "label": "MFA, tested backups, access control"
+        },
+        {
+          "value": 2,
+          "label": "Written security policy and annual penetration test"
+        },
+        {
+          "value": 3,
+          "label": "SOC 2 Type II"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "legalReadiness",
+      "section": "product",
+      "explain": [
+        "Legal readiness is the state of your company structure, IP, and contracts.",
+        "Gaps in this area become holdbacks and delays at closing.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes legal readiness in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Informal"
+        },
+        {
+          "value": 1,
+          "label": "Corporation or LLC; clean cap table; founder agreements and customer terms current"
+        },
+        {
+          "value": 2,
+          "label": "Trademark registered; all domains in a company account"
+        },
+        {
+          "value": 3,
+          "label": "Top 10 vendor contracts assignable; compliance map with no open gaps"
+        },
+        {
+          "value": 4,
+          "label": "Data inventory current within 12 months"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "marketIntelligence",
+      "section": "product",
+      "explain": [
+        "Market intelligence is how well you know your customer and your competitors.",
+        "A buyer trusts a growth plan that rests on written data.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes market intelligence in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No written customer profile"
+        },
+        {
+          "value": 1,
+          "label": "ICP written; 70%+ of new customers match"
+        },
+        {
+          "value": 2,
+          "label": "Market growth cited from a third-party source"
+        },
+        {
+          "value": 3,
+          "label": "Competitor map with 12 months of win rate"
+        },
+        {
+          "value": 4,
+          "label": "Last 10 acquisitions in the category tracked"
         }
       ],
       "files": [],
@@ -672,338 +1004,6 @@
         {
           "value": 4,
           "label": "Dominant / Preferred"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "financialQuality",
-      "section": "ladders",
-      "explain": [
-        "Financial readiness is the quality of your books and your reporting.",
-        "A buyer models future cash flow from closed, consistent books.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes financial readiness in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Informal records"
-        },
-        {
-          "value": 1,
-          "label": "Cash-basis books closed quarterly"
-        },
-        {
-          "value": 2,
-          "label": "Accrual books, SaaS chart of accounts, revenue recognized over the term"
-        },
-        {
-          "value": 3,
-          "label": "Monthly close in 30 days, billing reconciles to P&L, CPA-reviewed, 2 to 3 years history"
-        },
-        {
-          "value": 4,
-          "label": "Live dashboard, budget within 10%, 3 years history"
-        },
-        {
-          "value": 5,
-          "label": "Sell-side QoE in the last 12 months or audited"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "managementTeam",
-      "section": "ladders",
-      "explain": [
-        "Management depth is how many leaders run the company besides you.",
-        "A buyer pays for a team that stays after the sale.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes management depth in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Founder closes every deal and runs every function"
-        },
-        {
-          "value": 1,
-          "label": "A second person closes deals; key employees on agreements"
-        },
-        {
-          "value": 2,
-          "label": "A sales lead owns the pipeline; retention plan for key staff"
-        },
-        {
-          "value": 3,
-          "label": "A GM or COO has run operations for 6+ months"
-        },
-        {
-          "value": 4,
-          "label": "Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "ownerDependence",
-      "section": "ladders",
-      "explain": [
-        "Founder independence is how long the business runs without you.",
-        "A buyer prices the business that the buyer can run without you.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes founder independence in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Revenue or service drops if the founder is away a week"
-        },
-        {
-          "value": 1,
-          "label": "The founder can leave for 2 weeks"
-        },
-        {
-          "value": 2,
-          "label": "1 month"
-        },
-        {
-          "value": 3,
-          "label": "3 months"
-        },
-        {
-          "value": 4,
-          "label": "The business runs without the founder"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "operatingSystem",
-      "section": "ladders",
-      "explain": [
-        "Operating system is how well your roles and processes are written down.",
-        "Written processes let a new owner run the company.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes operating system in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "No written roles or processes"
-        },
-        {
-          "value": 1,
-          "label": "Every role has a written description"
-        },
-        {
-          "value": 2,
-          "label": "SOPs for every recurring process; org chart current within 90 days"
-        },
-        {
-          "value": 3,
-          "label": "Hiring and 30-day onboarding documented per role"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "engineeringMaturity",
-      "section": "ladders",
-      "explain": [
-        "Engineering maturity is how safely and how fast your team ships code.",
-        "A buyer checks deployment, testing, and who has production access.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes engineering maturity in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "One person can deploy; no automated tests"
-        },
-        {
-          "value": 1,
-          "label": "Version control, deploy script, 2+ people with production access and a runbook"
-        },
-        {
-          "value": 2,
-          "label": "CI/CD; architecture doc and runbooks; license inventory with no copyleft"
-        },
-        {
-          "value": 3,
-          "label": "Tests on critical paths; uptime 99.9%+ tracked; 12-month roadmap"
-        },
-        {
-          "value": 4,
-          "label": "Uptime 99.95%+; a new engineer deploys within a week"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "securityPosture",
-      "section": "ladders",
-      "explain": [
-        "Security posture is the set of controls that protect customer data.",
-        "Buyers ask for proof, such as a SOC 2 report.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes security posture in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "No formal controls"
-        },
-        {
-          "value": 1,
-          "label": "MFA, tested backups, access control"
-        },
-        {
-          "value": 2,
-          "label": "Written security policy and annual penetration test"
-        },
-        {
-          "value": 3,
-          "label": "SOC 2 Type II"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "customerOperations",
-      "section": "ladders",
-      "explain": [
-        "Customer operations is how you onboard, support, and keep customers.",
-        "A buyer wants a system, not a founder who does it all.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes customer operations in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Customer list in a spreadsheet"
-        },
-        {
-          "value": 1,
-          "label": "One system holds every customer with MRR, start date, plan, contract"
-        },
-        {
-          "value": 2,
-          "label": "Onboarding documented, under 5 founder hours per customer"
-        },
-        {
-          "value": 3,
-          "label": "Named support owner who is not the founder; response time tracked; annual NPS"
-        },
-        {
-          "value": 4,
-          "label": "CS lead with renewal and expansion targets; quarterly NPS 40+"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "revenueOperations",
-      "section": "ladders",
-      "explain": [
-        "Revenue operations is how you bill, collect, and price.",
-        "Failed-payment recovery and pricing tiers add revenue with no new customers.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes revenue operations in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Flat pricing, no dunning"
-        },
-        {
-          "value": 1,
-          "label": "Automated failed-payment recovery"
-        },
-        {
-          "value": 2,
-          "label": "2+ pricing tiers or a usage path"
-        },
-        {
-          "value": 3,
-          "label": "Cohort retention by month with 24 months history; CAC by channel"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "marketIntelligence",
-      "section": "ladders",
-      "explain": [
-        "Market intelligence is how well you know your customer and your competitors.",
-        "A buyer trusts a growth plan that rests on written data.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes market intelligence in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "No written customer profile"
-        },
-        {
-          "value": 1,
-          "label": "ICP written; 70%+ of new customers match"
-        },
-        {
-          "value": 2,
-          "label": "Market growth cited from a third-party source"
-        },
-        {
-          "value": 3,
-          "label": "Competitor map with 12 months of win rate"
-        },
-        {
-          "value": 4,
-          "label": "Last 10 acquisitions in the category tracked"
-        }
-      ],
-      "files": [],
-      "hand_steps": []
-    },
-    {
-      "key": "legalReadiness",
-      "section": "ladders",
-      "explain": [
-        "Legal readiness is the state of your company structure, IP, and contracts.",
-        "Gaps in this area become holdbacks and delays at closing.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
-      ],
-      "question": "Which level describes legal readiness in your company today?",
-      "choices": [
-        {
-          "value": 0,
-          "label": "Informal"
-        },
-        {
-          "value": 1,
-          "label": "Corporation or LLC; clean cap table; founder agreements and customer terms current"
-        },
-        {
-          "value": 2,
-          "label": "Trademark registered; all domains in a company account"
-        },
-        {
-          "value": 3,
-          "label": "Top 10 vendor contracts assignable; compliance map with no open gaps"
-        },
-        {
-          "value": 4,
-          "label": "Data inventory current within 12 months"
         }
       ],
       "files": [],

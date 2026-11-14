@@ -95,6 +95,13 @@ def test_guide_covers_every_input(guide, inputs, flags):
     assert set(keys) == wanted
 
 
+def test_guide_follows_the_website_form_order(guide, inputs):
+    """Profile first, then each form section in page order. The section field names the form section."""
+    expected = [(p["key"], "profile") for p in inputs["profile"]]
+    expected += [(k, s["section"]) for s in inputs["form_order"] for k in s["keys"]]
+    assert [(i["key"], i["section"]) for i in guide["inputs"]] == expected
+
+
 def test_guide_entries_have_the_shape(guide):
     for item in guide["inputs"]:
         assert 1 <= len(item["explain"]) <= 3, item["key"]
