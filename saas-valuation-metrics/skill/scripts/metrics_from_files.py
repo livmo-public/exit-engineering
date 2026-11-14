@@ -193,7 +193,7 @@ def load_table(path: Path, preset: str, kind: Literal["mrr", "pnl", "customers"]
     if layout == "pivot":
         return _pivot_rows(grid, kind, category_map or {})
     if layout == "subs":
-        return _subs_rows(grid, spec["columns"])
+        return _subs_rows(grid, {**spec["columns"], **(columns or {})})
     raise FileShapeError(f"unknown layout '{layout}' in preset '{preset}'")
 
 
@@ -580,21 +580,37 @@ def _years_profitable(by_period: dict, last: int, formula: str) -> Metric:
         if any(i not in by_period for i in window):
             break
         if _ebitda(_sum_window(by_period, window)) <= 0:
-            return Metric("yearsProfitable", float(years), f"{formula} = {years}", {"blocks_checked": block + 1})
+            return Metric("yearsProfitable", float(years), f"{formula} = {years}",
+                          {"blocks_checked": block + 1, "at_least": False})
         years, block = years + 1, block + 1
     if block == 0:
         return _needs("yearsProfitable", formula, 12, len(by_period))
-    return Metric("yearsProfitable", float(years), f"{formula} = {years}", {"blocks_checked": block})
+    # The P&L ended before a year with a loss, so the true count can be higher.
+    return Metric("yearsProfitable", float(years),
+                  f"{formula} = at least {years}. The P&L has {len(by_period)} months and ends before a year "
+                  "with a loss. Ask for the annual P&L to count the earlier years.",
+                  {"blocks_checked": block, "at_least": True})
 
 
 # --- unit economics and headcount ---
 
+UNIT_FORMULAS = {
+    "newCacRatio": "sm_spend_12m / new_customer_arr_12m",
+    "ltvCacRatio": "(arpa x gm% / churn%) / (sm_spend_12m / new_customers_12m)",
+    "cacPaybackPeriod": "(sm_spend_12m / new_customers_12m) / (arpa x gm%), in months",
+}
+# The upstream records each unit-economics metric needs, in the order the reason names them.
+UNIT_NEEDS = {
+    "newCacRatio": ("salesMarketingPercent", "expansionArrPercent"),
+    "cacPaybackPeriod": ("salesMarketingPercent", "expansionArrPercent", "arr", "grossMargin"),
+    "ltvCacRatio": ("salesMarketingPercent", "expansionArrPercent", "arr", "grossMargin", "logoChurn"),
+}
+
+
 def compute_unit_economics(sm_spend_12m: float, new_customers_12m: float, new_customer_arr_12m: float,
                            arpa_monthly: float, gross_margin_pct: float,
                            logo_churn_monthly_pct: float) -> list[Metric]:
-    f_new = "sm_spend_12m / new_customer_arr_12m"
-    f_ltv = "(arpa x gm% / churn%) / (sm_spend_12m / new_customers_12m)"
-    f_pay = "(sm_spend_12m / new_customers_12m) / (arpa x gm%), in months"
+    f_new, f_ltv, f_pay = (UNIT_FORMULAS[k] for k in ("newCacRatio", "ltvCacRatio", "cacPaybackPeriod"))
     if new_customer_arr_12m > 0:
         ratio = sm_spend_12m / new_customer_arr_12m
         new_cac = Metric("newCacRatio", ratio, f"{_n(sm_spend_12m)} / {_n(new_customer_arr_12m)} = {ratio:.3f}")
@@ -630,15 +646,48 @@ def compute_arr_per_employee(arr: float, fte: float) -> Metric:
 
 # --- command line ---
 
+def _upstream_gap(key: str, records: dict[str, Metric], file_label: str) -> str | None:
+    """None when the upstream record has what unit economics needs; otherwise the reason it does not."""
+    record = records.get(key)
+    if record is None:
+        return f"{key} from the {file_label}, and no {file_label} was given"
+    usable = {
+        "salesMarketingPercent": "sm" in record.inputs,
+        "expansionArrPercent": "new_customers" in record.inputs,
+        "arr": record.inputs.get("active_customers", 0) > 0,
+    }.get(key, record.value is not None)
+    if usable:
+        return None
+    return f"{key}, which has no value ({record.reason or 'no active customers'})"
+
+
 def _derive_unit_economics(mrr: dict[str, Metric], pnl: dict[str, Metric]) -> list[Metric]:
-    try:
-        arr, exp, churn = mrr["arr"], mrr["expansionArrPercent"], mrr["logoChurn"]
-        sm, gm = pnl["salesMarketingPercent"], pnl["grossMargin"]
-        arpa = arr.inputs["mrr"] / arr.inputs["active_customers"]
-        return compute_unit_economics(sm.inputs["sm"], exp.inputs["new_customers"],
-                                      exp.inputs["new_customer_arr"], arpa, gm.value, churn.value)
-    except (KeyError, TypeError, ZeroDivisionError):
-        return []
+    """New CAC ratio, LTV to CAC, and CAC payback from the MRR and P&L records.
+
+    Each metric is always returned. A metric whose upstream input is missing has value None and a reason that
+    names the missing input.
+    """
+    labels = {"salesMarketingPercent": "P&L file", "grossMargin": "P&L file"}
+    gaps = {}
+    for key in ("salesMarketingPercent", "expansionArrPercent", "arr", "grossMargin", "logoChurn"):
+        source = pnl if labels.get(key) else mrr
+        gaps[key] = _upstream_gap(key, source, labels.get(key, "MRR file"))
+    computed = {}
+    if not any(gaps[k] for k in UNIT_NEEDS["newCacRatio"]):
+        exp, sm = mrr["expansionArrPercent"].inputs, pnl["salesMarketingPercent"].inputs
+        arpa = gm = churn = 0.0
+        if not any(gaps[k] for k in UNIT_NEEDS["cacPaybackPeriod"]):
+            arpa = mrr["arr"].inputs["mrr"] / mrr["arr"].inputs["active_customers"]
+            gm = pnl["grossMargin"].value
+        if not gaps["logoChurn"]:
+            churn = mrr["logoChurn"].value
+        computed = {m.key: m for m in compute_unit_economics(sm["sm"], exp["new_customers"], exp["new_customer_arr"],
+                                                             arpa, gm, churn)}
+    out = []
+    for key in ("newCacRatio", "ltvCacRatio", "cacPaybackPeriod"):
+        missing = [gaps[k] for k in UNIT_NEEDS[key] if gaps[k]]
+        out.append(_none(key, UNIT_FORMULAS[key], "needs " + "; ".join(missing)) if missing else computed[key])
+    return out
 
 
 def _read_json(path: str | None, default):
@@ -650,9 +699,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mrr")
     p.add_argument("--pnl")
     p.add_argument("--customers")
-    p.add_argument("--preset", default="generic")
+    p.add_argument("--preset", default="generic", help="the system of every file, unless a per-file preset is given")
+    p.add_argument("--mrr-preset", help="the preset of the MRR file; default is --preset")
+    p.add_argument("--pnl-preset", help="the preset of the P&L file; default is --preset")
+    p.add_argument("--customers-preset",
+                   help="the preset of the customer list; default is --preset, or generic when it has no customer list")
     p.add_argument("--addbacks")
-    p.add_argument("--columns", help="JSON file that maps canonical columns to header names (generic preset)")
+    p.add_argument("--columns", help="JSON file that maps canonical columns to header names; it applies to the "
+                   "MRR file and the customer list")
     p.add_argument("--category-map", help="JSON file that maps a lowercase P&L account name to a category")
     p.add_argument("--as-of")
     p.add_argument("--fte", type=float)
@@ -665,21 +719,22 @@ def main(argv: list[str] | None = None) -> int:
         metrics: list[Metric] = []
         mrr_by, pnl_by, mrr_rows = {}, {}, None
         if args.mrr:
-            mrr_rows = load_table(Path(args.mrr), args.preset, "mrr", columns=columns)
+            mrr_rows = load_table(Path(args.mrr), args.mrr_preset or args.preset, "mrr", columns=columns)
             metrics += compute_from_mrr(mrr_rows, args.as_of)
             mrr_by = {m.key: m for m in metrics}
         if args.pnl:
-            pnl_metrics = compute_from_pnl(load_table(Path(args.pnl), args.preset, "pnl", category_map=cat_map),
-                                           addbacks)
+            pnl_rows = load_table(Path(args.pnl), args.pnl_preset or args.preset, "pnl", category_map=cat_map)
+            pnl_metrics = compute_from_pnl(pnl_rows, addbacks)
             pnl_by = {m.key: m for m in pnl_metrics}
             metrics += pnl_metrics
         if args.customers:
             if not args.mrr:
                 raise FileShapeError("--customers needs --mrr")
-            preset = args.preset if "customers" in _load_presets().get(args.preset, {}) else "generic"
+            preset = args.customers_preset or (
+                args.preset if "customers" in _load_presets().get(args.preset, {}) else "generic")
             metrics.append(compute_contract_coverage(
                 load_table(Path(args.customers), preset, "customers", columns=columns), mrr_rows, args.as_of))
-        if mrr_by and pnl_by:
+        if mrr_by or pnl_by:
             metrics += _derive_unit_economics(mrr_by, pnl_by)
         if args.fte is not None and "arr" in mrr_by and mrr_by["arr"].value is not None:
             metrics.append(compute_arr_per_employee(mrr_by["arr"].value, args.fte))

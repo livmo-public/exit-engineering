@@ -218,7 +218,17 @@ def test_years_profitable_counts_two_when_both_years_positive(pnl_rows):
     revenue 85000, EBITDA +28000 per month. Both years are positive: 2."""
     rows = [dict(row, amount=0) if row["category"] == "sm" and row["period"] < "2025-11" else row
             for row in pnl_rows]
-    assert by_key(m.compute_from_pnl(rows, []))["yearsProfitable"].value == 2
+    years = by_key(m.compute_from_pnl(rows, []))["yearsProfitable"]
+    assert years.value == 2
+    # The file ends before a loss year, so 2 is a minimum, not a fact.
+    assert years.inputs["at_least"] is True
+    assert "at least 2" in years.formula and "annual P&L" in years.formula
+
+
+def test_years_profitable_is_exact_when_a_loss_year_ends_the_count(pnl_rows):
+    years = by_key(m.compute_from_pnl(pnl_rows, []))["yearsProfitable"]
+    assert years.value == 1 and years.inputs["at_least"] is False
+    assert "at least" not in years.formula
 
 
 def test_years_profitable_zero_when_latest_year_loses(pnl_rows):
@@ -444,3 +454,107 @@ def test_one_customer_missing_one_month_still_computes():
     rows = _flat_rows(MONTHS_14, skip={(0, "2025-07")})
     metrics = by_key(m.compute_from_mrr(rows))
     assert metrics["logoChurn"].value == pytest.approx(25 / 12)
+
+
+# ---- one run with files from 2 systems (I1) --------------------------------------------------------
+
+STRIPE_SUBS = (
+    "Customer Name,Plan,Interval,Start Date (UTC),Ended At (UTC),Amount,Currency\n"
+    "A,basic,month,2025-01-05 10:00,,1000.00,usd\n"
+    "B,pro,year,2025-01-10 00:00,,12000.00,usd\n"
+    "C,basic,month,2025-01-01 00:00,2026-03-15 00:00,500.00,usd\n"
+    "D,basic,month,2026-05-01 00:00,,800.00,usd\n"
+)
+UNIT_KEYS = ("newCacRatio", "ltvCacRatio", "cacPaybackPeriod")
+
+
+def _run_cli(scripts_dir, out, *args):
+    return subprocess.run([sys.executable, str(scripts_dir / "metrics_from_files.py"), *args, "--out", str(out)],
+                          capture_output=True, text=True)
+
+
+def test_cli_stripe_mrr_and_generic_pnl_in_one_run(tmp_path, fixtures, scripts_dir):
+    """Stripe subscriptions: A and B 1000 a month from 2025-01, C 500 a month to 2026-02 (churns in 2026-03),
+    D 800 a month from 2026-05 (new). The file runs 2025-01 to 2026-05, so M = 2026-05 and M-12 = 2025-05."""
+    subs = tmp_path / "subs.csv"
+    subs.write_text(STRIPE_SUBS, encoding="utf-8")
+    out = tmp_path / "metrics.json"
+    result = _run_cli(scripts_dir, out, "--mrr", str(subs), "--pnl", str(fixtures / "files" / "pnl_24m.csv"),
+                      "--preset", "stripe", "--pnl-preset", "generic")
+    assert result.returncode == 0, result.stderr
+    data = {item["key"]: item for item in json.loads(out.read_text(encoding="utf-8"))["metrics"]}
+    assert data["arr"]["value"] == pytest.approx(2800 * 12)
+    assert data["grossMargin"]["value"] is not None
+    for key in UNIT_KEYS:
+        assert data[key]["value"] is not None, (key, data[key]["reason"])
+    # S&M 432000 over the P&L window; 1 new customer with 800 MRR.
+    assert data["newCacRatio"]["value"] == pytest.approx(432000 / (800 * 12))
+
+
+def test_cli_one_preset_for_2_systems_still_fails_clearly(tmp_path, fixtures, scripts_dir):
+    subs = tmp_path / "subs.csv"
+    subs.write_text(STRIPE_SUBS, encoding="utf-8")
+    result = _run_cli(scripts_dir, tmp_path / "m.json", "--mrr", str(subs), "--pnl",
+                      str(fixtures / "files" / "pnl_24m.csv"), "--preset", "stripe")
+    assert result.returncode == 1
+    assert "preset 'stripe' has no 'pnl' export" in result.stderr
+
+
+def test_cli_mrr_preset_overrides_preset(tmp_path, fixtures, scripts_dir):
+    subs = tmp_path / "subs.csv"
+    subs.write_text(STRIPE_SUBS, encoding="utf-8")
+    out = tmp_path / "m.json"
+    result = _run_cli(scripts_dir, out, "--mrr", str(subs), "--pnl", str(fixtures / "files" / "pnl_24m.csv"),
+                      "--mrr-preset", "stripe")
+    assert result.returncode == 0, result.stderr
+    keys = [item["key"] for item in json.loads(out.read_text(encoding="utf-8"))["metrics"]]
+    assert set(UNIT_KEYS) <= set(keys)
+
+
+def test_subs_layout_honors_columns(tmp_path):
+    path = tmp_path / "stripe.csv"
+    path.write_text(
+        "Customer Email,Plan,Interval,Start Date (UTC),Ended At (UTC),Amount,Currency\n"
+        "a@example.com,basic,month,2026-01-15 10:00,,100.00,usd\n", encoding="utf-8")
+    with pytest.raises(m.FileShapeError, match="Customer Name"):
+        m.load_table(path, "stripe", "mrr")
+    rows = m.load_table(path, "stripe", "mrr", columns={"customer": "Customer Email"})
+    assert rows == [{"customer": "a@example.com", "month": "2026-01", "mrr": 100.0}]
+
+
+# ---- unit economics never drop silently (T3-67) -------------------------------------------------------
+
+def test_unit_economics_without_a_pnl_name_the_missing_inputs(fixtures):
+    mrr = by_key(m.compute_from_mrr(m.load_table(fixtures / "files" / "mrr_37m.csv", "generic", "mrr")))
+    out = by_key(m._derive_unit_economics(mrr, {}))
+    assert set(out) == set(UNIT_KEYS)
+    for key in UNIT_KEYS:
+        assert out[key].value is None
+        assert "salesMarketingPercent" in out[key].reason and "P&L file" in out[key].reason
+    assert "grossMargin" in out["cacPaybackPeriod"].reason
+    assert "grossMargin" not in out["newCacRatio"].reason
+
+
+def test_unit_economics_with_a_short_mrr_file_name_the_upstream_reason(fixtures, pnl):
+    mrr = by_key(m.compute_from_mrr(m.load_table(fixtures / "files" / "mrr_8m.csv", "generic", "mrr")))
+    out = by_key(m._derive_unit_economics(mrr, pnl))
+    for key in UNIT_KEYS:
+        assert out[key].value is None
+        assert "expansionArrPercent" in out[key].reason and "needs 13 months, file has 8" in out[key].reason
+    assert "logoChurn" in out["ltvCacRatio"].reason
+    assert "logoChurn" not in out["newCacRatio"].reason
+
+
+def test_unit_economics_compute_with_both_files(mrr, pnl):
+    out = by_key(m._derive_unit_economics(mrr, pnl))
+    assert out["newCacRatio"].value == pytest.approx(432000 / 19200)
+    assert out["ltvCacRatio"].value is not None and out["cacPaybackPeriod"].value is not None
+
+
+def test_cli_mrr_only_lists_the_unit_economics_with_reasons(tmp_path, fixtures, scripts_dir):
+    out = tmp_path / "m.json"
+    result = _run_cli(scripts_dir, out, "--mrr", str(fixtures / "files" / "mrr_37m.csv"))
+    assert result.returncode == 0, result.stderr
+    data = {item["key"]: item for item in json.loads(out.read_text(encoding="utf-8"))["metrics"]}
+    for key in UNIT_KEYS:
+        assert data[key]["value"] is None and "P&L file" in data[key]["reason"]

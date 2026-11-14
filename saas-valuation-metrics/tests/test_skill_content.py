@@ -231,8 +231,21 @@ def test_commands_use_real_scripts_and_options():
     for script in set(re.findall(r"scripts/(\w+\.py)", text)):
         assert (SKILL / "scripts" / script).is_file(), script
     for flag in ("--mrr", "--pnl", "--customers", "--preset", "--addbacks", "--fte", "--out", "--data",
-                 "--answers", "--result", "--sources", "--gather", "--company", "--markdown"):
+                 "--answers", "--result", "--sources", "--gather", "--company", "--markdown", "--mrr-preset",
+                 "--pnl-preset", "--customers-preset", "--as-of"):
         assert flag in text, flag
+
+
+def test_metrics_command_uses_one_preset_per_file():
+    """The documented command takes a Stripe MRR file and a QuickBooks P&L in one run (I1)."""
+    text = read(CORE / "3-metrics.md")
+    command = next(l for l in text.splitlines() if l.startswith("python scripts/metrics_from_files.py"))
+    assert "--mrr-preset stripe" in command and "--pnl-preset qbo" in command
+    source = read(SKILL / "scripts" / "metrics_from_files.py")
+    for flag in re.findall(r"(--[a-z-]+)", command):
+        assert f'"{flag}"' in source, flag
+    assert "One run takes one preset" not in text
+    assert "last full month with `--as-of`" in text
 
 
 # ---- platform files ----------------------------------------------------------------------------------------

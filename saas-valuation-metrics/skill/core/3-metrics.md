@@ -47,15 +47,22 @@ Also keep a list of the files in hand and a list of the files already asked for.
 Run this when a new file arrives. Pass every file in hand. The script reads them together.
 
 ```
-python scripts/metrics_from_files.py --mrr work/mrr.csv --pnl work/pnl.csv --customers work/customers.csv --preset stripe --addbacks addbacks.json --fte 12 --out metrics.json
+python scripts/metrics_from_files.py --mrr work/mrr.csv --mrr-preset stripe --pnl work/pnl.csv --pnl-preset qbo --customers work/customers.csv --addbacks addbacks.json --fte 12 --out metrics.json
 ```
 
 - Leave out the options for files you do not have.
-- `--preset` is `stripe`, `qbo`, `qbd`, `xero`, or `generic`. One run takes one preset. If the files come from 2 systems, convert the smaller file to the generic layout first.
+- `--preset` is `stripe`, `qbo`, `qbd`, `xero`, or `generic`. It sets the system of every file. The default is `generic`.
+- If the files come from 2 systems, set the system of each file. Use `--mrr-preset`, `--pnl-preset`, and `--customers-preset`.
+- For example, a Stripe export and a QuickBooks Online P&L use `--mrr-preset stripe --pnl-preset qbo`.
+- Stripe has no P&L export. Xero has no MRR export. Only `generic` has a customer list, and the script uses it by default.
 - `--category-map` takes a JSON file. It maps a lowercase P&L account name to a category. Ask the founder for the category of each account. The categories are `revenue_recurring`, `revenue_other`, `cogs`, `sm`, `rd`, `ga`, and `other`.
-- `--columns` maps the header names of a generic file. `--as-of` takes a month as `YYYY-MM`.
+- `--columns` maps the header names of the MRR file and the customer list. One map applies to both files.
+- If a Stripe export has no `Customer Name` column, map `customer` to `Customer Email`. Give the customer list the same header.
+- `--as-of` takes a month as `YYYY-MM`. ARR is measured at the end of the last full month.
+- The last month of an MRR file can be partial, as in a Stripe export. Then pass the last full month with `--as-of`.
 - `metrics.json` holds one record per metric: `value`, `formula`, `inputs`, and `reason`. A `value` of null means the script cannot calculate it. Tell the founder the `reason` in plain words.
-- The script may leave out `newCacRatio`, `ltvCacRatio`, and `cacPaybackPeriod` when an upstream input is missing. Then ask the founder for the number, or mark the input as missing.
+- The script always lists `newCacRatio`, `ltvCacRatio`, and `cacPaybackPeriod`. They need both the MRR file and the P&L.
+- If an upstream input is missing, the `value` is null and the `reason` names the input. Ask the founder for the number, or mark the input as missing.
 
 Run this after each confirmed input, and at the end:
 
@@ -85,7 +92,8 @@ The script stops with an error when a file has the wrong shape. Tell the founder
 - Reported and adjusted EBITDA: show both. Save the reported margin in `values.ebitdaMarginReported`.
 - TTM revenue: the P&L record `ttmRevenue` checks ARR. If ARR is more than 25 percent above TTM revenue, tell the founder that a buyer will ask to reconcile.
 - Rule of 40: do not ask. The engine adds growth and EBITDA margin. Show the sum and the points when both are answered. If not, mark it as missing.
-- Years profitable: the P&L needs 24 months or more. If the P&L has fewer, ask for the annual file.
+- Years profitable: each year needs 12 months of P&L. If the formula says "at least", the P&L ends before a year with a loss.
+- Then tell the founder that the count is a minimum. Ask for the annual P&L to count the earlier years. Without it, record the minimum.
 - ARR per employee: ask for the headcount in full-time equivalents. Pass it with `--fte`.
 - Percent inputs: the website limits each input to a range and rounds it to a step. Record the exact value. The script applies the website rules.
 
