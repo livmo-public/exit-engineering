@@ -23,6 +23,9 @@ ENGINE_VERSION = "3.0.0"
 LADDER_MAX_POINTS = 4
 NUMBER_MAX_POINTS = 4
 FLAG_ANSWERS = ("yes", "no", "unknown")
+# Keys that answers.values may hold without a warning. totalRevenue is the website's ARR field (ruling C);
+# ebitdaMarginReported is the reported margin that the sheet shows next to the adjusted margin. Neither is scored.
+UNSCORED_VALUE_KEYS = frozenset({"totalRevenue", "ebitdaMarginReported"})
 FRACTION_WARN_MAX = 1.5
 
 HIGHER_LABELS = ("Meets benchmark", "Near", "Half", "Growing", "Flat or down")
@@ -706,8 +709,8 @@ def _prepare_value(item: dict, value, warnings: list):
         warnings.append(_clamp_warning(key, n, item, snapped))
     elif (item.get("unit") or "").startswith("%") and item["max"] >= 100 and 0 < n <= FRACTION_WARN_MAX:
         pct = fmt_num(round(n * 100, 6))
-        warnings.append(f"{key} {fmt_num(n)} looks like a fraction. The input is a percent, so {fmt_num(n)} means "
-                        f"{fmt_num(n)} percent. Enter {pct} if you mean {pct} percent.")
+        warnings.append(f"{key} {fmt_num(n)} looks like a fraction. The input is a percent. The website records "
+                        f"{fmt_num(snapped)} percent. Enter {pct} if you mean {pct} percent.")
     return snapped
 
 
@@ -718,7 +721,8 @@ def prepare(answers: dict, engine: Engine) -> Prepared:
     negative value on an input with min 0 or more, a ladder rung or select value that does not exist.
     Any other value outside min to max is clamped like the website, with a warning. Also warns for a percent
     input (max 100 or more) from 0 to 1.5, which may be a fraction, and for a profile option outside the form
-    list. Select values of 0 become None (unanswered).
+    list. Select values of 0 become None (unanswered). totalRevenue and ebitdaMarginReported are accepted with
+    no warning and are not scored.
     """
     warnings: list = []
     profile = _prepare_profile(answers.get("profile") or {}, engine, warnings)
@@ -726,7 +730,7 @@ def prepare(answers: dict, engine: Engine) -> Prepared:
     items = {i["key"]: i for i in _items(engine) if i["kind"] != "calculated"}
     values = {key: _prepare_value(item, raw_values.get(key), warnings) for key, item in items.items()}
     for key in raw_values:
-        if key not in items and key != "totalRevenue":
+        if key not in items and key not in UNSCORED_VALUE_KEYS:
             warnings.append(f"Ignored {key}: it is not a scored input.")
     raw_flags = answers.get("flags") or {}
     known = [f["key"] for f in engine.flags]

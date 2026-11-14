@@ -77,6 +77,11 @@ def test_warns_percent_as_fraction(engine):
     a["values"] = {**a["values"], "grr": 0.92}
     p = prepare(a, engine)
     assert any("0.92" in w and "92" in w for w in p.warnings)
+    # GRR steps by 1, so the website records 1, not 0.92 (T2-53).
+    warning = next(w for w in p.warnings if "fraction" in w)
+    assert p.entered["grr"] == 1
+    assert "The website records 1 percent" in warning
+    assert "0.92 means 0.92 percent" not in warning
 
 
 def test_snaps_to_step(engine):
@@ -125,6 +130,18 @@ def test_total_revenue_is_ignored(engine):
     a["values"] = {**a["values"], "totalRevenue": 999_999_999}
     assert valuate(a, engine)["valuation"] == base["valuation"]
     assert not any("totalRevenue" in w for w in prepare(a, engine).warnings)
+
+
+def test_reported_ebitda_margin_is_accepted_without_a_warning(engine):
+    """The skill saves values.ebitdaMarginReported for the sheet. It is not scored and gives no warning."""
+    a = _answers(_case("pocket-ledger"))
+    base = evaluate(a, engine)
+    a["values"] = {**a["values"], "ebitdaMarginReported": -2.9}
+    result = evaluate(a, engine)
+    assert result["valuation"] == base["valuation"]
+    assert not any("ebitdaMarginReported" in w for w in result["warnings"])
+    a["values"] = {**a["values"], "notAnInput": 1}
+    assert any("Ignored notAnInput" in w for w in prepare(a, engine).warnings)
 
 
 def test_unknown_flag_never_caps(engine):
