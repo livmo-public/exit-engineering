@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from helpers import long_sentences
+from helpers import long_sentences, sentences
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skill"
@@ -142,6 +142,27 @@ def test_every_file_id_resolves(guide, inputs, flags):
             assert item["key"] in next(f for f in guide["files"] if f["id"] == fid)["unlocks"], (fid, item["key"])
 
 
+def test_explain_leaves_room_for_the_benchmark(guide, inputs):
+    """The loop adds one benchmark sentence to a scored input, and the explanation stays at 3 sentences (T5-94)."""
+    scored = {i["key"] for i in inputs["inputs"]}
+    for item in guide["inputs"]:
+        count = len(sentences(" ".join(item["explain"])))
+        assert count <= (2 if item["key"] in scored else 3), (item["key"], count)
+    grr = next(i for i in guide["inputs"] if i["key"] == "grr")
+    assert any("not as a fraction such as 0.92" in s for s in grr["explain"])
+    ebitda = next(i for i in guide["inputs"] if i["key"] == "ebitdaMargin")
+    assert any("unless an operator does the owner's job" in s for s in ebitda["explain"])
+    assert any("unless an operator already does the owner's job" in s for s in ebitda["hand_steps"])
+    metrics = read(CORE / "3-metrics.md")
+    assert "so the total stays at 3 sentences or less" in metrics
+
+
+def test_growth_is_not_called_the_largest_driver(guide):
+    growth = next(i for i in guide["inputs"] if i["key"] == "growthRate")
+    text = " ".join(growth["explain"])
+    assert "more than any other input" not in text and "except GRR" in text
+
+
 def test_every_calculable_input_has_hand_steps(guide):
     for item in guide["inputs"]:
         if item["files"]:
@@ -274,3 +295,28 @@ def test_any_ai_prompt_inlines_the_core_text():
     prompt = read(SKILL / "any-ai-prompt.md")
     for name in CORE_FILES:
         assert read(CORE / name).strip() in prompt, name
+
+
+# ---- final review text fixes -------------------------------------------------------------------------------
+
+def test_first_message_shows_once():
+    """SKILL.md shows the first message; 1-start shows it only when it was not shown (T5-95)."""
+    step = next(l for l in read(CORE / "1-start.md").splitlines() if l.startswith("1. "))
+    assert step.startswith("1. If you did not show the first message yet")
+
+
+def test_points_step_reuses_the_stated_benchmark():
+    text = read(CORE / "3-metrics.md")
+    step = next(l for l in text.splitlines() if l.startswith("9. Show the points."))
+    assert "benchmark that you stated in step 1" in step
+
+
+def test_output_check_compares_the_unrounded_value():
+    step = next(l for l in read(CORE / "6-output.md").splitlines() if l.startswith("5. "))
+    assert "unrounded" in step and "the value you showed" not in step
+
+
+def test_hand_calculation_names_the_sde_top_multiple():
+    step = next(l for l in read(CORE / "hand-calculation.md").splitlines() if l.startswith("7. Top multiple"))
+    assert "SDE" in step and "`p75`" in step
+    assert "The EBITDA ceiling does not apply to SDE." in step

@@ -20,7 +20,7 @@ This phase opens the session. It shows the liability label, sets the rules for e
 
 ## Steps for the model
 
-1. Show the first message from Owner text, word for word. Do not shorten it. Do not add to it.
+1. If you did not show the first message yet, show it from Owner text, word for word. Do not show it twice.
 2. Show the website line from Owner text.
 3. Decide the mode. If the chat can run Python, use code mode and run the setup in the platform file. If not, use hand mode and follow `core/hand-calculation.md`.
 4. Ask the setup questions from Owner text.

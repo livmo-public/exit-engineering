@@ -51,7 +51,7 @@ Read the input in `data/inputs.json`. Use its `kind`.
 4. The base is ARR for Revenue. For EBITDA and SDE, the base is ARR times the margin.
 5. Pick the row in `data/comps.json` where ARR is at or above `min_revenue` and below `max_revenue`, with the method. If SDE has no row, use the EBITDA row. For ARR at or above the last maximum, use the last bracket.
 6. Floor equals half of `p25`.
-7. Top multiple: for Revenue, it is `p75`. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
+7. Top multiple: for Revenue and for SDE, it is `p75`. The EBITDA ceiling does not apply to SDE. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
 8. Find the multiple at rank r from 0 to 100. For r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
 9. A move from a to b by fraction t equals a times (b divided by a) to the power t.
 10. Apply the GRR gate to the multiple. Below 70, for Revenue use the lower of 1 and `p25`. For EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.

@@ -32,7 +32,7 @@ Also keep a list of the files in hand and a list of the files already asked for.
 
 ## The loop for one input
 
-1. Explain. Show the `explain` sentences of the input. Add the benchmark in one sentence, so the total stays at 3 sentences or less. Read the benchmark from `data/inputs.json` at the founder's stage. A number input uses `bm`, and the stage picks the value. A slider uses the top tier, in `tiers` or in `tiers_by_profile`. A ladder uses `required`, and the stage picks the level.
+1. Explain. Show the `explain` sentences of the input. Add the benchmark in one sentence, so the total stays at 3 sentences or less. A deal-breaker has no benchmark. Read the benchmark from `data/inputs.json` at the founder's stage. A number input uses `bm`, and the stage picks the value. A slider uses the top tier, in `tiers` or in `tiers_by_profile`. A ladder uses `required`, and the stage picks the level.
 2. Ask. For a question input, ask the `question` and show the `choices`. The founder picks one. Record its `value`, record the source as `told`, and go to step 8. A question input is a select, a ladder, or a deal-breaker.
 3. For a number input, ask: "Do you know this number?"
 4. If the founder knows it, record the number and ask where it comes from. For example, Stripe, the P&L, or an estimate. Go to step 7.
@@ -40,7 +40,7 @@ Also keep a list of the files in hand and a list of the files already asked for.
 6. Ask for the file once, at the first input that needs it. Keep the file in hand and reuse it for every other input that it unlocks. Never ask for the same file twice. If the founder has no file, mark the input as missing, add a row to `gather.json`, and move on. If the founder can give the raw numbers, use the `hand_steps` of the input.
 7. Calculate. In code mode, run the script from the commands below and read the record for the input. In hand mode, follow the `hand_steps` and `core/hand-calculation.md`. Show the formula string of the record. Ask the founder: "Is this right?" Record the number only after the founder confirms.
 8. Record the source in `sources.json`. Save the value in `answers.json`.
-9. Show the points. In code mode, run `valuate.py` on `answers.json` and read the entry for the input in `inputs`. It holds `points`, `max_points`, `tier_label`, and `benchmark`. In hand mode, use the points steps in `core/hand-calculation.md`. Say "X points out of Y" and name the benchmark.
+9. Show the points. In code mode, run `valuate.py` on `answers.json` and read the entry for the input in `inputs`. It holds `points`, `max_points`, and `tier_label`. In hand mode, use the points steps in `core/hand-calculation.md`. Say "X points out of Y". Then name the benchmark that you stated in step 1. The `benchmark` field is null for every input except the 3 number inputs.
 
 ## Commands for code mode
 

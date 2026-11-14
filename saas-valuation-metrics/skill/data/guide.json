@@ -116,8 +116,7 @@
       "section": "company",
       "explain": [
         "Company age is the number of years since the company was founded.",
-        "A company with a long record carries less risk for a buyer.",
-        "A young company with high growth can still earn a premium."
+        "A company with a long record carries less risk for a buyer."
       ],
       "question": "How many years ago was the company founded?",
       "choices": null,
@@ -182,7 +181,7 @@
       "section": "growth",
       "explain": [
         "ARR growth is the rise in ARR over the last 12 months, as a percent.",
-        "It drives the multiple more than any other input."
+        "It carries more points than any other input except GRR."
       ],
       "question": "By what percent did your ARR grow in the last 12 months?",
       "choices": null,
@@ -217,8 +216,7 @@
       "key": "grr",
       "section": "growth",
       "explain": [
-        "GRR is the share of last year's revenue that you kept, with upsell left out.",
-        "Buyers price retention first, and a low GRR caps your multiple.",
+        "GRR is the share of last year's revenue that you kept, with upsell left out, and a low GRR caps your multiple.",
         "Enter it as a whole percent, such as 92, not as a fraction such as 0.92."
       ],
       "question": "What is your GRR for the last 12 months, as a whole percent?",
@@ -237,8 +235,7 @@
       "key": "nrr",
       "section": "growth",
       "explain": [
-        "NRR is the share of last year's revenue that you kept, with upsell included.",
-        "An NRR above 100 percent means you grow even with no new customer.",
+        "NRR is the share of last year's revenue that you kept, with upsell included, so it can be above 100 percent.",
         "Enter it as a whole percent, such as 92, not as a fraction such as 0.92."
       ],
       "question": "What is your NRR for the last 12 months, as a whole percent?",
@@ -312,8 +309,7 @@
       "key": "grossMargin",
       "section": "profit",
       "explain": [
-        "Gross margin is the share of revenue left after the direct cost of delivery.",
-        "Buyers read it as the scalability of the model.",
+        "Gross margin is the share of revenue left after the direct cost of delivery, and buyers read it as scalability.",
         "New product development does not belong in the cost of delivery."
       ],
       "question": "What is your gross margin for the last 12 months, as a percent?",
@@ -331,9 +327,8 @@
       "key": "ebitdaMargin",
       "section": "profit",
       "explain": [
-        "EBITDA margin here is adjusted EBITDA divided by revenue, for the last 12 months.",
-        "You add back personal costs and one-time costs. You do not add back the owner's salary, unless an operator does the owner's job.",
-        "Each add-back needs an amount and a reason."
+        "EBITDA margin here is adjusted EBITDA divided by revenue for the last 12 months, with documented personal and one-time costs added back.",
+        "You do not add back the owner's salary, unless an operator does the owner's job."
       ],
       "question": "What is your adjusted EBITDA margin for the last 12 months, as a percent?",
       "choices": null,
@@ -342,7 +337,7 @@
       ],
       "hand_steps": [
         "Subtract all costs except interest, tax, depreciation, and amortization from revenue. The result is reported EBITDA.",
-        "Add each personal cost and one-time cost that you can document. Do not add back the owner's salary.",
+        "Add each personal cost and one-time cost that you can document. Do not add back the owner's salary, unless an operator already does the owner's job.",
         "Divide adjusted EBITDA by revenue and multiply by 100."
       ]
     },
@@ -370,8 +365,7 @@
       "section": "profit",
       "explain": [
         "The Rule of 40 adds your ARR growth percent to your EBITDA margin percent.",
-        "A sum above 40 shows a healthy mix of growth and profit.",
-        "The Rule of 40 is a weak guide under $50M of ARR."
+        "A sum above 40 shows a healthy mix of growth and profit, but the rule is a weak guide under $50M of ARR."
       ],
       "question": "I calculate this one from your growth and EBITDA margin. Do you want to see the sum?",
       "choices": null,
@@ -406,7 +400,7 @@
       "section": "profit",
       "explain": [
         "The new customer CAC ratio is the sales and marketing spend for each dollar of new customer ARR.",
-        "Lower is better. Zero spend is a red flag, not a good result."
+        "Lower is better, but zero spend is a red flag."
       ],
       "question": "How many dollars of sales and marketing do you spend for each dollar of new customer ARR?",
       "choices": null,
@@ -425,7 +419,7 @@
       "section": "profit",
       "explain": [
         "Sales and marketing percent is the share of revenue that you spend to win customers.",
-        "Lower is better when growth stays on target. Zero spend is a red flag."
+        "Lower is better when growth stays on target, but zero spend is a red flag."
       ],
       "question": "What share of your revenue goes to sales and marketing, as a percent?",
       "choices": null,
@@ -479,10 +473,9 @@
       "section": "operations",
       "explain": [
         "Financial readiness is the quality of your books and your reporting.",
-        "A buyer models future cash flow from closed, consistent books.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer models future cash flow from closed, consistent books."
       ],
-      "question": "Which level describes financial readiness in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of financial readiness that is true today?",
       "choices": [
         {
           "value": 0,
@@ -517,10 +510,9 @@
       "section": "operations",
       "explain": [
         "Management depth is how many leaders run the company besides you.",
-        "A buyer pays for a team that stays after the sale.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer pays for a team that stays after the sale."
       ],
-      "question": "Which level describes management depth in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of management depth that is true today?",
       "choices": [
         {
           "value": 0,
@@ -551,10 +543,9 @@
       "section": "operations",
       "explain": [
         "Founder independence is how long the business runs without you.",
-        "A buyer prices the business that the buyer can run without you.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer prices the business that the buyer can run without you."
       ],
-      "question": "Which level describes founder independence in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of founder independence that is true today?",
       "choices": [
         {
           "value": 0,
@@ -585,10 +576,9 @@
       "section": "operations",
       "explain": [
         "Operating system is how well your roles and processes are written down.",
-        "Written processes let a new owner run the company.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "Written processes let a new owner run the company."
       ],
-      "question": "Which level describes operating system in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of operating system that is true today?",
       "choices": [
         {
           "value": 0,
@@ -615,10 +605,9 @@
       "section": "operations",
       "explain": [
         "Customer operations is how you onboard, support, and keep customers.",
-        "A buyer wants a system, not a founder who does it all.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer wants a system, not a founder who does it all."
       ],
-      "question": "Which level describes customer operations in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of customer operations that is true today?",
       "choices": [
         {
           "value": 0,
@@ -649,10 +638,9 @@
       "section": "operations",
       "explain": [
         "Revenue operations is how you bill, collect, and price.",
-        "Failed-payment recovery and pricing tiers add revenue with no new customers.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "Failed-payment recovery and pricing tiers add revenue with no new customers."
       ],
-      "question": "Which level describes revenue operations in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of revenue operations that is true today?",
       "choices": [
         {
           "value": 0,
@@ -766,10 +754,9 @@
       "section": "product",
       "explain": [
         "Engineering maturity is how safely and how fast your team ships code.",
-        "A buyer checks deployment, testing, and who has production access.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer checks deployment, testing, and who has production access."
       ],
-      "question": "Which level describes engineering maturity in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of engineering maturity that is true today?",
       "choices": [
         {
           "value": 0,
@@ -800,10 +787,9 @@
       "section": "product",
       "explain": [
         "Security posture is the set of controls that protect customer data.",
-        "Buyers ask for proof, such as a SOC 2 report.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "Buyers ask for proof, such as a SOC 2 report."
       ],
-      "question": "Which level describes security posture in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of security posture that is true today?",
       "choices": [
         {
           "value": 0,
@@ -830,10 +816,9 @@
       "section": "product",
       "explain": [
         "Legal readiness is the state of your company structure, IP, and contracts.",
-        "Gaps in this area become holdbacks and delays at closing.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "Gaps in this area become holdbacks and delays at closing."
       ],
-      "question": "Which level describes legal readiness in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of legal readiness that is true today?",
       "choices": [
         {
           "value": 0,
@@ -864,10 +849,9 @@
       "section": "product",
       "explain": [
         "Market intelligence is how well you know your customer and your competitors.",
-        "A buyer trusts a growth plan that rests on written data.",
-        "Each level builds on the level before it. Pick the highest level that is true today."
+        "A buyer trusts a growth plan that rests on written data."
       ],
-      "question": "Which level describes market intelligence in your company today?",
+      "question": "Each level builds on the level before it. Which is the highest level of market intelligence that is true today?",
       "choices": [
         {
           "value": 0,
@@ -1015,7 +999,7 @@
       "explain": [
         "This asks if you have any open litigation, claim, or regulatory issue.",
         "An open claim becomes an escrow at closing.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: No open litigation, claims, or regulatory issues?",
       "choices": [
@@ -1041,7 +1025,7 @@
       "explain": [
         "This asks if every person who wrote your code signed an IP assignment.",
         "One missing assignment from an early contractor becomes a closing condition.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: Every code author signed an IP assignment?",
       "choices": [
@@ -1067,7 +1051,7 @@
       "explain": [
         "This asks if your tax filings are current and all revenue is in the books.",
         "Late filings or cash outside the books can turn the deal into an asset sale.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: Tax filings current; all revenue in the books?",
       "choices": [
@@ -1093,7 +1077,7 @@
       "explain": [
         "This asks if you had no flat or down year in the last 3 years.",
         "At stages 1 to 3, a flat or down year makes the business hard to sell.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: No flat or down year in the last 3?",
       "choices": [
@@ -1119,7 +1103,7 @@
       "explain": [
         "This asks if you had no cash crisis in 24 months and hold 3 months of cash.",
         "A cash squeeze pushes a buyer toward an earn-out in place of cash at closing.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: No cash-flow crisis in 24 months; 3 months cash on hand?",
       "choices": [
@@ -1145,7 +1129,7 @@
       "explain": [
         "This asks if your largest customers sit on contracts that assign on a change of control.",
         "A contract that blocks assignment delays closing and gives the customer leverage.",
-        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+        "A \"no\" caps your multiple, and a \"not sure\" leaves a gap with no cap."
       ],
       "question": "Is this true: Largest customers on contracts that assign on change of control?",
       "choices": [

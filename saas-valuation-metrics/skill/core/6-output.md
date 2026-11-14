@@ -10,7 +10,7 @@ This phase writes the sheet and sends the founder to the website. The sheet hold
 2. Check that `sources.json` has a source for every answered input.
 3. In code mode, run the command below. Use the company name from Phase 1. Name the file `saas-valuation-metrics-<company>-<YYYY-MM-DD>.xlsx`.
 4. Add `--ttm` with the TTM revenue from the P&L record, if you have it. Add `--as-of` with a date as `YYYY-MM-DD` to set the date of the sheet.
-5. Read the Summary tab of the file. Check that its valuation equals the value you showed. If not, tell the founder.
+5. Read the Summary tab of the file. Check that its valuation equals the unrounded `valuation` in `result.json`. If not, tell the founder.
 6. Give the founder the file. Offer `answers.json` too, so the founder can resume later.
 7. In hand mode, run the same script with `--markdown` if the chat can run code. If not, write the 4 tables as Markdown in the order Summary, Metrics, To gather, Deal-breakers. Tell the founder to paste them into `templates/saas-valuation-metrics-template.xlsx`.
 8. Say what is in each tab, in one sentence each. The Metrics tab shows the exact value and the value to enter on the website.

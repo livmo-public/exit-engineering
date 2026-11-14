@@ -78,7 +78,7 @@ This phase opens the session. It shows the liability label, sets the rules for e
 
 ## Steps for the model
 
-1. Show the first message from Owner text, word for word. Do not shorten it. Do not add to it.
+1. If you did not show the first message yet, show it from Owner text, word for word. Do not show it twice.
 2. Show the website line from Owner text.
 3. Decide the mode. If the chat can run Python, use code mode and run the setup in the platform file. If not, use hand mode and follow `core/hand-calculation.md`.
 4. Ask the setup questions from Owner text.
@@ -170,7 +170,7 @@ Also keep a list of the files in hand and a list of the files already asked for.
 
 ## The loop for one input
 
-1. Explain. Show the `explain` sentences of the input. Add the benchmark in one sentence, so the total stays at 3 sentences or less. Read the benchmark from `data/inputs.json` at the founder's stage. A number input uses `bm`, and the stage picks the value. A slider uses the top tier, in `tiers` or in `tiers_by_profile`. A ladder uses `required`, and the stage picks the level.
+1. Explain. Show the `explain` sentences of the input. Add the benchmark in one sentence, so the total stays at 3 sentences or less. A deal-breaker has no benchmark. Read the benchmark from `data/inputs.json` at the founder's stage. A number input uses `bm`, and the stage picks the value. A slider uses the top tier, in `tiers` or in `tiers_by_profile`. A ladder uses `required`, and the stage picks the level.
 2. Ask. For a question input, ask the `question` and show the `choices`. The founder picks one. Record its `value`, record the source as `told`, and go to step 8. A question input is a select, a ladder, or a deal-breaker.
 3. For a number input, ask: "Do you know this number?"
 4. If the founder knows it, record the number and ask where it comes from. For example, Stripe, the P&L, or an estimate. Go to step 7.
@@ -178,7 +178,7 @@ Also keep a list of the files in hand and a list of the files already asked for.
 6. Ask for the file once, at the first input that needs it. Keep the file in hand and reuse it for every other input that it unlocks. Never ask for the same file twice. If the founder has no file, mark the input as missing, add a row to `gather.json`, and move on. If the founder can give the raw numbers, use the `hand_steps` of the input.
 7. Calculate. In code mode, run the script from the commands below and read the record for the input. In hand mode, follow the `hand_steps` and `core/hand-calculation.md`. Show the formula string of the record. Ask the founder: "Is this right?" Record the number only after the founder confirms.
 8. Record the source in `sources.json`. Save the value in `answers.json`.
-9. Show the points. In code mode, run `valuate.py` on `answers.json` and read the entry for the input in `inputs`. It holds `points`, `max_points`, `tier_label`, and `benchmark`. In hand mode, use the points steps in `core/hand-calculation.md`. Say "X points out of Y" and name the benchmark.
+9. Show the points. In code mode, run `valuate.py` on `answers.json` and read the entry for the input in `inputs`. It holds `points`, `max_points`, and `tier_label`. In hand mode, use the points steps in `core/hand-calculation.md`. Say "X points out of Y". Then name the benchmark that you stated in step 1. The `benchmark` field is null for every input except the 3 number inputs.
 
 ## Commands for code mode
 
@@ -326,7 +326,7 @@ This phase writes the sheet and sends the founder to the website. The sheet hold
 2. Check that `sources.json` has a source for every answered input.
 3. In code mode, run the command below. Use the company name from Phase 1. Name the file `saas-valuation-metrics-<company>-<YYYY-MM-DD>.xlsx`.
 4. Add `--ttm` with the TTM revenue from the P&L record, if you have it. Add `--as-of` with a date as `YYYY-MM-DD` to set the date of the sheet.
-5. Read the Summary tab of the file. Check that its valuation equals the value you showed. If not, tell the founder.
+5. Read the Summary tab of the file. Check that its valuation equals the unrounded `valuation` in `result.json`. If not, tell the founder.
 6. Give the founder the file. Offer `answers.json` too, so the founder can resume later.
 7. In hand mode, run the same script with `--markdown` if the chat can run code. If not, write the 4 tables as Markdown in the order Summary, Metrics, To gather, Deal-breakers. Tell the founder to paste them into `templates/saas-valuation-metrics-template.xlsx`.
 8. Say what is in each tab, in one sentence each. The Metrics tab shows the exact value and the value to enter on the website.
@@ -403,7 +403,7 @@ Read the input in `data/inputs.json`. Use its `kind`.
 4. The base is ARR for Revenue. For EBITDA and SDE, the base is ARR times the margin.
 5. Pick the row in `data/comps.json` where ARR is at or above `min_revenue` and below `max_revenue`, with the method. If SDE has no row, use the EBITDA row. For ARR at or above the last maximum, use the last bracket.
 6. Floor equals half of `p25`.
-7. Top multiple: for Revenue, it is `p75`. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
+7. Top multiple: for Revenue and for SDE, it is `p75`. The EBITDA ceiling does not apply to SDE. For EBITDA, and for both parts of a blend, it is the ceiling. Ceiling equals `median` times (`p75` divided by `median`) to the power of (percentile minus 50) divided by 25. Read the percentile in `ebitda_ceiling_percentile` in `data/engine.json`, at position stage minus 1.
 8. Find the multiple at rank r from 0 to 100. For r up to 25, go from floor to `p25` by r divided by 25. For r up to 50, go from `p25` to `median`. For r up to 75, go from `median` to the top multiple. Above 75, use the top multiple.
 9. A move from a to b by fraction t equals a times (b divided by a) to the power t.
 10. Apply the GRR gate to the multiple. Below 70, for Revenue use the lower of 1 and `p25`. For EBITDA or SDE use the lower of 4 and `p25`. From 70 to 79: for Revenue use `median`, and for the others `p25`. From 80 to 89: for Revenue use the square root of `median` times `p75`, and for the others `median`. At 90 or more, or blank, no gate applies.
