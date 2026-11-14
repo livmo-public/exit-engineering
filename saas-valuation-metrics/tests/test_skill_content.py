@@ -1,6 +1,7 @@
 """Tests for the skill text: core/*.md, the 3 platform files, and data/guide.json."""
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -215,8 +216,15 @@ def test_platform_files_point_to_every_core_file_and_data_file():
             assert script in text, (name, script)
 
 
+def test_any_ai_prompt_is_the_generator_output():
+    """The committed prompt equals the output of tools/build_any_ai_prompt.py. Line endings are normalized."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_any_ai_prompt
+    committed = (SKILL / "any-ai-prompt.md").read_bytes().replace(b"\r\n", b"\n")
+    assert committed == build_any_ai_prompt.build(SKILL).encode("utf-8")
+
+
 def test_any_ai_prompt_inlines_the_core_text():
     prompt = read(SKILL / "any-ai-prompt.md")
     for name in CORE_FILES:
-        body = read(CORE / name).strip()
-        assert body in prompt, name
+        assert read(CORE / name).strip() in prompt, name
