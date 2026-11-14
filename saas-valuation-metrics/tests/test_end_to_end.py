@@ -73,7 +73,10 @@ def test_sample_names_no_real_company():
 def test_committed_files_match_the_generator(tmp_path):
     make_sample.write_files(tmp_path)
     for name in ("mrr-by-customer.csv", "pnl.csv", "customers.csv", "addbacks.json"):
-        assert (tmp_path / name).read_bytes() == (SAMPLE / name).read_bytes(), name
+        # git may check text files out with CRLF endings, so compare with LF endings
+        assert (tmp_path / name).read_bytes() == (SAMPLE / name).read_bytes().replace(b"
+", b"
+"), name
 
 
 def test_committed_sheet_matches_the_files(tmp_path):
