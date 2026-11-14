@@ -150,7 +150,7 @@ def write_files(folder: Path, seed: int = SEED) -> None:
     write_csv(folder / MRR_FILE, ["customer", "month", "mrr"], mrr_rows)
     write_csv(folder / PNL_FILE, ["period", "category", "amount"], simulate_pnl(mrr_rows, seed))
     write_csv(folder / CUSTOMERS_FILE, ["customer", "term_months"], sorted(terms.items()))
-    (folder / ADDBACKS_FILE).write_text(json.dumps(ADDBACKS, indent=2) + "\n", encoding="utf-8")
+    (folder / ADDBACKS_FILE).write_bytes((json.dumps(ADDBACKS, indent=2) + "\n").encode("utf-8"))
 
 
 # ---------------------------------------------------------------------------------------------
