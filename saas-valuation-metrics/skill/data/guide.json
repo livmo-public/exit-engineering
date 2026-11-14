@@ -1,0 +1,1260 @@
+{
+  "inputs": [
+    {
+      "key": "arr",
+      "section": "profile",
+      "explain": [
+        "ARR is the yearly value of the recurring subscriptions that are active on the last day of the last full month.",
+        "Setup fees, services, one-time sales, usage overages, pilots, and unsigned deals do not count.",
+        "Do not enter run rate as ARR, because setup fees and usage spikes inflate it."
+      ],
+      "question": "What is your ARR, in dollars, on the last day of the last full month?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "List every recurring subscription that is active on the last day of the last full month.",
+        "Convert each one to a yearly value: monthly price times 12, annual price as it is, multi-year total divided by its years.",
+        "Leave out setup fees, services, one-time sales, usage overages, pilots, and unsigned deals.",
+        "Add the yearly values. The sum is ARR."
+      ]
+    },
+    {
+      "key": "acv",
+      "section": "profile",
+      "explain": [
+        "Average contract value is the average yearly value of one customer contract.",
+        "It shows buyers your pricing power and your sales effort.",
+        "Your answer picks the score bands for 5 inputs."
+      ],
+      "question": "Which band holds your average contract value?",
+      "choices": [
+        {
+          "value": "<5K",
+          "label": "< $5K"
+        },
+        {
+          "value": "5-10K",
+          "label": "$5K - $10K"
+        },
+        {
+          "value": "10-25K",
+          "label": "$10K - $25K"
+        },
+        {
+          "value": "25-50K",
+          "label": "$25K - $50K"
+        },
+        {
+          "value": ">50K",
+          "label": "> $50K"
+        }
+      ],
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "Divide ARR by the number of active customers.",
+        "Pick the band that holds the result."
+      ]
+    },
+    {
+      "key": "gtm",
+      "section": "profile",
+      "explain": [
+        "Go-to-market motion is how you win customers: sales-led, product-led, or marketing-led.",
+        "Each motion has a different cost to win a customer, so the score bands differ.",
+        "Pick the motion that wins most of your new ARR."
+      ],
+      "question": "Which motion wins most of your new customers?",
+      "choices": [
+        {
+          "value": "sales-led",
+          "label": "Sales-led"
+        },
+        {
+          "value": "product-led",
+          "label": "Product-led"
+        },
+        {
+          "value": "marketing-led",
+          "label": "Marketing-led"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "pricing",
+      "section": "profile",
+      "explain": [
+        "Pricing model is how customers pay you: subscription, usage-based, or hybrid.",
+        "Usage pricing moves revenue with customer activity, so buyers set different targets.",
+        "Pick the model that bills most of your ARR."
+      ],
+      "question": "Which pricing model bills most of your ARR?",
+      "choices": [
+        {
+          "value": "subscription",
+          "label": "Subscription"
+        },
+        {
+          "value": "usage",
+          "label": "Usage-based"
+        },
+        {
+          "value": "hybrid",
+          "label": "Hybrid"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "companyAge",
+      "section": "company",
+      "explain": [
+        "Company age is the number of years since the company was founded.",
+        "A company with a long record carries less risk for a buyer.",
+        "A young company with high growth can still earn a premium."
+      ],
+      "question": "How many years ago was the company founded?",
+      "choices": null,
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "recurringRevenuePercent",
+      "section": "company",
+      "explain": [
+        "Recurring revenue percent is the share of your revenue that comes from subscriptions.",
+        "Buyers pay a high price for recurring revenue and a low price for one-time revenue."
+      ],
+      "question": "What share of your last 12 months of revenue is recurring, as a whole percent?",
+      "choices": null,
+      "files": [
+        "pnl"
+      ],
+      "hand_steps": [
+        "Add the recurring revenue accounts for the last 12 months.",
+        "Add all revenue accounts for the same 12 months.",
+        "Divide the first sum by the second sum and multiply by 100."
+      ]
+    },
+    {
+      "key": "customerConcentration",
+      "section": "company",
+      "explain": [
+        "Customer concentration is the share of revenue that comes from your largest customer.",
+        "A buyer fears the loss of one big customer."
+      ],
+      "question": "What share of your revenue comes from your largest customer?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "High Risk (>30% from top customer)"
+        },
+        {
+          "value": 2,
+          "label": "Moderate Risk (20-30%)"
+        },
+        {
+          "value": 3,
+          "label": "Diversified (10-20%)"
+        },
+        {
+          "value": 4,
+          "label": "Well Diversified (<10%)"
+        }
+      ],
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "Add the revenue of the largest customer for the last 12 months.",
+        "Add the revenue of all customers for the same 12 months.",
+        "Divide the first sum by the second sum and multiply by 100. Pick the option that holds the result."
+      ]
+    },
+    {
+      "key": "growthRate",
+      "section": "growth",
+      "explain": [
+        "ARR growth is the rise in ARR over the last 12 months, as a percent.",
+        "It drives the multiple more than any other input."
+      ],
+      "question": "By what percent did your ARR grow in the last 12 months?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "Find ARR today and ARR 12 months ago.",
+        "Divide ARR today by ARR 12 months ago and subtract 1.",
+        "Multiply by 100."
+      ]
+    },
+    {
+      "key": "cagr3y",
+      "section": "growth",
+      "explain": [
+        "The 3-year CAGR is the yearly growth rate of ARR over 3 years.",
+        "Buyers want a record of 2 to 3 years, not one good year."
+      ],
+      "question": "What was your yearly ARR growth rate over the last 3 years?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "Find ARR today and ARR 36 months ago.",
+        "Divide ARR today by ARR 36 months ago.",
+        "Raise the result to the power of one third, subtract 1, and multiply by 100."
+      ]
+    },
+    {
+      "key": "grr",
+      "section": "growth",
+      "explain": [
+        "GRR is the share of last year's revenue that you kept, with upsell left out.",
+        "Buyers price retention first, and a low GRR caps your multiple.",
+        "Enter it as a whole percent, such as 92, not as a fraction such as 0.92."
+      ],
+      "question": "What is your GRR for the last 12 months, as a whole percent?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "List every customer that paid you 12 months ago, with the MRR of each.",
+        "For each customer, take the smaller of the MRR today and the MRR 12 months ago.",
+        "Add those amounts and divide by the total MRR of 12 months ago.",
+        "Multiply by 100."
+      ]
+    },
+    {
+      "key": "nrr",
+      "section": "growth",
+      "explain": [
+        "NRR is the share of last year's revenue that you kept, with upsell included.",
+        "An NRR above 100 percent means you grow even with no new customer.",
+        "Enter it as a whole percent, such as 92, not as a fraction such as 0.92."
+      ],
+      "question": "What is your NRR for the last 12 months, as a whole percent?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "List every customer that paid you 12 months ago, with the MRR of each.",
+        "Add the MRR that the same customers pay today.",
+        "Divide by the total MRR of those customers 12 months ago.",
+        "Multiply by 100."
+      ]
+    },
+    {
+      "key": "logoChurn",
+      "section": "growth",
+      "explain": [
+        "Monthly logo churn is the share of customers that leave in one month.",
+        "It sets the cost to replace your growth, and buyers model it first."
+      ],
+      "question": "What share of your customers leave in an average month, as a percent?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "For each of the last 12 months, count the customers that paid last month and do not pay this month.",
+        "Divide that count by the customers that paid last month.",
+        "Average the 12 results and multiply by 100."
+      ]
+    },
+    {
+      "key": "expansionArrPercent",
+      "section": "growth",
+      "explain": [
+        "Expansion ARR percent is the share of new ARR that comes from existing customers.",
+        "Buyers like growth that needs no new sales effort."
+      ],
+      "question": "What share of your new ARR in the last 12 months came from existing customers?",
+      "choices": null,
+      "files": [
+        "mrr"
+      ],
+      "hand_steps": [
+        "Add the MRR increases of customers that paid you 12 months ago.",
+        "Add the MRR today of customers that are new since then.",
+        "Divide the first sum by the total of both sums and multiply by 100."
+      ]
+    },
+    {
+      "key": "contractCoverage",
+      "section": "growth",
+      "explain": [
+        "Contract coverage is the share of ARR on annual or multi-year contracts.",
+        "A contract is a floor under your revenue, and buyers treat month-to-month revenue as at risk."
+      ],
+      "question": "What share of your ARR is on annual or multi-year contracts?",
+      "choices": null,
+      "files": [
+        "customers",
+        "mrr"
+      ],
+      "hand_steps": [
+        "Add the MRR of customers with a contract term of 12 months or more.",
+        "Divide by the total MRR.",
+        "Multiply by 100."
+      ]
+    },
+    {
+      "key": "grossMargin",
+      "section": "profit",
+      "explain": [
+        "Gross margin is the share of revenue left after the direct cost of delivery.",
+        "Buyers read it as the scalability of the model.",
+        "New product development does not belong in the cost of delivery."
+      ],
+      "question": "What is your gross margin for the last 12 months, as a percent?",
+      "choices": null,
+      "files": [
+        "pnl"
+      ],
+      "hand_steps": [
+        "Add all revenue for the last 12 months.",
+        "Add the direct delivery costs: hosting, support, and customer success.",
+        "Subtract the costs from revenue, divide by revenue, and multiply by 100."
+      ]
+    },
+    {
+      "key": "ebitdaMargin",
+      "section": "profit",
+      "explain": [
+        "EBITDA margin here is adjusted EBITDA divided by revenue, for the last 12 months.",
+        "You add back personal costs and one-time costs. You do not add back the owner's salary, unless an operator does the owner's job.",
+        "Each add-back needs an amount and a reason."
+      ],
+      "question": "What is your adjusted EBITDA margin for the last 12 months, as a percent?",
+      "choices": null,
+      "files": [
+        "pnl"
+      ],
+      "hand_steps": [
+        "Subtract all costs except interest, tax, depreciation, and amortization from revenue. The result is reported EBITDA.",
+        "Add each personal cost and one-time cost that you can document. Do not add back the owner's salary.",
+        "Divide adjusted EBITDA by revenue and multiply by 100."
+      ]
+    },
+    {
+      "key": "yearsProfitable",
+      "section": "profit",
+      "explain": [
+        "Years profitable is the number of years in a row with EBITDA above 0.",
+        "One profitable year can be a one-off, and 3 or more show that the business funds itself."
+      ],
+      "question": "How many years in a row has EBITDA been above 0?",
+      "choices": null,
+      "files": [
+        "pnl",
+        "annual"
+      ],
+      "hand_steps": [
+        "Start with the last 12 months. Check if EBITDA is above 0.",
+        "Check each earlier 12-month block in turn.",
+        "Count the blocks until the first block with EBITDA of 0 or less."
+      ]
+    },
+    {
+      "key": "ruleOf40",
+      "section": "profit",
+      "explain": [
+        "The Rule of 40 adds your ARR growth percent to your EBITDA margin percent.",
+        "A sum above 40 shows a healthy mix of growth and profit.",
+        "The Rule of 40 is a weak guide under $50M of ARR."
+      ],
+      "question": "I calculate this one from your growth and EBITDA margin. Do you want to see the sum?",
+      "choices": null,
+      "files": [],
+      "hand_steps": [
+        "Take the ARR growth percent.",
+        "Take the adjusted EBITDA margin percent.",
+        "Add the two numbers."
+      ]
+    },
+    {
+      "key": "ltvCacRatio",
+      "section": "profit",
+      "explain": [
+        "LTV to CAC compares the gross profit of a customer over its life with the cost to win that customer.",
+        "Buyers use it to test if your growth engine pays back."
+      ],
+      "question": "What is your LTV to CAC ratio?",
+      "choices": null,
+      "files": [
+        "mrr",
+        "pnl"
+      ],
+      "hand_steps": [
+        "Divide sales and marketing spend for 12 months by the new customers of those months. The result is CAC.",
+        "Multiply the average MRR per customer by the gross margin percent. Divide by the monthly logo churn percent. The result is LTV.",
+        "Divide LTV by CAC."
+      ]
+    },
+    {
+      "key": "newCacRatio",
+      "section": "profit",
+      "explain": [
+        "The new customer CAC ratio is the sales and marketing spend for each dollar of new customer ARR.",
+        "Lower is better. Zero spend is a red flag, not a good result."
+      ],
+      "question": "How many dollars of sales and marketing do you spend for each dollar of new customer ARR?",
+      "choices": null,
+      "files": [
+        "mrr",
+        "pnl"
+      ],
+      "hand_steps": [
+        "Add sales and marketing spend for the last 12 months.",
+        "Add the ARR of customers that are new in the last 12 months.",
+        "Divide the first sum by the second sum."
+      ]
+    },
+    {
+      "key": "salesMarketingPercent",
+      "section": "profit",
+      "explain": [
+        "Sales and marketing percent is the share of revenue that you spend to win customers.",
+        "Lower is better when growth stays on target. Zero spend is a red flag."
+      ],
+      "question": "What share of your revenue goes to sales and marketing, as a percent?",
+      "choices": null,
+      "files": [
+        "pnl"
+      ],
+      "hand_steps": [
+        "Add sales and marketing costs for the last 12 months.",
+        "Divide by revenue for the same months.",
+        "Multiply by 100."
+      ]
+    },
+    {
+      "key": "cacPaybackPeriod",
+      "section": "profit",
+      "explain": [
+        "CAC payback is the number of months of gross profit that repay the cost of one new customer.",
+        "A short payback lets you grow faster with the same cash."
+      ],
+      "question": "How many months of gross profit repay the cost to win one customer?",
+      "choices": null,
+      "files": [
+        "mrr",
+        "pnl"
+      ],
+      "hand_steps": [
+        "Divide sales and marketing spend by the new customers of the same 12 months. The result is CAC.",
+        "Multiply the average MRR per customer by the gross margin percent.",
+        "Divide CAC by that monthly gross profit."
+      ]
+    },
+    {
+      "key": "arrPerEmployee",
+      "section": "profit",
+      "explain": [
+        "ARR per employee is your ARR divided by your full-time-equivalent headcount.",
+        "Buyers read it as the lean state of your operation."
+      ],
+      "question": "How many full-time-equivalent employees do you have, contractors included?",
+      "choices": null,
+      "files": [
+        "headcount"
+      ],
+      "hand_steps": [
+        "Count full-time employees. Add part-time staff and contractors as fractions of a full-time job.",
+        "Divide ARR by that headcount."
+      ]
+    },
+    {
+      "key": "deliveryModel",
+      "section": "product",
+      "explain": [
+        "Delivery model is how much hands-on work each customer needs.",
+        "Self-service delivery scales, and high-touch delivery limits growth."
+      ],
+      "question": "Which description fits how you deliver the product?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "High-Touch / Custom"
+        },
+        {
+          "value": 2,
+          "label": "Hybrid Model"
+        },
+        {
+          "value": 3,
+          "label": "Self-Service"
+        },
+        {
+          "value": 4,
+          "label": "Fully Automated"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "productDifferentiation",
+      "section": "product",
+      "explain": [
+        "Product differentiation is how hard it is for a customer to replace you.",
+        "A differentiated product has pricing power, and a commodity competes on price."
+      ],
+      "question": "Which description fits your product against the competition?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Commodity / Me-Too"
+        },
+        {
+          "value": 2,
+          "label": "Some Unique Features"
+        },
+        {
+          "value": 3,
+          "label": "Clear Differentiation"
+        },
+        {
+          "value": 4,
+          "label": "Category Leader / Moat"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "technologyPlatform",
+      "section": "product",
+      "explain": [
+        "Technology platform is the state of your code and infrastructure.",
+        "A modern stack costs less to maintain and is easier for a buyer to integrate."
+      ],
+      "question": "Which description fits your technology platform?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Outdated & Fragile (Legacy)"
+        },
+        {
+          "value": 2,
+          "label": "Functional but Clunky"
+        },
+        {
+          "value": 3,
+          "label": "Modern & Stable"
+        },
+        {
+          "value": 4,
+          "label": "Scalable & Extensible (APIs)"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "marketGrowth",
+      "section": "product",
+      "explain": [
+        "Market growth is the yearly growth rate of your market.",
+        "A growing market gives you tailwinds and lowers the risk for a buyer."
+      ],
+      "question": "Which description fits the growth of your market?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Stagnant / Declining"
+        },
+        {
+          "value": 2,
+          "label": "Modest (5-10%)"
+        },
+        {
+          "value": 3,
+          "label": "Healthy (10-15%)"
+        },
+        {
+          "value": 4,
+          "label": "Strong (>15%)"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "marketAttractiveness",
+      "section": "product",
+      "explain": [
+        "Market attractiveness is how favorable your market is for a buyer.",
+        "Buyers look for room to consolidate and a high lifetime value per customer."
+      ],
+      "question": "Which description fits your market?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Challenging"
+        },
+        {
+          "value": 2,
+          "label": "Moderate"
+        },
+        {
+          "value": 3,
+          "label": "Attractive"
+        },
+        {
+          "value": 4,
+          "label": "Highly Attractive"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "totalAddressableMarket",
+      "section": "product",
+      "explain": [
+        "TAM is the total yearly revenue available to your product if you won every customer.",
+        "A large and clear TAM tells a buyer that you have room to grow."
+      ],
+      "question": "Which band holds your TAM?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Narrow (<$100M)"
+        },
+        {
+          "value": 2,
+          "label": "Modest ($100-200M)"
+        },
+        {
+          "value": 3,
+          "label": "Well-Defined ($200-500M)"
+        },
+        {
+          "value": 4,
+          "label": "Large (>$500M)"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "marketPosition",
+      "section": "product",
+      "explain": [
+        "Market position is your rank in your segment.",
+        "A company that owns its segment has pricing power and attracts inbound interest."
+      ],
+      "question": "Which description fits your position in your segment?",
+      "choices": [
+        {
+          "value": 1,
+          "label": "Weak / Unclear"
+        },
+        {
+          "value": 2,
+          "label": "Competitive Player"
+        },
+        {
+          "value": 3,
+          "label": "Established Leader"
+        },
+        {
+          "value": 4,
+          "label": "Dominant / Preferred"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "financialQuality",
+      "section": "ladders",
+      "explain": [
+        "Financial readiness is the quality of your books and your reporting.",
+        "A buyer models future cash flow from closed, consistent books.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes financial readiness in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Informal records"
+        },
+        {
+          "value": 1,
+          "label": "Cash-basis books closed quarterly"
+        },
+        {
+          "value": 2,
+          "label": "Accrual books, SaaS chart of accounts, revenue recognized over the term"
+        },
+        {
+          "value": 3,
+          "label": "Monthly close in 30 days, billing reconciles to P&L, CPA-reviewed, 2 to 3 years history"
+        },
+        {
+          "value": 4,
+          "label": "Live dashboard, budget within 10%, 3 years history"
+        },
+        {
+          "value": 5,
+          "label": "Sell-side QoE in the last 12 months or audited"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "managementTeam",
+      "section": "ladders",
+      "explain": [
+        "Management depth is how many leaders run the company besides you.",
+        "A buyer pays for a team that stays after the sale.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes management depth in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Founder closes every deal and runs every function"
+        },
+        {
+          "value": 1,
+          "label": "A second person closes deals; key employees on agreements"
+        },
+        {
+          "value": 2,
+          "label": "A sales lead owns the pipeline; retention plan for key staff"
+        },
+        {
+          "value": 3,
+          "label": "A GM or COO has run operations for 6+ months"
+        },
+        {
+          "value": 4,
+          "label": "Leaders for product, engineering, sales, finance, 12+ months; founder in under 10% of deals"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "ownerDependence",
+      "section": "ladders",
+      "explain": [
+        "Founder independence is how long the business runs without you.",
+        "A buyer prices the business that the buyer can run without you.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes founder independence in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Revenue or service drops if the founder is away a week"
+        },
+        {
+          "value": 1,
+          "label": "The founder can leave for 2 weeks"
+        },
+        {
+          "value": 2,
+          "label": "1 month"
+        },
+        {
+          "value": 3,
+          "label": "3 months"
+        },
+        {
+          "value": 4,
+          "label": "The business runs without the founder"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "operatingSystem",
+      "section": "ladders",
+      "explain": [
+        "Operating system is how well your roles and processes are written down.",
+        "Written processes let a new owner run the company.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes operating system in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No written roles or processes"
+        },
+        {
+          "value": 1,
+          "label": "Every role has a written description"
+        },
+        {
+          "value": 2,
+          "label": "SOPs for every recurring process; org chart current within 90 days"
+        },
+        {
+          "value": 3,
+          "label": "Hiring and 30-day onboarding documented per role"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "engineeringMaturity",
+      "section": "ladders",
+      "explain": [
+        "Engineering maturity is how safely and how fast your team ships code.",
+        "A buyer checks deployment, testing, and who has production access.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes engineering maturity in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "One person can deploy; no automated tests"
+        },
+        {
+          "value": 1,
+          "label": "Version control, deploy script, 2+ people with production access and a runbook"
+        },
+        {
+          "value": 2,
+          "label": "CI/CD; architecture doc and runbooks; license inventory with no copyleft"
+        },
+        {
+          "value": 3,
+          "label": "Tests on critical paths; uptime 99.9%+ tracked; 12-month roadmap"
+        },
+        {
+          "value": 4,
+          "label": "Uptime 99.95%+; a new engineer deploys within a week"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "securityPosture",
+      "section": "ladders",
+      "explain": [
+        "Security posture is the set of controls that protect customer data.",
+        "Buyers ask for proof, such as a SOC 2 report.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes security posture in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No formal controls"
+        },
+        {
+          "value": 1,
+          "label": "MFA, tested backups, access control"
+        },
+        {
+          "value": 2,
+          "label": "Written security policy and annual penetration test"
+        },
+        {
+          "value": 3,
+          "label": "SOC 2 Type II"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "customerOperations",
+      "section": "ladders",
+      "explain": [
+        "Customer operations is how you onboard, support, and keep customers.",
+        "A buyer wants a system, not a founder who does it all.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes customer operations in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Customer list in a spreadsheet"
+        },
+        {
+          "value": 1,
+          "label": "One system holds every customer with MRR, start date, plan, contract"
+        },
+        {
+          "value": 2,
+          "label": "Onboarding documented, under 5 founder hours per customer"
+        },
+        {
+          "value": 3,
+          "label": "Named support owner who is not the founder; response time tracked; annual NPS"
+        },
+        {
+          "value": 4,
+          "label": "CS lead with renewal and expansion targets; quarterly NPS 40+"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "revenueOperations",
+      "section": "ladders",
+      "explain": [
+        "Revenue operations is how you bill, collect, and price.",
+        "Failed-payment recovery and pricing tiers add revenue with no new customers.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes revenue operations in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Flat pricing, no dunning"
+        },
+        {
+          "value": 1,
+          "label": "Automated failed-payment recovery"
+        },
+        {
+          "value": 2,
+          "label": "2+ pricing tiers or a usage path"
+        },
+        {
+          "value": 3,
+          "label": "Cohort retention by month with 24 months history; CAC by channel"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "marketIntelligence",
+      "section": "ladders",
+      "explain": [
+        "Market intelligence is how well you know your customer and your competitors.",
+        "A buyer trusts a growth plan that rests on written data.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes market intelligence in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "No written customer profile"
+        },
+        {
+          "value": 1,
+          "label": "ICP written; 70%+ of new customers match"
+        },
+        {
+          "value": 2,
+          "label": "Market growth cited from a third-party source"
+        },
+        {
+          "value": 3,
+          "label": "Competitor map with 12 months of win rate"
+        },
+        {
+          "value": 4,
+          "label": "Last 10 acquisitions in the category tracked"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "legalReadiness",
+      "section": "ladders",
+      "explain": [
+        "Legal readiness is the state of your company structure, IP, and contracts.",
+        "Gaps in this area become holdbacks and delays at closing.",
+        "Each level builds on the level before it. Pick the highest level that is true today."
+      ],
+      "question": "Which level describes legal readiness in your company today?",
+      "choices": [
+        {
+          "value": 0,
+          "label": "Informal"
+        },
+        {
+          "value": 1,
+          "label": "Corporation or LLC; clean cap table; founder agreements and customer terms current"
+        },
+        {
+          "value": 2,
+          "label": "Trademark registered; all domains in a company account"
+        },
+        {
+          "value": 3,
+          "label": "Top 10 vendor contracts assignable; compliance map with no open gaps"
+        },
+        {
+          "value": 4,
+          "label": "Data inventory current within 12 months"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "litigation",
+      "section": "flags",
+      "explain": [
+        "This asks if you have any open litigation, claim, or regulatory issue.",
+        "An open claim becomes an escrow at closing.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: No open litigation, claims, or regulatory issues?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "ipAssignment",
+      "section": "flags",
+      "explain": [
+        "This asks if every person who wrote your code signed an IP assignment.",
+        "One missing assignment from an early contractor becomes a closing condition.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: Every code author signed an IP assignment?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "taxCurrent",
+      "section": "flags",
+      "explain": [
+        "This asks if your tax filings are current and all revenue is in the books.",
+        "Late filings or cash outside the books can turn the deal into an asset sale.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: Tax filings current; all revenue in the books?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "noDownYear",
+      "section": "flags",
+      "explain": [
+        "This asks if you had no flat or down year in the last 3 years.",
+        "At stages 1 to 3, a flat or down year makes the business hard to sell.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: No flat or down year in the last 3?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "cashStable",
+      "section": "flags",
+      "explain": [
+        "This asks if you had no cash crisis in 24 months and hold 3 months of cash.",
+        "A cash squeeze pushes a buyer toward an earn-out in place of cash at closing.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: No cash-flow crisis in 24 months; 3 months cash on hand?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    },
+    {
+      "key": "assignableContracts",
+      "section": "flags",
+      "explain": [
+        "This asks if your largest customers sit on contracts that assign on a change of control.",
+        "A contract that blocks assignment delays closing and gives the customer leverage.",
+        "A \"no\" caps your multiple. A \"not sure\" does not cap it, but it leaves a gap."
+      ],
+      "question": "Is this true: Largest customers on contracts that assign on change of control?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "unknown",
+          "label": "Not sure"
+        }
+      ],
+      "files": [],
+      "hand_steps": []
+    }
+  ],
+  "files": [
+    {
+      "id": "mrr",
+      "label": "Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)",
+      "unlocks": [
+        "arr",
+        "acv",
+        "customerConcentration",
+        "growthRate",
+        "cagr3y",
+        "grr",
+        "nrr",
+        "logoChurn",
+        "expansionArrPercent",
+        "contractCoverage",
+        "ltvCacRatio",
+        "newCacRatio",
+        "cacPaybackPeriod"
+      ],
+      "where": {
+        "stripe": "Billing > Subscriptions > Export. Set the date range to All, the columns to All columns, and the time zone to UTC.",
+        "qbo": "Reports > Standard reports > Sales and customers > Sales by Customer Summary. Display columns by Months. This report shows invoiced sales, so it fits only monthly billing.",
+        "qbd": "Reports > Sales > Sales by Customer Summary. In Customize Report, set the display columns to Month. This report shows invoiced sales, so it fits only monthly billing.",
+        "xero": "Xero has no MRR report. Use the subscription export of your billing tool, or make a generic CSV.",
+        "generic": "A CSV with the columns customer, month, and mrr. One row for each customer for each month. Spread annual plans over 12 months."
+      }
+    },
+    {
+      "id": "pnl",
+      "label": "Profit and loss by month, last 12 months or more, with every revenue and cost account",
+      "unlocks": [
+        "recurringRevenuePercent",
+        "grossMargin",
+        "ebitdaMargin",
+        "yearsProfitable",
+        "salesMarketingPercent",
+        "ltvCacRatio",
+        "newCacRatio",
+        "cacPaybackPeriod"
+      ],
+      "where": {
+        "stripe": "Stripe has no profit and loss report. Use the export of your accounting system.",
+        "qbo": "Reports > Standard reports > Business overview > Profit and Loss. Display columns by Months. Choose Accrual or Cash, then Export.",
+        "qbd": "Reports > Company & Financial > Profit & Loss Standard. In Customize Report, set the display columns to Month. Export to a CSV file.",
+        "xero": "Reporting > All reports > Profit and Loss. Set the date range to the last 12 months and compare with 11 previous months. Then Export.",
+        "generic": "A CSV with the columns period, category, and amount. Use the categories revenue_recurring, revenue_other, cogs, sm, rd, ga, and other. Enter costs as positive numbers."
+      }
+    },
+    {
+      "id": "annual",
+      "label": "Annual profit and loss or tax returns for the last 3 to 5 years",
+      "unlocks": [
+        "yearsProfitable"
+      ],
+      "where": {
+        "stripe": "Stripe has no profit and loss report. Use your accounting system or your tax returns.",
+        "qbo": "Run the Profit and Loss report with Display columns by Years. Or use your filed tax returns.",
+        "qbd": "Run Profit & Loss Standard with the display columns set to Year. Or use your filed tax returns.",
+        "xero": "Run Profit and Loss for each past year. Or use your filed tax returns.",
+        "generic": "Your filed tax returns, or one profit and loss for each year."
+      }
+    },
+    {
+      "id": "customers",
+      "label": "Customer list with contract term in months",
+      "unlocks": [
+        "contractCoverage"
+      ],
+      "where": {
+        "stripe": "Export subscriptions, then make a CSV with customer and term_months. Use 1 for a monthly plan and 12 for an annual plan.",
+        "qbo": "Export your customer list, then add a term_months column from your contracts.",
+        "qbd": "Export your customer list, then add a term_months column from your contracts.",
+        "xero": "Export your contacts list, then add a term_months column from your contracts.",
+        "generic": "A CSV with the columns customer and term_months. Use 1 for month to month."
+      }
+    },
+    {
+      "id": "headcount",
+      "label": "Full-time-equivalent headcount, a number from you",
+      "unlocks": [
+        "arrPerEmployee"
+      ],
+      "where": {
+        "stripe": "This is a number from you. Count contractors as fractions of a full-time job.",
+        "qbo": "This is a number from you. Count contractors as fractions of a full-time job.",
+        "qbd": "This is a number from you. Count contractors as fractions of a full-time job.",
+        "xero": "This is a number from you. Count contractors as fractions of a full-time job.",
+        "generic": "This is a number from you. Count contractors as fractions of a full-time job."
+      }
+    }
+  ]
+}
