@@ -1,0 +1,163 @@
+{
+  "_note": "Presets map an export to canonical tables. Entries copied from the QoE presets are unverified until a real export is checked. layout: long = one row per record; pivot = one row per account or customer, one column per month; subs = Stripe subscriptions, expanded to monthly MRR.",
+  "generic": {
+    "mrr": {
+      "layout": "long",
+      "report_name": "MRR by customer by month",
+      "columns": {
+        "customer": "customer",
+        "month": "month",
+        "mrr": "mrr"
+      },
+      "notes": "One row per customer per month. Month is YYYY-MM or any date in the month. MRR is the monthly recurring amount, not the invoice amount. Use --columns to map other header names."
+    },
+    "pnl": {
+      "layout": "long",
+      "report_name": "P&L by month and category",
+      "columns": {
+        "period": "period",
+        "category": "category",
+        "amount": "amount"
+      },
+      "notes": "One row per month per category. Categories: revenue_recurring, revenue_other, cogs, sm, rd, ga, other. Enter costs as positive numbers."
+    },
+    "customers": {
+      "layout": "long",
+      "report_name": "Customer list with contract term",
+      "columns": {
+        "customer": "customer",
+        "term_months": "term_months"
+      },
+      "notes": "One row per customer. term_months is the contract length in months; use 1 for month to month."
+    }
+  },
+  "qbo": {
+    "pnl": {
+      "layout": "pivot",
+      "report_name": "Profit and Loss",
+      "menu_path": "Reports > Standard reports > Business overview > Profit and Loss",
+      "settings": [
+        "Report period: first day of the first month to last day of the latest closed month",
+        "Display columns by: Months",
+        "Accounting method: Accrual or Cash, one export per basis",
+        "Export/Print > Export to Excel, or Export as CSV"
+      ],
+      "columns": {
+        "account": ""
+      },
+      "total_column": "Total",
+      "period_header_example": "Jan 2025",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/run-reports-quickbooks-online/L7aILHhbl_US_en_US",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "Report name and menu path match the cited page where it names the report. Column headers are not stated on any vendor page; they follow the standard export layout and need a check against a real export. The first column has a blank header."
+    },
+    "mrr": {
+      "layout": "pivot",
+      "report_name": "Sales by Customer Summary",
+      "menu_path": "Reports > Standard reports > Sales and customers > Sales by Customer Summary",
+      "settings": [
+        "Report period: same range as the P&L",
+        "Display columns by: Months",
+        "Export/Print > Export to Excel, or Export as CSV"
+      ],
+      "columns": {
+        "customer": ""
+      },
+      "total_column": "Total",
+      "period_header_example": "Jan 2025",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/use-reports-see-sales-inventory-status/L7ocoLmqP_US_en_US",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "Report name and menu path match the cited page where it names the report. Column headers are not stated on any vendor page; they follow the standard export layout and need a check against a real export. The first column has a blank header."
+    }
+  },
+  "qbd": {
+    "pnl": {
+      "layout": "pivot",
+      "report_name": "Profit & Loss Standard",
+      "menu_path": "Reports > Company & Financial > Profit & Loss Standard",
+      "settings": [
+        "Dates: custom range ending at the latest closed month",
+        "Customize Report > Display tab > Columns: Month",
+        "Report Basis: Accrual or Cash, one export per basis",
+        "Excel > Create New Worksheet > Create a comma separated values (.csv) file > Export"
+      ],
+      "columns": {
+        "account": ""
+      },
+      "total_column": "TOTAL",
+      "period_header_example": "Jan 25",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/export-reports/export-reports-excel-workbooks-quickbooks-desktop/L4cLJEeXt_US_en_US",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "The cited page confirms the Excel export and says CSV export exists; it lists no CSV steps, which follow the standard export window. The report name, menu group, and column headers are not stated on any vendor page; they follow the standard report layout and need a check against a real export. The first column has a blank header. Use the CSV output, not the Excel workbook."
+    },
+    "mrr": {
+      "layout": "pivot",
+      "report_name": "Sales by Customer Summary",
+      "menu_path": "Reports > Sales > Sales by Customer Summary",
+      "settings": [
+        "Dates: same range as the P&L",
+        "Customize Report > Display tab > Columns: Month",
+        "Excel > Create New Worksheet > Create a comma separated values (.csv) file > Export"
+      ],
+      "columns": {
+        "customer": ""
+      },
+      "total_column": "TOTAL",
+      "period_header_example": "Jan 25",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/export-reports/export-reports-excel-workbooks-quickbooks-desktop/L4cLJEeXt_US_en_US",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "The cited page confirms the Excel export and says CSV export exists; it lists no CSV steps, which follow the standard export window. The report name, menu group, and column headers are not stated on any vendor page; they follow the standard report layout and need a check against a real export. The first column has a blank header."
+    }
+  },
+  "xero": {
+    "pnl": {
+      "layout": "pivot",
+      "report_name": "Profit and Loss",
+      "menu_path": "Reporting > All reports > Profit and Loss",
+      "settings": [
+        "Date range: the 12 months ending at the latest closed month",
+        "Compare with: 11 previous Months",
+        "Accounting basis: Accrual or Cash, one export per basis",
+        "Export > Excel"
+      ],
+      "columns": {
+        "account": "Account"
+      },
+      "total_column": "Total",
+      "period_header_example": "Jan 2025",
+      "source_url": "https://central.xero.com/0/article/Export-or-print-a-report",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "The vendor help page did not load as text. Report name, menu path, and headers come from the standard report layout and secondary guides, and need a check against a real export. Xero offers Excel, Google Sheets, and PDF exports; the owner saves the Excel file as CSV if needed. Run 12 months at a time; run a second export for earlier months."
+    }
+  },
+  "stripe": {
+    "mrr": {
+      "layout": "subs",
+      "report_name": "Subscriptions export",
+      "menu_path": "Billing > Subscriptions > Export",
+      "settings": [
+        "Date range: All",
+        "Columns: All columns",
+        "Time zone: UTC"
+      ],
+      "columns": {
+        "customer": "Customer Name",
+        "plan": "Plan",
+        "interval": "Interval",
+        "start_date": "Start Date (UTC)",
+        "end_date": "Ended At (UTC)",
+        "amount": "Amount",
+        "currency": "Currency"
+      },
+      "source_url": "https://support.stripe.com/questions/exporting-payment-data",
+      "checked": "2026-11-02",
+      "verified": false,
+      "notes": "The Export button on the Subscriptions list is documented. The vendor does not list the export columns on any page; headers follow the standard export and need a check against a real export. Set the export date range to All and the columns to All. If the Customer Name column is absent, use Customer Email. A canceled subscription that runs to period end also has a Canceled At (UTC) value."
+    }
+  }
+}

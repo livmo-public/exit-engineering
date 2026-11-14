@@ -1,0 +1,12 @@
+[
+  {
+    "label": "One-time legal settlement",
+    "amount": 30000,
+    "reason": "Single event, closed"
+  },
+  {
+    "label": "Owner personal vehicle",
+    "amount": 12000,
+    "reason": "Personal cost in the books"
+  }
+]

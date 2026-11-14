@@ -1,0 +1,32 @@
+{
+  "fte": 12,
+  "profile": {"acv": "25-50K", "gtm": "sales-led", "pricing": "subscription"},
+  "values": {
+    "companyAge": 6,
+    "deliveryModel": 3,
+    "productDifferentiation": 3,
+    "technologyPlatform": 3,
+    "marketGrowth": 3,
+    "marketAttractiveness": 3,
+    "totalAddressableMarket": 3,
+    "marketPosition": 3,
+    "financialQuality": 2,
+    "managementTeam": 2,
+    "ownerDependence": 2,
+    "operatingSystem": 2,
+    "engineeringMaturity": 2,
+    "securityPosture": 2,
+    "customerOperations": 2,
+    "revenueOperations": 2,
+    "marketIntelligence": 2,
+    "legalReadiness": 2
+  },
+  "flags": {
+    "litigation": "yes",
+    "ipAssignment": "yes",
+    "taxCurrent": "yes",
+    "noDownYear": "yes",
+    "cashStable": "yes",
+    "assignableContracts": "yes"
+  }
+}

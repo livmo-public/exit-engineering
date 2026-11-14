@@ -1,0 +1,83 @@
+[
+  {
+    "key": "litigation",
+    "label": "No open litigation, claims, or regulatory issues",
+    "item": "L5",
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cap": "p25",
+    "concern": "Any open claim becomes an escrow at close."
+  },
+  {
+    "key": "ipAssignment",
+    "label": "Every code author signed an IP assignment",
+    "item": "L2",
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cap": "p25",
+    "concern": "One missing assignment from an early contractor is a closing condition and a holdback."
+  },
+  {
+    "key": "taxCurrent",
+    "label": "Tax filings current; all revenue in the books",
+    "item": "F7",
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cap": "p25",
+    "concern": "Late filings or off-book cash make the deal an asset sale with a holdback."
+  },
+  {
+    "key": "noDownYear",
+    "label": "No flat or down year in the last 3",
+    "item": "R2",
+    "stages": [
+      1,
+      2,
+      3
+    ],
+    "cap": "under70",
+    "concern": "At stages 1 to 3 a flat or down year makes the business difficult to sell, whatever the total. (Checklist override rule.)"
+  },
+  {
+    "key": "cashStable",
+    "label": "No cash-flow crisis in 24 months; 3 months cash on hand",
+    "item": "F8",
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cap": "median",
+    "concern": "A recent cash squeeze pushes buyers toward earn-outs instead of cash at close."
+  },
+  {
+    "key": "assignableContracts",
+    "label": "Largest customers on contracts that assign on change of control",
+    "item": "C3",
+    "stages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "cap": "median",
+    "concern": "Contracts that block assignment delay closing and give key customers leverage."
+  }
+]

@@ -1,0 +1,6 @@
+# Shell scripts must keep LF line endings, or bash fails on a Windows checkout.
+*.sh text eol=lf
+# The exported rules are generated. Git must store them byte for byte so export_engine.sh --check stays clean.
+skill/data/*.json -text
+# The exported test cases are generated. Git must store them byte for byte for the same reason.
+tests/fixtures/*.json -text
