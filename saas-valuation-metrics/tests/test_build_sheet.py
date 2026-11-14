@@ -1,5 +1,6 @@
 """The output sheet: layout, labels, values-only rule, and the empty template."""
 import json
+import re
 from datetime import date
 
 import pytest
@@ -54,11 +55,33 @@ def test_tabs(tmp_path, engine):
 
 
 def test_values_only(tmp_path, engine):
-    path, *_ = _build(tmp_path, engine, addbacks=[{"label": "=cmd", "amount": 5000, "reason": "=x"}])
-    for ws in load_workbook(path).worksheets:
+    """Founder text that starts with "=" gets a leading apostrophe; "+", "-", "@" stay as typed."""
+    answers = _answers(addbacks=[{"label": "=lbl", "amount": "=1+1", "reason": "=why"},
+                                 {"label": "-lbl", "amount": "+5", "reason": "@why"}])
+    answers["profile"]["gtm"] = "=gtm"
+    answers["profile"]["acv"] = "+5-10K"
+    answers["profile"]["pricing"] = "@pricing"
+    result = evaluate(answers, engine)
+    sources = {"grr": {"source": "=calc", "detail": "=detail"}, "companyAge": {"source": "-told", "detail": "@d"}}
+    gather = [{"key": "nrr", "file": "=file", "where": "@where", "unlocks": ["growthRate"]}]
+    path = build_sheet.build_sheet(answers, result, sources, gather, "=Acme", date(2026, 11, 14), None,
+                                   tmp_path / "v.xlsx")
+    wb = load_workbook(path)
+    for ws in wb.worksheets:
         for row in ws.iter_rows():
             for c in row:
                 assert not (isinstance(c.value, str) and c.value.startswith("=")), (ws.title, c.coordinate)
+    summary = {r[0]: r[1] for r in _rows(wb["Summary"]) if r[0]}
+    assert summary["Company"] == "'=Acme" == build_sheet.safe_text("=Acme")
+    by = {r[0]: r for r in _rows(wb["Metrics"])}
+    assert by["Go-to-market motion"][1] == "'=gtm" == build_sheet.safe_text("=gtm")
+    assert by["Average contract value"][1] == "+5-10K"
+    assert by["Pricing model"][1] == "@pricing"
+    assert by[GRR_LABEL][3] == "'=calc: =detail"
+    assert by["Add-back: =lbl"][1] == "'=1+1" and by["Add-back: =lbl"][3] == "told: =why"
+    assert by["Add-back: -lbl"][1] == "+5" and by["Add-back: -lbl"][3] == "told: @why"
+    g = _rows(wb["To gather"])[1]
+    assert g[1] == "'=file" and g[2] == "@where"
 
 
 def test_summary_labels(tmp_path, engine):
@@ -171,15 +194,35 @@ def test_to_gather_tab(tmp_path, engine):
     assert "ARR Growth Rate (YoY)" in rows[1][3]
 
 
+def _md_metrics_rows(md):
+    section = md.split("## Metrics", 1)[1].split("\n## ", 1)[0]
+    lines = [ln for ln in section.splitlines() if ln.startswith("|")]
+    del lines[1]  # the |---| separator
+    return [re.split(r"(?<!\\)\|", ln.strip()[1:-1]) for ln in lines]
+
+
 def test_markdown_matches_sheet(tmp_path, engine):
-    path, answers, result, sources, gather = _build(tmp_path, engine)
+    adds = [{"label": "Owner car", "amount": 12000, "reason": "Personal cost"}]
+    path, answers, result, sources, gather = _build(tmp_path, engine, addbacks=adds)
     md = build_sheet.to_markdown(answers, result, sources, gather, "Acme", date(2026, 11, 14), None)
-    for row in _rows(load_workbook(path)["Metrics"]):
-        for v in row:
-            if v is not None:
-                assert build_sheet.cell_text(v) in md
+    sheet_rows = _rows(load_workbook(path)["Metrics"])
+    md_rows = _md_metrics_rows(md)
+    assert len(md_rows) == len(sheet_rows)
+    for md_row, sheet_row in zip(md_rows, sheet_rows):
+        assert [c.strip() for c in md_row] == [build_sheet.cell_text(v) for v in sheet_row]
     assert LIABILITY in md and "https://saasvaluation.livmo.com" in md
-    assert md.count("| Input | Exact value |") == 1
+
+
+@pytest.mark.parametrize("ttm,arr,text", [
+    (None, 1300000, "TTM revenue not given"),
+    (0, 1300000, "TTM revenue is 0 or below"),
+    (-5, 1300000, "TTM revenue is 0 or below"),
+    (1000000, None, "ARR not given"),
+])
+def test_ttm_not_checked(ttm, arr, text):
+    note = build_sheet._ttm_check(arr, ttm)
+    assert text in note and "not checked" in note
+    assert "within 25%" not in note
 
 
 def test_same_bytes_on_rebuild(tmp_path, engine):

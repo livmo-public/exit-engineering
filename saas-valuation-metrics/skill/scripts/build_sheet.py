@@ -109,7 +109,11 @@ def _label_map(spec: dict) -> dict:
 def _ttm_check(arr, ttm) -> str:
     if ttm is None:
         return "TTM revenue not given, so ARR is not checked against it."
-    if arr is not None and ttm > 0 and arr > TTM_RATIO * ttm:
+    if ttm <= 0:
+        return "TTM revenue is 0 or below, so ARR is not checked against it."
+    if arr is None:
+        return "ARR not given, so it is not checked against TTM revenue."
+    if arr > TTM_RATIO * ttm:
         return TTM_NOTE
     return "ARR is within 25% of TTM revenue."
 
