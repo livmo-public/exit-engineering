@@ -7,6 +7,7 @@ import pdfplumber
 import pytest
 
 import build_guidebook
+import make_sample
 import metrics_from_files as mff
 import valuate
 from helpers import long_sentences
@@ -31,7 +32,8 @@ ADDBACKS = [
     {"label": "One-time legal settlement", "amount": 30000, "reason": "Single event, closed"},
     {"label": "Owner personal vehicle", "amount": 12000, "reason": "Personal cost in the books"},
 ]
-FTE = 6
+SAMPLE = ROOT / "examples" / "sample-saas-co"
+FTE = json.loads(SAMPLE.joinpath("answers-questions.json").read_text(encoding="utf-8"))["fte"]
 MAX_PHASE_WORDS = 300
 
 
@@ -106,15 +108,15 @@ def part2(part2_by_heading) -> dict[str, str]:
 
 @pytest.fixture(scope="module")
 def script_metrics() -> dict[str, mff.Metric]:
-    files = ROOT / "tests" / "fixtures" / "files"
-    mrr_rows = mff.load_table(files / "mrr_37m.csv", "generic", "mrr")
+    """The metrics of the sample company in examples/sample-saas-co."""
+    mrr_rows = mff.load_table(SAMPLE / "mrr-by-customer.csv", "generic", "mrr")
     mrr = {m.key: m for m in mff.compute_from_mrr(mrr_rows)}
-    pnl = {m.key: m for m in mff.compute_from_pnl(mff.load_table(files / "pnl_24m.csv", "generic", "pnl"), ADDBACKS)}
+    pnl = {m.key: m for m in mff.compute_from_pnl(mff.load_table(SAMPLE / "pnl.csv", "generic", "pnl"), ADDBACKS)}
     out = {**mrr, **pnl}
     for m in mff._derive_unit_economics(mrr, pnl):
         out[m.key] = m
     coverage = mff.compute_contract_coverage(
-        mff.load_table(files / "customers.csv", "generic", "customers"), mrr_rows)
+        mff.load_table(SAMPLE / "customers.csv", "generic", "customers"), mrr_rows)
     out[coverage.key] = coverage
     out["arrPerEmployee"] = mff.compute_arr_per_employee(mrr["arr"].value, FTE)
     return out
@@ -305,18 +307,18 @@ def test_part_3_method_rules_match_the_engine(guidebook):
 
 
 def test_part_3_worked_example_equals_evaluate(guidebook):
-    case = next(c for c in json.loads(read(ROOT / "tests" / "fixtures" / "engine_cases.json"))
-                if c["id"] == "grr-70-revenue-way")
-    answers = {"profile": case["profile"], "values": {**case["values"], "grr": 75}, "flags": case["flags"]}
-    result = valuate.evaluate(answers, valuate.load_engine(DATA))
+    run = make_sample.run_pipeline(SAMPLE)
+    result = run["result"]
     part3 = split_headings(guidebook.split("## Part 3 ")[1].split("\n## Part 4 ")[0], "###")
     text = part3["Worked example"]
-    assert f"${case['profile']['arr']:,}" in text
+    assert f"${result['entered']['arr']:,.0f}" in text
     assert f"The score is {result['rank']}." in text
     assert f"{result['multiple']:.2f}x" in text
     assert f"${result['valuation']:,.0f}" in text
     assert f"${result['low']:,.0f} to ${result['high']:,.0f}" in text
     assert result["method"] == "Revenue" and "the method is Revenue" in text
+    assert [g["kind"] for g in result["binding_gates"]] == ["grr-80-89"]
+    assert f"GRR is {result['entered']['grr']:.0f} percent" in text
 
 
 def sentences_of(body: str, start: str) -> str:

@@ -14,6 +14,10 @@ qoe-readiness/tools/LICENSE.
 Spreadsheet files (.xlsx) and the folders buyer-debt-capacity/tools/ and
 buyer-debt-capacity/tests/ are licensed under the MIT License instead. See
 buyer-debt-capacity/tools/LICENSE.
+The folders saas-valuation-metrics/skill/, saas-valuation-metrics/tools/,
+saas-valuation-metrics/tests/, and saas-valuation-metrics/templates/ are licensed under
+the MIT License instead. See saas-valuation-metrics/skill/LICENSE and
+saas-valuation-metrics/tools/LICENSE.
 
 Full license text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
 

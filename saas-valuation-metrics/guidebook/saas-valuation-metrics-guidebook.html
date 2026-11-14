@@ -145,9 +145,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">5</div></section><section class="page g-ink"><div class="logo"><div class="lg lg-dark"></div></div>
 <div class="title" style="font-size:48px;max-width:640px">Part 2 The inputs</div>
 <div class="flow" data-page="6"><p>Part 2 has one section for each input. Each section has the same 7 parts. The first section lists the files and where to find them.</p>
-<p>The worked examples run the skill script on the sample files in the repository. The sample files do not describe one company. Each example shows the result of the script on one sample file.</p>
+<p>The worked examples run the skill script on the sample files in <code>examples/sample-saas-co/</code>. The files describe one company, Sample SaaS Co. Every name and number is invented.</p>
 <p>The sample profile has 5 facts:</p>
-<ul><li>ARR of $128,400, which sits in stage 1.</li><li>9 active customers.</li><li>An average contract value in the $10K to $25K band.</li><li>A sales-led motion.</li><li>Subscription pricing.</li></ul></div><div class="dots"></div>
+<ul><li>ARR of $3,430,044, which sits in stage 3. The website records $3,400,000, because it rounds ARR to steps of $100,000.</li><li>102 active customers.</li><li>An average contract value in the $25K to $50K band.</li><li>A sales-led motion.</li><li>Subscription pricing.</li></ul></div><div class="dots"></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--ocean-200)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">6</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Files and where to find them</div>
 <div class="flow" data-page="7"><p>Each file below answers several inputs. Ask for each file once. The steps list one route for each system.</p>
@@ -181,9 +181,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">10</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">ARR</div>
 <div class="flow" data-page="11"><div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>sum of MRR in 2026-10 x 12 = 10,700 x 12 = 128,400</pre>
-<p>Result: $128,400</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>sum of MRR in 2026-10 x 12 = 285,837 x 12 = 3,430,044</pre>
+<p>Result: $3,430,044</p>
 <p>This field is not scored. The stage and the score bands follow from it.</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
@@ -205,8 +205,8 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Divide ARR by the number of active customers.</li><li>Pick the band that holds the result.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>. ARR of $128,400 divided by 9 active customers gives $14,267.</p>
-<p>Result: band $10K - $25K</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>. ARR of $3,430,044 divided by 102 active customers gives $33,628.</p>
+<p>Result: band $25K - $50K</p>
 <p>This field is not scored. The stage and the score bands follow from it.</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
@@ -294,9 +294,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add the recurring revenue accounts for the last 12 months.</li><li>Add all revenue accounts for the same 12 months.</li><li>Divide the first sum by the second sum and multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>pnl_24m.csv</code>, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
-<pre>1,200,000 / 1,248,000 x 100 = 96.15%</pre>
-<p>Result: 96.2%</p>
+<p>Sample file: <code>pnl.csv</code>, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
+<pre>3,045,354 / 3,169,732 x 100 = 96.08%</pre>
+<p>Result: 96.1%</p>
 <p>Score with the sample profile: 4 points of 4 (Excellent).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
@@ -319,10 +319,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add the revenue of the largest customer for the last 12 months.</li><li>Add the revenue of all customers for the same 12 months.</li><li>Divide the first sum by the second sum and multiply by 100. Pick the option that holds the result.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>largest customer share 29.65% of 12 months of MRR gives option 2</pre>
-<p>Result: 29.7% of revenue from the largest customer</p>
-<p>Score with the sample profile: 2 points of 4 (Average).</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>largest customer share 8.31% of 12 months of MRR gives option 4</pre>
+<p>Result: 8.3% of revenue from the largest customer</p>
+<p>Score with the sample profile: 4 points of 4 (Excellent).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li></ul>
@@ -344,10 +344,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Find ARR today and ARR 12 months ago.</li><li>Divide ARR today by ARR 12 months ago and subtract 1.</li><li>Multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>(128,400 / 110,400 - 1) x 100 = 16.30%</pre>
-<p>Result: 16.3%</p>
-<p>Score with the sample profile: 3 points of 5 (Moderate).</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>(3,430,044 / 2,635,800 - 1) x 100 = 30.13%</pre>
+<p>Result: 30.1%</p>
+<p>Score with the sample profile: 4 points of 5 (Solid).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li></ul>
@@ -369,10 +369,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Find ARR today and ARR 36 months ago.</li><li>Divide ARR today by ARR 36 months ago.</li><li>Raise the result to the power of one third, subtract 1, and multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>((128,400 / 100,800) ^ (1/3) - 1) x 100 = 8.40%</pre>
-<p>Result: 8.4%</p>
-<p>Score at stage 1: 1 points of 4 (Growing).</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>((3,430,044 / 1,183,884) ^ (1/3) - 1) x 100 = 42.56%</pre>
+<p>Result: 42.6%</p>
+<p>Score at stage 3: 4 points of 4 (Meets benchmark).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li></ul>
@@ -395,9 +395,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>List every customer that paid you 12 months ago, with the MRR of each.</li><li>For each customer, take the smaller of the MRR today and the MRR 12 months ago.</li><li>Add those amounts and divide by the total MRR of 12 months ago.</li><li>Multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>8,200 / 9,200 x 100 = 89.13% (customers active at 2025-10, MRR kept at 2026-10 with no expansion)</pre>
-<p>Result: 89.1%</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>192,157 / 219,650 x 100 = 87.48% (customers active at 2025-10, MRR kept at 2026-10 with no expansion)</pre>
+<p>Result: 87.5%</p>
 <p>Score with the sample profile: 2 points of 4 (Acceptable).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">20</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Gross revenue retention</div>
@@ -422,9 +422,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>List every customer that paid you 12 months ago, with the MRR of each.</li><li>Add the MRR that the same customers pay today.</li><li>Divide by the total MRR of those customers 12 months ago.</li><li>Multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>9,100 / 9,200 x 100 = 98.91%</pre>
-<p>Result: 98.9%</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>209,833 / 219,650 x 100 = 95.53%</pre>
+<p>Result: 95.5%</p>
 <p>Score with the sample profile: 2 points of 4 (Stable).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">22</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Net revenue retention</div>
@@ -433,7 +433,7 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li></ul>
 <p>The list at the start of Part 2 shows where to find each file in your systems.</p>
 <div class="sub">Benchmark by stage</div>
-<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.</p>
+<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>Threshold</th><th>Points</th></tr></thead><tbody><tr><td>Excellent</td><td>110% or more</td><td>4</td></tr><tr><td>Healthy</td><td>100% or more</td><td>3</td></tr><tr><td>Stable</td><td>90% or more</td><td>2</td></tr><tr><td>Shrinking</td><td>80% or more</td><td>1</td></tr><tr><td>Critical</td><td>Any other value</td><td>0</td></tr></tbody></table>
 <p>To raise the score: Add paid tiers and extra seats that customers can buy later. Track expansion for each customer.</p>
 <div class="sub">Common mistakes</div>
@@ -449,10 +449,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>For each of the last 12 months, count the customers that paid last month and do not pay this month.</li><li>Divide that count by the customers that paid last month.</li><li>Average the 12 results and multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>mean of 12 monthly rates = 1.042% (monthly logo churn, 12 months to 2026-10)</pre>
-<p>Result: 1.0% a month</p>
-<p>Score at stage 1: 4 points of 4 (Meets benchmark).</p></div>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>mean of 12 monthly rates = 0.836% (monthly logo churn, 12 months to 2026-10)</pre>
+<p>Result: 0.8% a month</p>
+<p>Score at stage 3: 4 points of 4 (Meets benchmark).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">24</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Monthly logo churn</div>
 <div class="flow" data-page="25"><div class="sub">File that calculates it</div>
@@ -477,16 +477,16 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add the MRR increases of customers that paid you 12 months ago.</li><li>Add the MRR today of customers that are new since then.</li><li>Divide the first sum by the total of both sums and multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>mrr_37m.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
-<pre>900 / (900 + 1,600) x 100 = 36.00%</pre>
-<p>Result: 36.0%</p>
-<p>Score with the sample profile: 4 points of 4 (Excellent).</p>
+<p>Sample file: <code>mrr-by-customer.csv</code>, MRR by customer for 37 months, 2023-10 to 2026-10.</p>
+<pre>17,676 / (17,676 + 76,004) x 100 = 18.87%</pre>
+<p>Result: 18.9%</p>
+<p>Score with the sample profile: 2 points of 4 (Average).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li></ul>
 <p>The list at the start of Part 2 shows where to find each file in your systems.</p>
 <div class="sub">Benchmark by stage</div>
-<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.</p>
+<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>Threshold</th><th>Points</th></tr></thead><tbody><tr><td>Excellent</td><td>30% or more</td><td>4</td></tr><tr><td>Good</td><td>20% or more</td><td>3</td></tr><tr><td>Average</td><td>10% or more</td><td>2</td></tr><tr><td>Low</td><td>Any other value</td><td>1</td></tr></tbody></table>
 <p>To raise the score: Add upgrade paths, extra seats, and add-on products. Offer them to customers at renewal.</p>
 <div class="sub">Common mistakes</div>
@@ -502,10 +502,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add the MRR of customers with a contract term of 12 months or more.</li><li>Divide by the total MRR.</li><li>Multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample files: <code>customers.csv</code>, a list of customers with contract terms, and <code>mrr_37m.csv</code>.</p>
-<pre>7,200 / 10,700 x 100 = 67.29% (customers missing from the list count as not covered: 1)</pre>
-<p>Result: 67.3%</p>
-<p>At stage 1 this input does not apply, so it carries no points.</p></div>
+<p>Sample files: <code>customers.csv</code>, a list of customers with contract terms, and <code>mrr-by-customer.csv</code>.</p>
+<pre>211,312 / 285,837 x 100 = 73.93% (customers missing from the list count as not covered: 0)</pre>
+<p>Result: 73.9%</p>
+<p>Score at stage 3: 4 points of 4 (Meets benchmark).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">27</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Contract coverage</div>
 <div class="flow" data-page="28"><div class="sub">File that calculates it</div>
@@ -530,9 +530,9 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add all revenue for the last 12 months.</li><li>Add the direct delivery costs: hosting, support, and customer success.</li><li>Subtract the costs from revenue, divide by revenue, and multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>pnl_24m.csv</code>, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
-<pre>(1,248,000 - 288,000) / 1,248,000 x 100 = 76.92%</pre>
-<p>Result: 76.9%</p>
+<p>Sample file: <code>pnl.csv</code>, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
+<pre>(3,169,732 - 683,920) / 3,169,732 x 100 = 78.42%</pre>
+<p>Result: 78.4%</p>
 <p>Score with the sample profile: 3 points of 4 (Good).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">29</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Gross margin</div>
@@ -560,12 +560,12 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">31</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">EBITDA margin</div>
 <div class="flow" data-page="32"><div class="sub">Worked example</div>
-<p>Sample file: <code>pnl_24m.csv</code>, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
+<p>Sample file: <code>pnl.csv</code>, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
 <p>The add-backs are:</p>
 <ul><li>One-time legal settlement, $30,000. Reason: Single event, closed.</li><li>Owner personal vehicle, $12,000. Reason: Personal cost in the books.</li></ul>
-<pre>(EBITDA 60,000 + add-backs 42,000) / 1,248,000 x 100 = 8.17%. Add-backs: One-time legal settlement 30,000 (Single event, closed); Owner personal vehicle 12,000 (Personal cost in the books)</pre>
-<p>Result: 8.2%</p>
-<p>Score with the sample profile: 2 points of 4 (Breakeven).</p>
+<pre>(EBITDA -90,918 + add-backs 42,000) / 3,169,732 x 100 = -1.54%. Add-backs: One-time legal settlement 30,000 (Single event, closed); Owner personal vehicle 12,000 (Personal cost in the books)</pre>
+<p>Result: -1.5%</p>
+<p>Score with the sample profile: 1 point of 4 (Burning Cash).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Profit and loss by month, last 12 months or more, with every revenue and cost account</li></ul>
@@ -587,10 +587,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Start with the last 12 months. Check if EBITDA is above 0.</li><li>Check each earlier 12-month block in turn.</li><li>Count the blocks until the first block with EBITDA of 0 or less.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>pnl_24m.csv</code>, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
-<pre>count of consecutive 12-month periods with reported EBITDA above 0, counted back from the latest 12 months = 1</pre>
-<p>Result: 1 year</p>
-<p>Score with the sample profile: 2 points of 4 (Emerging).</p></div>
+<p>Sample file: <code>pnl.csv</code>, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
+<pre>count of consecutive 12-month periods with reported EBITDA above 0, counted back from the latest 12 months = 0</pre>
+<p>Result: 0 years</p>
+<p>Score with the sample profile: 1 point of 4 (Not yet profitable).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">33</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Years profitable</div>
 <div class="flow" data-page="34"><div class="sub">File that calculates it</div>
@@ -615,8 +615,8 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <ol><li>Take the ARR growth percent.</li><li>Take the adjusted EBITDA margin percent.</li><li>Add the two numbers.</li></ol>
 <div class="sub">Worked example</div>
 <p>Sample inputs: the ARR growth and the adjusted EBITDA margin from the sample files.</p>
-<pre>16.3 + 8.2 = 24.5</pre>
-<p>Result: 24.5</p>
+<pre>30.1 + (-1.5) = 28.6</pre>
+<p>Result: 28.6</p>
 <p>Score with the sample profile: 2 points of 4 (Acceptable).</p>
 <div class="sub">File that calculates it</div>
 <p>None. The skill adds your ARR growth and your EBITDA margin.</p>
@@ -637,10 +637,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Divide sales and marketing spend for 12 months by the new customers of those months. The result is CAC.</li><li>Multiply the average MRR per customer by the gross margin percent. Divide by the monthly logo churn percent. The result is LTV.</li><li>Divide LTV by CAC.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample files: <code>mrr_37m.csv</code> and <code>pnl_24m.csv</code>.</p>
-<pre>LTV 87,795 / CAC 144,000 = 0.61 (LTV = ARPA 1,189 x GM 76.9% / churn 1.042%)</pre>
-<p>Result: 0.6</p>
-<p>Score with the sample profile: 1 points of 4 (Unsustainable).</p></div>
+<p>Sample files: <code>mrr-by-customer.csv</code> and <code>pnl.csv</code>.</p>
+<pre>LTV 262,897 / CAC 37,809 = 6.95 (LTV = ARPA 2,802 x GM 78.4% / churn 0.836%)</pre>
+<p>Result: 7.0</p>
+<p>Score with the sample profile: 4 points of 4 (Exceptional).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">36</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">LTV to CAC ratio</div>
 <div class="flow" data-page="37"><div class="sub">File that calculates it</div>
@@ -664,10 +664,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add sales and marketing spend for the last 12 months.</li><li>Add the ARR of customers that are new in the last 12 months.</li><li>Divide the first sum by the second sum.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample files: <code>mrr_37m.csv</code> and <code>pnl_24m.csv</code>.</p>
-<pre>432,000 / 19,200 = 22.500</pre>
-<p>Result: 22.5</p>
-<p>Score with the sample profile: 1 points of 4 (High).</p></div>
+<p>Sample files: <code>mrr-by-customer.csv</code> and <code>pnl.csv</code>.</p>
+<pre>1,096,460 / 912,048 = 1.202</pre>
+<p>Result: 1.2</p>
+<p>Score with the sample profile: 3 points of 4 (Good).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">38</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">New customer CAC ratio</div>
 <div class="flow" data-page="39"><div class="sub">File that calculates it</div>
@@ -675,7 +675,7 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li><li>Profit and loss by month, last 12 months or more, with every revenue and cost account</li></ul>
 <p>The list at the start of Part 2 shows where to find each file in your systems.</p>
 <div class="sub">Benchmark by stage</div>
-<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.</p>
+<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>Threshold</th><th>Points</th></tr></thead><tbody><tr><td>Excellent</td><td>1 or less</td><td>4</td></tr><tr><td>Good</td><td>1.5 or less</td><td>3</td></tr><tr><td>Average</td><td>2 or less</td><td>2</td></tr><tr><td>High</td><td>Any other value</td><td>1</td></tr></tbody></table>
 <p>To raise the score: Move spend to the channels that win ARR at the lowest cost. Stop the channels that do not pay back.</p>
 <div class="sub">Common mistakes</div>
@@ -691,8 +691,8 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Add sales and marketing costs for the last 12 months.</li><li>Divide by revenue for the same months.</li><li>Multiply by 100.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample file: <code>pnl_24m.csv</code>, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
-<pre>432,000 / 1,248,000 x 100 = 34.62%</pre>
+<p>Sample file: <code>pnl.csv</code>, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.</p>
+<pre>1,096,460 / 3,169,732 x 100 = 34.59%</pre>
 <p>Result: 34.6%</p>
 <p>Score with the sample profile: 4 points of 4 (Excellent).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">40</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
@@ -702,7 +702,7 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <ul><li>Profit and loss by month, last 12 months or more, with every revenue and cost account</li></ul>
 <p>The list at the start of Part 2 shows where to find each file in your systems.</p>
 <div class="sub">Benchmark by stage</div>
-<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.</p>
+<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>Threshold</th><th>Points</th></tr></thead><tbody><tr><td>Excellent</td><td>40% or less</td><td>4</td></tr><tr><td>Good</td><td>50% or less</td><td>3</td></tr><tr><td>Average</td><td>60% or less</td><td>2</td></tr><tr><td>High</td><td>Any other value</td><td>1</td></tr></tbody></table>
 <p>To raise the score: Compare spend by channel with the ARR that each channel wins. Cut the weak channels and keep the rest.</p>
 <div class="sub">Common mistakes</div>
@@ -718,10 +718,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Divide sales and marketing spend by the new customers of the same 12 months. The result is CAC.</li><li>Multiply the average MRR per customer by the gross margin percent.</li><li>Divide CAC by that monthly gross profit.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample files: <code>mrr_37m.csv</code> and <code>pnl_24m.csv</code>.</p>
-<pre>CAC 144,000 / (ARPA 1,189 x GM 76.9%) = 157.46 months</pre>
-<p>Result: 157.5 months</p>
-<p>Score with the sample profile: 1 points of 4 (Inefficient).</p></div>
+<p>Sample files: <code>mrr-by-customer.csv</code> and <code>pnl.csv</code>.</p>
+<pre>CAC 37,809 / (ARPA 2,802 x GM 78.4%) = 17.20 months</pre>
+<p>Result: 17.2 months</p>
+<p>Score with the sample profile: 3 points of 4 (Good).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">42</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 2, continued</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">CAC payback period</div>
 <div class="flow" data-page="43"><div class="sub">File that calculates it</div>
@@ -729,7 +729,7 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <ul><li>Recurring revenue by customer by month, 13 months or more (37 for the 3-year CAGR)</li><li>Profit and loss by month, last 12 months or more, with every revenue and cost account</li></ul>
 <p>The list at the start of Part 2 shows where to find each file in your systems.</p>
 <div class="sub">Benchmark by stage</div>
-<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.</p>
+<p>The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>Threshold</th><th>Points</th></tr></thead><tbody><tr><td>Excellent</td><td>12 months or less</td><td>4</td></tr><tr><td>Good</td><td>18 months or less</td><td>3</td></tr><tr><td>Acceptable</td><td>24 months or less</td><td>2</td></tr><tr><td>Inefficient</td><td>Any other value</td><td>1</td></tr></tbody></table>
 <p>To raise the score: Shorten the sales cycle and raise the first-year price. Cut the cost of each new customer.</p>
 <div class="sub">Common mistakes</div>
@@ -745,10 +745,10 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>Follow these steps.</p>
 <ol><li>Count full-time employees. Add part-time staff and contractors as fractions of a full-time job.</li><li>Divide ARR by that headcount.</li></ol>
 <div class="sub">Worked example</div>
-<p>Sample answer: 6 full-time-equivalent employees, with ARR from <code>mrr_37m.csv</code>.</p>
-<pre>128,400 / 6 = 21,400</pre>
-<p>Result: $21,400</p>
-<p>Score with the sample profile: 1 points of 4 (Low).</p>
+<p>Sample answer: 12 full-time-equivalent employees, with ARR from <code>mrr-by-customer.csv</code>.</p>
+<pre>3,430,044 / 12 = 285,837</pre>
+<p>Result: $285,837</p>
+<p>Score with the sample profile: 3 points of 4 (Good).</p>
 <div class="sub">File that calculates it</div>
 <p>The skill calculates this input from:</p>
 <ul><li>Full-time-equivalent headcount, a number from you</li></ul>
@@ -1217,8 +1217,8 @@ table.tbl td{border-bottom:1px solid var(--gray-200);padding:3px 8px 3px 0;verti
 <p>The half width is 0.10 plus 0.25 times the lower of 1 and (1 minus coverage) divided by 0.70. The low value is the value times (1 minus the half width). The high value is the value times (1 plus the half width).</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">73</div></section><section class="page g-white"><div class="logo"><div class="lg lg-light"></div></div>
 <div class="overline">Part 3</div><div class="title" style="font-size:34px;line-height:1.1;margin-bottom:10px;max-width:none">Worked example</div>
-<div class="flow" data-page="74"><p>This example uses one company with all inputs answered. It shows each step.</p>
-<ul><li>ARR is $3,000,000. The company sits in stage 3, so the row is $2M to $5M.</li><li>The EBITDA margin is negative, so the method is Revenue.</li><li>The score is 67. At that score the multiple is about 3.20x, between the median of 2.18x and the 75th percentile of 3.84x.</li><li>GRR is 75 percent, so the GRR gate for the Revenue method applies. It caps the multiple at the median, 2.18x.</li><li>Every deal-breaker is &quot;yes&quot;, so no other cap applies.</li><li>The multiple is 2.18x. The value is $3,000,000 times 2.18, which is $6,540,000.</li><li>Coverage is 100 percent, so the half width is 10 percent. The range is $5,886,000 to $7,194,000.</li></ul>
+<div class="flow" data-page="74"><p>This example uses Sample SaaS Co., with all inputs answered. It shows each step.</p>
+<ul><li>ARR is $3,430,044. The website records $3,400,000, because it rounds ARR to steps of $100,000. The company sits in stage 3, so the row is $2M to $5M.</li><li>The adjusted EBITDA margin is negative, so the method is Revenue.</li><li>The score is 70. At that score the multiple is about 3.43x, between the median of 2.18x and the 75th percentile of 3.84x.</li><li>GRR is 87 percent, so the GRR gate for the Revenue method applies. It caps the multiple at the square root of 2.18 times 3.84, which is 2.89x.</li><li>Every deal-breaker is &quot;yes&quot;, so no other cap applies.</li><li>The multiple is 2.89x. The value is $3,400,000 times 2.8933, which is $9,837,229.</li><li>Coverage is 100 percent, so the half width is 10 percent. The range is $8,853,506 to $10,820,952.</li></ul>
 <p>Owner-prepared estimate, not an appraisal or a fairness opinion. The skill states engine version 3.0.0. If the website shows a different value, the website is current.</p></div>
 <div style="position:absolute;left:64px;right:132px;bottom:22px;font-size:10.5px;line-height:1.35;color:var(--gray-600)">Designed by LIVMO. LIVMO is not responsible for the output. Owner-prepared estimate, not an appraisal or a fairness opinion. This guidebook is licensed under CC BY-NC-ND 4.0.</div><div class="pageno">74</div></section><section class="page g-ink"><div class="logo"><div class="lg lg-dark"></div></div>
 <div class="title" style="font-size:48px;max-width:640px">Part 4 What to do next</div>

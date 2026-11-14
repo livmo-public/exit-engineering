@@ -49,13 +49,13 @@ The skill scores 36 inputs in these groups. Part 2 explains each input. Part 3 s
 
 Part 2 has one section for each input. Each section has the same 7 parts. The first section lists the files and where to find them.
 
-The worked examples run the skill script on the sample files in the repository. The sample files do not describe one company. Each example shows the result of the script on one sample file.
+The worked examples run the skill script on the sample files in `examples/sample-saas-co/`. The files describe one company, Sample SaaS Co. Every name and number is invented.
 
 The sample profile has 5 facts:
 
-- ARR of $128,400, which sits in stage 1.
-- 9 active customers.
-- An average contract value in the $10K to $25K band.
+- ARR of $3,430,044, which sits in stage 3. The website records $3,400,000, because it rounds ARR to steps of $100,000.
+- 102 active customers.
+- An average contract value in the $25K to $50K band.
 - A sales-led motion.
 - Subscription pricing.
 
@@ -143,13 +143,13 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-sum of MRR in 2026-10 x 12 = 10,700 x 12 = 128,400
+sum of MRR in 2026-10 x 12 = 285,837 x 12 = 3,430,044
 ```
 
-Result: $128,400
+Result: $3,430,044
 
 This field is not scored. The stage and the score bands follow from it.
 
@@ -199,9 +199,9 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`. ARR of $128,400 divided by 9 active customers gives $14,267.
+Sample file: `mrr-by-customer.csv`. ARR of $3,430,044 divided by 102 active customers gives $33,628.
 
-Result: band $10K - $25K
+Result: band $25K - $50K
 
 This field is not scored. The stage and the score bands follow from it.
 
@@ -384,13 +384,13 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `pnl_24m.csv`, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
+Sample file: `pnl.csv`, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
 
 ```
-1,200,000 / 1,248,000 x 100 = 96.15%
+3,045,354 / 3,169,732 x 100 = 96.08%
 ```
 
-Result: 96.2%
+Result: 96.1%
 
 Score with the sample profile: 4 points of 4 (Excellent).
 
@@ -442,15 +442,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-largest customer share 29.65% of 12 months of MRR gives option 2
+largest customer share 8.31% of 12 months of MRR gives option 4
 ```
 
-Result: 29.7% of revenue from the largest customer
+Result: 8.3% of revenue from the largest customer
 
-Score with the sample profile: 2 points of 4 (Average).
+Score with the sample profile: 4 points of 4 (Excellent).
 
 #### File that calculates it
 
@@ -500,15 +500,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-(128,400 / 110,400 - 1) x 100 = 16.30%
+(3,430,044 / 2,635,800 - 1) x 100 = 30.13%
 ```
 
-Result: 16.3%
+Result: 30.1%
 
-Score with the sample profile: 3 points of 5 (Moderate).
+Score with the sample profile: 4 points of 5 (Solid).
 
 #### File that calculates it
 
@@ -559,15 +559,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-((128,400 / 100,800) ^ (1/3) - 1) x 100 = 8.40%
+((3,430,044 / 1,183,884) ^ (1/3) - 1) x 100 = 42.56%
 ```
 
-Result: 8.4%
+Result: 42.6%
 
-Score at stage 1: 1 points of 4 (Growing).
+Score at stage 3: 4 points of 4 (Meets benchmark).
 
 #### File that calculates it
 
@@ -621,13 +621,13 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-8,200 / 9,200 x 100 = 89.13% (customers active at 2025-10, MRR kept at 2026-10 with no expansion)
+192,157 / 219,650 x 100 = 87.48% (customers active at 2025-10, MRR kept at 2026-10 with no expansion)
 ```
 
-Result: 89.1%
+Result: 87.5%
 
 Score with the sample profile: 2 points of 4 (Acceptable).
 
@@ -685,13 +685,13 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-9,100 / 9,200 x 100 = 98.91%
+209,833 / 219,650 x 100 = 95.53%
 ```
 
-Result: 98.9%
+Result: 95.5%
 
 Score with the sample profile: 2 points of 4 (Stable).
 
@@ -707,7 +707,7 @@ The list at the start of Part 2 shows where to find each file in your systems.
 
 #### Benchmark by stage
 
-The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.
+The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.
 
 | Level | Threshold | Points |
 |---|---|---|
@@ -747,15 +747,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-mean of 12 monthly rates = 1.042% (monthly logo churn, 12 months to 2026-10)
+mean of 12 monthly rates = 0.836% (monthly logo churn, 12 months to 2026-10)
 ```
 
-Result: 1.0% a month
+Result: 0.8% a month
 
-Score at stage 1: 4 points of 4 (Meets benchmark).
+Score at stage 3: 4 points of 4 (Meets benchmark).
 
 <!-- pagebreak -->
 
@@ -810,15 +810,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `mrr_37m.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
+Sample file: `mrr-by-customer.csv`, MRR by customer for 37 months, 2023-10 to 2026-10.
 
 ```
-900 / (900 + 1,600) x 100 = 36.00%
+17,676 / (17,676 + 76,004) x 100 = 18.87%
 ```
 
-Result: 36.0%
+Result: 18.9%
 
-Score with the sample profile: 4 points of 4 (Excellent).
+Score with the sample profile: 2 points of 4 (Average).
 
 #### File that calculates it
 
@@ -830,7 +830,7 @@ The list at the start of Part 2 shows where to find each file in your systems.
 
 #### Benchmark by stage
 
-The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.
+The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.
 
 | Level | Threshold | Points |
 |---|---|---|
@@ -868,15 +868,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample files: `customers.csv`, a list of customers with contract terms, and `mrr_37m.csv`.
+Sample files: `customers.csv`, a list of customers with contract terms, and `mrr-by-customer.csv`.
 
 ```
-7,200 / 10,700 x 100 = 67.29% (customers missing from the list count as not covered: 1)
+211,312 / 285,837 x 100 = 73.93% (customers missing from the list count as not covered: 0)
 ```
 
-Result: 67.3%
+Result: 73.9%
 
-At stage 1 this input does not apply, so it carries no points.
+Score at stage 3: 4 points of 4 (Meets benchmark).
 
 <!-- pagebreak -->
 
@@ -932,13 +932,13 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `pnl_24m.csv`, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
+Sample file: `pnl.csv`, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
 
 ```
-(1,248,000 - 288,000) / 1,248,000 x 100 = 76.92%
+(3,169,732 - 683,920) / 3,169,732 x 100 = 78.42%
 ```
 
-Result: 76.9%
+Result: 78.4%
 
 Score with the sample profile: 3 points of 4 (Good).
 
@@ -997,7 +997,7 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `pnl_24m.csv`, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
+Sample file: `pnl.csv`, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
 
 The add-backs are:
 
@@ -1005,12 +1005,12 @@ The add-backs are:
 - Owner personal vehicle, $12,000. Reason: Personal cost in the books.
 
 ```
-(EBITDA 60,000 + add-backs 42,000) / 1,248,000 x 100 = 8.17%. Add-backs: One-time legal settlement 30,000 (Single event, closed); Owner personal vehicle 12,000 (Personal cost in the books)
+(EBITDA -90,918 + add-backs 42,000) / 3,169,732 x 100 = -1.54%. Add-backs: One-time legal settlement 30,000 (Single event, closed); Owner personal vehicle 12,000 (Personal cost in the books)
 ```
 
-Result: 8.2%
+Result: -1.5%
 
-Score with the sample profile: 2 points of 4 (Breakeven).
+Score with the sample profile: 1 point of 4 (Burning Cash).
 
 #### File that calculates it
 
@@ -1060,15 +1060,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `pnl_24m.csv`, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
+Sample file: `pnl.csv`, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
 
 ```
-count of consecutive 12-month periods with reported EBITDA above 0, counted back from the latest 12 months = 1
+count of consecutive 12-month periods with reported EBITDA above 0, counted back from the latest 12 months = 0
 ```
 
-Result: 1 year
+Result: 0 years
 
-Score with the sample profile: 2 points of 4 (Emerging).
+Score with the sample profile: 1 point of 4 (Not yet profitable).
 
 <!-- pagebreak -->
 
@@ -1124,10 +1124,10 @@ The skill calculates this input. Follow these steps to check it.
 Sample inputs: the ARR growth and the adjusted EBITDA margin from the sample files.
 
 ```
-16.3 + 8.2 = 24.5
+30.1 + (-1.5) = 28.6
 ```
 
-Result: 24.5
+Result: 28.6
 
 Score with the sample profile: 2 points of 4 (Acceptable).
 
@@ -1175,15 +1175,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample files: `mrr_37m.csv` and `pnl_24m.csv`.
+Sample files: `mrr-by-customer.csv` and `pnl.csv`.
 
 ```
-LTV 87,795 / CAC 144,000 = 0.61 (LTV = ARPA 1,189 x GM 76.9% / churn 1.042%)
+LTV 262,897 / CAC 37,809 = 6.95 (LTV = ARPA 2,802 x GM 78.4% / churn 0.836%)
 ```
 
-Result: 0.6
+Result: 7.0
 
-Score with the sample profile: 1 points of 4 (Unsustainable).
+Score with the sample profile: 4 points of 4 (Exceptional).
 
 <!-- pagebreak -->
 
@@ -1236,15 +1236,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample files: `mrr_37m.csv` and `pnl_24m.csv`.
+Sample files: `mrr-by-customer.csv` and `pnl.csv`.
 
 ```
-432,000 / 19,200 = 22.500
+1,096,460 / 912,048 = 1.202
 ```
 
-Result: 22.5
+Result: 1.2
 
-Score with the sample profile: 1 points of 4 (High).
+Score with the sample profile: 3 points of 4 (Good).
 
 <!-- pagebreak -->
 
@@ -1259,7 +1259,7 @@ The list at the start of Part 2 shows where to find each file in your systems.
 
 #### Benchmark by stage
 
-The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.
+The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.
 
 | Level | Threshold | Points |
 |---|---|---|
@@ -1297,10 +1297,10 @@ Follow these steps.
 
 #### Worked example
 
-Sample file: `pnl_24m.csv`, a profit and loss by month for 24 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
+Sample file: `pnl.csv`, a profit and loss by month for 36 months. The calculation uses the last 12 months, 2025-11 to 2026-10.
 
 ```
-432,000 / 1,248,000 x 100 = 34.62%
+1,096,460 / 3,169,732 x 100 = 34.59%
 ```
 
 Result: 34.6%
@@ -1319,7 +1319,7 @@ The list at the start of Part 2 shows where to find each file in your systems.
 
 #### Benchmark by stage
 
-The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.
+The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.
 
 | Level | Threshold | Points |
 |---|---|---|
@@ -1357,15 +1357,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample files: `mrr_37m.csv` and `pnl_24m.csv`.
+Sample files: `mrr-by-customer.csv` and `pnl.csv`.
 
 ```
-CAC 144,000 / (ARPA 1,189 x GM 76.9%) = 157.46 months
+CAC 37,809 / (ARPA 2,802 x GM 78.4%) = 17.20 months
 ```
 
-Result: 157.5 months
+Result: 17.2 months
 
-Score with the sample profile: 1 points of 4 (Inefficient).
+Score with the sample profile: 3 points of 4 (Good).
 
 <!-- pagebreak -->
 
@@ -1380,7 +1380,7 @@ The list at the start of Part 2 shows where to find each file in your systems.
 
 #### Benchmark by stage
 
-The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $10K to $25K, sales-led, subscription.
+The bands depend on your average contract value, your motion, and your pricing model. The table shows the sample profile: $25K to $50K, sales-led, subscription.
 
 | Level | Threshold | Points |
 |---|---|---|
@@ -1417,15 +1417,15 @@ Follow these steps.
 
 #### Worked example
 
-Sample answer: 6 full-time-equivalent employees, with ARR from `mrr_37m.csv`.
+Sample answer: 12 full-time-equivalent employees, with ARR from `mrr-by-customer.csv`.
 
 ```
-128,400 / 6 = 21,400
+3,430,044 / 12 = 285,837
 ```
 
-Result: $21,400
+Result: $285,837
 
-Score with the sample profile: 1 points of 4 (Low).
+Score with the sample profile: 3 points of 4 (Good).
 
 #### File that calculates it
 
@@ -2508,15 +2508,15 @@ The half width is 0.10 plus 0.25 times the lower of 1 and (1 minus coverage) div
 
 ### Worked example
 
-This example uses one company with all inputs answered. It shows each step.
+This example uses Sample SaaS Co., with all inputs answered. It shows each step.
 
-- ARR is $3,000,000. The company sits in stage 3, so the row is $2M to $5M.
-- The EBITDA margin is negative, so the method is Revenue.
-- The score is 67. At that score the multiple is about 3.20x, between the median of 2.18x and the 75th percentile of 3.84x.
-- GRR is 75 percent, so the GRR gate for the Revenue method applies. It caps the multiple at the median, 2.18x.
+- ARR is $3,430,044. The website records $3,400,000, because it rounds ARR to steps of $100,000. The company sits in stage 3, so the row is $2M to $5M.
+- The adjusted EBITDA margin is negative, so the method is Revenue.
+- The score is 70. At that score the multiple is about 3.43x, between the median of 2.18x and the 75th percentile of 3.84x.
+- GRR is 87 percent, so the GRR gate for the Revenue method applies. It caps the multiple at the square root of 2.18 times 3.84, which is 2.89x.
 - Every deal-breaker is "yes", so no other cap applies.
-- The multiple is 2.18x. The value is $3,000,000 times 2.18, which is $6,540,000.
-- Coverage is 100 percent, so the half width is 10 percent. The range is $5,886,000 to $7,194,000.
+- The multiple is 2.89x. The value is $3,400,000 times 2.8933, which is $9,837,229.
+- Coverage is 100 percent, so the half width is 10 percent. The range is $8,853,506 to $10,820,952.
 
 Owner-prepared estimate, not an appraisal or a fairness opinion. The skill states engine version 3.0.0. If the website shows a different value, the website is current.
 

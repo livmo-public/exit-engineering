@@ -4,7 +4,7 @@ Free checklists, calculators, and AI skills from LIVMO for SaaS founders and bus
 
 The repo covers the full path to an exit: how to prepare from the start, what to build in the years before a sale, what to fix 12 months before going to market, how to read your current valuation, and how the process itself runs.
 
-Last updated: November 8, 2026.
+Last updated: November 14, 2026.
 
 ## Contents
 
@@ -13,6 +13,7 @@ Last updated: November 8, 2026.
 | [SaaS Sellability Checklist](saas/saas-sellability-checklist/) | SaaS founders from under $500K to over $20M ARR | What does a buyer check at my ARR stage, and what do I fix next? | PDF checklists and JSON data |
 | [QoE Readiness](qoe-readiness/) | SaaS and small business owners before a sale or an SBA-financed deal | Are my books ready for a Quality of Earnings report? | Skill for Claude and ChatGPT, guidebook, Excel workbook |
 | [Buyer Debt Capacity Calculator](buyer-debt-capacity/) | Owners who expect a buyer to use a bank or SBA loan | How much debt can a buyer's lender support, and what price does it support? | Excel and Google Sheets |
+| [SaaS Valuation Metrics](saas-valuation-metrics/) | SaaS founders who plan to enter their numbers at saasvaluation.livmo.com | How do I calculate my SaaS metrics for a valuation? | Skill for Claude and ChatGPT, guidebook, procedure, Excel sheet |
 
 More guides are on the [LIVMO Learn Center](https://livmo.com/learn/).
 
@@ -45,6 +46,10 @@ A lender sizes the loan on cash flow, not on revenue or ARR multiples. The [Buye
 ### What are add-backs, and why does owner pay matter?
 
 Add-backs are costs in your P&L that a new owner would not pay, such as personal expenses or one-time legal costs. A buyer still pays someone to run the business. So the calculator adds back owner pay only when an operator salary replaces it.
+
+### How do I calculate my SaaS metrics for a valuation?
+
+Calculate each input from your own exports. The [SaaS Valuation Metrics](saas-valuation-metrics/) skill reads your MRR by customer, your P&L, and your customer list. It calculates ARR, retention, growth, margin, and unit economics, and it shows the formula for each number. You answer the other inputs. The skill values your company with the engine of the [LIVMO SaaS Valuation Calculator](https://saasvaluation.livmo.com) and writes a sheet. Enter the numbers on the website to save them.
 
 ### What is my SaaS company worth?
 
