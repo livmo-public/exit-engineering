@@ -1,0 +1,130 @@
+{
+  "_note": "Hand-made rule set with round numbers. Not real tax law.",
+  "federal": {
+    "ordinary": {
+      "single": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ],
+      "mfj": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ],
+      "hoh": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ]
+    },
+    "capital_gain": {
+      "single": [
+        [
+          0,
+          0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ],
+      "mfj": [
+        [
+          0,
+          0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ],
+      "hoh": [
+        [
+          0,
+          0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ]
+    },
+    "niit_rate": 0.038,
+    "niit_threshold": {
+      "single": 200000,
+      "mfj": 200000,
+      "hoh": 200000
+    },
+    "corporate_rate": 0.21,
+    "rate_28": 0.28
+  },
+  "states": {
+    "AA": {
+      "rate": 0.05,
+      "cg_share": 1.0,
+      "conforms_qsbs": true,
+      "corporate_rate": 0.05
+    },
+    "BB": {
+      "rate": 0.0,
+      "cg_only_rate": 0.07,
+      "cg_only_exemption": 250000,
+      "surtax_rate": 0.029,
+      "surtax_threshold": 1000000,
+      "surtax_base": "capital_gains",
+      "conforms_qsbs": false,
+      "corporate_rate": 0.0
+    },
+    "CC": {
+      "rate": null,
+      "conforms_qsbs": true,
+      "corporate_rate": null
+    }
+  },
+  "qsbs": [
+    {
+      "start": "2010-09-28",
+      "schedule": [
+        [
+          5,
+          1.0
+        ]
+      ],
+      "dollar_cap": 10000000
+    },
+    {
+      "start": "2025-07-05",
+      "schedule": [
+        [
+          3,
+          0.5
+        ],
+        [
+          4,
+          0.75
+        ],
+        [
+          5,
+          1.0
+        ]
+      ],
+      "dollar_cap": 15000000
+    }
+  ]
+}
