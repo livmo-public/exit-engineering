@@ -38,6 +38,8 @@ This stage estimates each number that the engine reads. The owner approves each 
 19. Ask the owner for `growth_rate`, a yearly rate such as 0.05. No script estimates it.
 20. Ask if the keep number shows the year-5 business value. Approve the answer as `business.include_exit_value`.
 21. The skill uses the keep number when `business.ttm_ebitda` has a value. If the owner does not want it, leave `ttm_ebitda` blank.
+22. With a keep number, the stage 5 gate requires approved values for `ttm_ebitda`, `growth_rate`, and `include_exit_value`.
+23. If the engine item of the gate fails, show its error message. Return to the stage that holds the field.
 
 ### Tax estimate
 
@@ -99,4 +101,4 @@ It is not a tax return. It gives no tax advice.
 ## Gate
 
 - [ ] The owner approved every number the engine reads.
-- [ ] The facts and every offer pass the input checks.
+- [ ] The engine runs on the facts and every offer.

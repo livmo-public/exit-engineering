@@ -263,6 +263,8 @@ def test_flow_from_new_state(basis_known, ebitda, rules):
         state = progress.approve(state, "business.ttm_ebitda", ebitda)
         assert not progress.gate_passed(state, 5, DATA)
         state = progress.approve(state, "business.growth_rate", 0.05)
+        assert not progress.gate_passed(state, 5, DATA)
+        state = progress.approve(state, "business.include_exit_value", True)
     assert progress.pending(state) == []
     assert progress.gate_passed(state, 5, DATA)
 
@@ -302,3 +304,50 @@ def test_us_owner_may_leave_overrides_blank():
     for key in NON_US_OVERRIDES:
         state = progress.approve(state, f"facts.overrides.{key}", None)
     assert progress.gate_passed(state, 2, DATA) is True
+
+
+def _non_us_c_corp(sale_type, ebitda):
+    state = _non_us(NON_US_OVERRIDES)
+    state = progress.approve(state, "facts.formation", "c_corp")
+    state = progress.approve(state, "facts.sale_type", sale_type)
+    business = dict(state["business"], ttm_ebitda=ebitda)
+    return dict(state, business=business)
+
+
+def _engine_error(state, rules):
+    """True when the engine raises InputError for the first offer or the keep number."""
+    try:
+        engine.cases(state["offers"][0], state["facts"], rules)
+        if progress.keep_used(state):
+            engine.keep_number(state["business"], state["offers"][0], state["facts"], rules)
+    except deal.InputError:
+        return True
+    return False
+
+
+@pytest.mark.parametrize("sale_type,ebitda", [("asset", None), ("stock", 1000000)])
+def test_non_us_c_corp_that_the_engine_rejects_fails_gate_5(sale_type, ebitda, rules):
+    state = _non_us_c_corp(sale_type, ebitda)
+    assert progress.pending(state) == []
+    assert _engine_error(state, rules)
+    assert progress.gate_passed(state, 5, DATA) is False
+    texts = [text for text, passed in progress.gate_checklist(state, 5, DATA) if not passed]
+    assert any("corporate rate" in text for text in texts), texts
+
+
+def test_non_us_c_corp_stock_sale_without_keep_passes_gate_5(rules):
+    state = _non_us_c_corp("stock", None)
+    assert not _engine_error(state, rules)
+    assert progress.gate_passed(state, 5, DATA) is True
+
+
+def test_keep_number_needs_include_exit_value():
+    state = _unapprove(_ready(), "business.include_exit_value")
+    assert "business.include_exit_value" in progress.pending(state)
+    assert progress.gate_passed(state, 5, DATA) is False
+
+
+def test_blank_include_exit_value_fails_gate_5():
+    state = progress.approve(_ready(), "business.include_exit_value", None)
+    assert progress.pending(state) == []
+    assert progress.gate_passed(state, 5, DATA) is False

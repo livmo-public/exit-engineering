@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 
 import deal
+import engine
+import tax
 from deal import InputError
 
 STAGES = (1, 2, 3, 4, 5, 6, 7)
@@ -38,7 +40,7 @@ OFFER_PART_KEYS = (
     "rollover_value", "retention_amount", "retention_years",
 )
 BUSINESS_KEYS = ("is_saas", "ttm_revenue", "ttm_ebitda", "growth_rate", "include_exit_value")
-KEEP_KEYS = ("business.ttm_ebitda", "business.growth_rate")
+KEEP_KEYS = ("business.ttm_ebitda", "business.growth_rate", "business.include_exit_value")
 
 TEXT_START = "The owner saw the start text."
 TEXT_FACTS = "Every owner fact has an approved answer."
@@ -49,7 +51,7 @@ TEXT_OFFER = "At least 1 offer is in the state."
 TEXT_OFFER_CHECK = "Every offer passes the offer check."
 TEXT_PARTS = "The owner approved the price and each payment part of every offer."
 TEXT_NUMBERS = "The owner approved every number the engine reads."
-TEXT_INPUT_CHECK = "The facts and every offer pass the input checks."
+TEXT_INPUT_CHECK = "The engine runs on the facts and every offer."
 TEXT_RESULTS = "The owner saw the results."
 
 
@@ -213,15 +215,20 @@ def _load_json(data_dir: Path, name: str):
         return json.load(handle)
 
 
-def _input_checks(state: dict, data_dir: Path) -> bool:
+def _engine_error(state: dict, data_dir: Path) -> str | None:
+    """Run the engine as stages 6 and 7 do. Return its error message, or None when it runs."""
     facts = state.get("facts")
     if not isinstance(facts, dict) or not _offer_checks(state):
-        return False
+        return "The state has no valid facts or offers."
     try:
-        deal.check_facts(facts, _load_json(data_dir, "tax_rules.json"))
-    except (InputError, KeyError, TypeError):
-        return False
-    return True
+        rules = tax.load_rules(Path(data_dir) / "tax_rules.json")
+        for offer in _offers(state):
+            engine.cases(offer, facts, rules)
+        if keep_used(state):
+            engine.keep_number(state["business"], _offers(state)[0], facts, rules)
+    except (InputError, KeyError, TypeError) as error:
+        return str(error)
+    return None
 
 
 def _stage1(state: dict, data_dir: Path) -> list[tuple[str, bool]]:
@@ -253,7 +260,9 @@ def _stage4(state: dict, data_dir: Path) -> list[tuple[str, bool]]:
 
 def _stage5(state: dict, data_dir: Path) -> list[tuple[str, bool]]:
     numbers = bool(_offers(state)) and not pending(state)
-    return [(TEXT_NUMBERS, numbers), (TEXT_INPUT_CHECK, _input_checks(state, data_dir))]
+    error = _engine_error(state, data_dir)
+    engine_item = (TEXT_INPUT_CHECK, True) if error is None else (f"{TEXT_INPUT_CHECK} Error: {error}", False)
+    return [(TEXT_NUMBERS, numbers), engine_item]
 
 
 def _stage6(state: dict, data_dir: Path) -> list[tuple[str, bool]]:

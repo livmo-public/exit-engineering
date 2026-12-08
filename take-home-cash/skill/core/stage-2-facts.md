@@ -37,6 +37,8 @@ This stage collects the owner facts that set the tax path. The owner approves ea
   - `overrides.state_rate`: the state or provincial rate.
   - `overrides.ordinary_rate`: the ordinary income rate.
 - Outside the US, do not accept a blank override. The engine needs all 3 rates.
+- Outside the US, the tool cannot estimate a C corp asset sale, because it has no corporate rate. Tell the owner and do not continue to stage 3.
+- Outside the US, the tool cannot estimate the keep number for a C corp. Tell the owner, and leave `business.ttm_ebitda` blank in stage 5.
 - `basis`: if the owner does not know the basis, leave `facts.basis` blank and do not approve it. Stage 5 estimates it from the balance sheet.
 - An unknown basis passes the stage 2 gate, and the stage 5 gate requires an approved basis.
 - `qsbs.*`: ask these 3 questions only when `formation` is `c_corp`.

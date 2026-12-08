@@ -173,3 +173,20 @@ def test_sentence_check_finds_a_long_sentence():
     long = "word " * 26
     assert [s for s in _sentences(long.strip() + ".") if len(s.split()) > MAX_WORDS]
     assert not [s for s in _sentences("```\n" + long + "\n```") if len(s.split()) > MAX_WORDS]
+
+
+def test_qsbs_gross_assets_question_gives_each_limit():
+    rules = json.loads(_text(SKILL / "data" / "tax_rules.json"))
+    questions = json.loads(_text(SKILL / "data" / "questions.json"))
+    text = next(q["question"] for q in questions if q["key"] == "qsbs.gross_assets_ok")
+    caps = {window["gross_assets_cap"] for window in rules["qsbs"]["windows"]}
+    assert len(caps) >= 2
+    for cap in caps:
+        assert f"${cap / 1000000:g} million" in text, cap
+    assert "July 5, 2025" in text
+
+
+def test_offer_record_asks_if_the_business_is_saas():
+    text = _text(CORE / "stage-4-price.md")
+    record = text.split("### Offer record", 1)[1].split("\n## ", 1)[0]
+    assert "business.is_saas" in record
