@@ -157,10 +157,12 @@ ACTIVE_KEYS = (
     "filing_status", "state", "state_row", "rate", "cg_share", "surtax_rate",
     "surtax_threshold", "surtax_base", "surtax_on_gain", "surtax_floor", "cg_only_rate",
     "cg_only_exemption", "qsbs_conforms", "state_corporate_rate", "federal_corporate_rate",
-    "rate_28", "niit_rate", "niit_threshold", "holding_years", "window_row", "window_percent",
+    "rate_28", "niit_rate", "niit_threshold", "holding_years", "long_term", "window_row",
+    "window_percent",
     "window_cap", "is_c_corp", "is_us", "gain_is_nii", "state_note", "fed_cg_set", "state_set",
     "ordinary_set",
     "other", "s_ord_other", "s_cg_other", "state_check", "formation_check", "sale_type_check",
+    "short_hold_check",
 )
 CHECK_KEYS = ("state_check", "formation_check", "sale_type_check")
 CHECK_TEXTS = {
@@ -169,6 +171,10 @@ CHECK_TEXTS = {
     "sale_type_check": "Sale type not known. Use stock or asset.",
 }
 START_CHECK_CELLS = ("A12", "A13", "A14")
+# The short hold check shows on the Start tab only, below the 3 code checks.
+SHORT_HOLD_CELL = "A15"
+SHORT_HOLD_TEXT = ("Hold of 1 year or less. Set the owner federal capital gain rate "
+                   "and the owner state rate.")
 CASES_CHECK_CELLS = ("H4", "H5", "H6")
 ACTIVE_FIRST_ROW = 4
 

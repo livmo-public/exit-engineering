@@ -259,3 +259,10 @@ def test_stage_6_marks_results_shown_after_the_results():
     results = [i for i, block in enumerate(blocks) if "engine.cases" in block]
     assert len(shown) == 1 and results and max(results) < shown[0]
     assert not any(call in blocks[shown[0]] for call in ("engine.", "print(results"))
+
+
+def test_stage_2_asks_both_rates_for_a_short_hold():
+    """P-3: a hold of 1 year or less needs the federal and the state override."""
+    text = _text(CORE / "stage-2-facts.md")
+    rule = text.split("- `acquired`:", 1)[1].split("\n- `basis`", 1)[0]
+    assert "`overrides.federal_cg_rate`" in rule and "`overrides.state_rate`" in rule

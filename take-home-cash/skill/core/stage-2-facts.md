@@ -41,8 +41,10 @@ This stage collects the owner facts that set the tax path. The owner approves ea
 - Outside the US, the tool cannot estimate a C corp asset sale, because it has no corporate rate. Tell the owner and do not continue to stage 3.
 - Outside the US, the tool cannot estimate the keep number for a C corp. Tell the owner, and leave `business.ttm_ebitda` blank in stage 5.
 - `acquired`: the tool estimates long-term gain only. Long-term gain needs a hold of more than 1 year at the closing date.
-- If the owner held the shares for 1 year or less at closing, tell the owner. The engine stops without a capital gain rate.
-- Then ask the owner for a capital gain rate from a tax advisor. Approve it as `overrides.federal_cg_rate`. Do not accept a blank rate.
+- If the owner held the shares for 1 year or less at closing, tell the owner. The engine stops without 2 owner rates.
+- Then ask the owner for a federal capital gain rate from a tax advisor. Approve it as `overrides.federal_cg_rate`.
+- Then ask the owner for a state rate from a tax advisor. Approve it as `overrides.state_rate`.
+- For a hold of 1 year or less, do not accept a blank rate for either override.
 - `basis`: if the owner does not know the basis, leave `facts.basis` blank and do not approve it. Stage 5 estimates it from the balance sheet.
 - An unknown basis passes the stage 2 gate, and the stage 5 gate requires an approved basis.
 - `qsbs.*`: ask these 3 questions only when `formation` is `c_corp` and `country` is `US`.

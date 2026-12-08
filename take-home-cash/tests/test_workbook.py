@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -365,3 +366,29 @@ def test_price_check_message(built, tmp_path):
     changed = tmp_path / "price.xlsx"
     book.save(changed)
     assert cell_value(recalculate(changed), changed, "Inputs", cell) == layout.PRICE_CHECK_TEXT
+
+
+@pytest.mark.parametrize("acquired, closed, federal, state_rate, shown", [
+    (date(2026, 8, 31), date(2027, 3, 31), 0.3, None, True),
+    (date(2026, 8, 31), date(2027, 3, 31), 0.3, 0.06, False),
+    # 366 days across 29 February 2024: the first anniversary, so a short hold.
+    (date(2023, 3, 31), date(2024, 3, 31), None, None, True),
+    (date(2023, 3, 31), date(2024, 4, 1), None, None, False),
+])
+def test_short_hold_check_message(built, tmp_path, acquired, closed, federal, state_rate, shown):
+    """P-3: the Start tab asks for both owner rates when the hold is 1 year or less."""
+    _, path, before = built("state_ca_qsbs")
+    assert cell_value(before, path, "Start", layout.SHORT_HOLD_CELL) == ""
+    book = load_workbook(path)
+    sheet = book["Owner facts"]
+    sheet[layout.FACT_CELLS["acquired"]] = acquired
+    sheet[layout.FACT_CELLS["close_date"]] = closed
+    sheet[layout.FACT_CELLS["overrides.federal_cg_rate"]] = federal
+    sheet[layout.FACT_CELLS["overrides.state_rate"]] = state_rate
+    changed = tmp_path / "short.xlsx"
+    book.save(changed)
+    values = recalculate(changed)
+    facts = {"acquired": acquired.isoformat(), "close_date": closed.isoformat()}
+    assert shown == (not deal.long_term(facts) and (federal is None or state_rate is None))
+    want = layout.SHORT_HOLD_TEXT if shown else ""
+    assert cell_value(values, changed, "Start", layout.SHORT_HOLD_CELL) == want

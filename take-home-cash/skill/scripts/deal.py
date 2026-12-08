@@ -28,6 +28,8 @@ FACT_KEYS = (
 )
 QSBS_KEYS = ("original_issuance", "gross_assets_ok", "qualified_business")
 OVERRIDE_KEYS = ("federal_cg_rate", "state_rate", "ordinary_rate")
+# A hold of 1 year or less needs these owner rates: the tool has no short-term rates.
+SHORT_HOLD_KEYS = ("federal_cg_rate", "state_rate")
 
 OFFER_KEYS = (
     "price", "cash_at_close", "holdback_amount", "holdback_months", "holdback_likely_pct",
@@ -154,11 +156,13 @@ def check_facts(facts, rules):
         if overrides[key] is not None:
             _need_number(overrides, key, f"overrides.{key}", low=0.0, high=1.0)
 
-    if not long_term(facts) and overrides["federal_cg_rate"] is None:
+    short_missing = [key for key in SHORT_HOLD_KEYS if overrides[key] is None]
+    if not long_term(facts) and short_missing:
         raise InputError(
             "The tool estimates long-term gain only. You held the shares for 1 year or less "
-            "at closing. Ask a tax advisor for a capital gain rate, and set "
-            "overrides.federal_cg_rate."
+            "at closing. Ask a tax advisor for a federal capital gain rate and a state rate. "
+            "Set both overrides.federal_cg_rate and overrides.state_rate. "
+            "Missing: " + ", ".join(short_missing) + "."
         )
 
     if not is_us(facts):

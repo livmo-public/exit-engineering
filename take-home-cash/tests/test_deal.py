@@ -1,4 +1,5 @@
 import copy
+import re
 
 import pytest
 
@@ -241,7 +242,27 @@ def test_short_hold_needs_a_capital_gain_rate(simple_rules, acquired):
     with pytest.raises(InputError, match="long-term gain only"):
         deal.check_facts(facts, simple_rules)
     facts["overrides"]["federal_cg_rate"] = 0.37
+    # P-3: the state tax also needs a short-term rate, so the federal rate alone is not enough.
+    with pytest.raises(InputError, match="overrides.state_rate") as error:
+        deal.check_facts(facts, simple_rules)
+    assert "overrides.federal_cg_rate" in str(error.value)
+    facts["overrides"]["state_rate"] = 0.06
     deal.check_facts(facts, simple_rules)
+    facts["overrides"]["federal_cg_rate"] = None
+    with pytest.raises(InputError, match="overrides.federal_cg_rate"):
+        deal.check_facts(facts, simple_rules)
+
+
+def test_short_hold_message_is_plain():
+    """P-3: the message names both rates in sentences of 20 words or fewer."""
+    facts = good_facts()
+    facts["acquired"], facts["close_date"] = "2026-08-31", "2027-03-31"
+    with pytest.raises(InputError) as error:
+        deal.check_facts(facts, {"states": {}})
+    text = str(error.value)
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        assert len(sentence.split()) <= 20, sentence
+    assert "federal capital gain rate" in text and "state rate" in text
 
 
 def test_long_term_needs_more_than_1_year():

@@ -119,6 +119,8 @@ def write_start(ws) -> None:
     link.hyperlink = lay.REPO_URL
     link.font = LINK
     write_checks(ws, lay.START_CHECK_CELLS)
+    ws[lay.SHORT_HOLD_CELL] = f"={lay.rules_ref(lay.active_cell('short_hold_check'))}"
+    ws[lay.SHORT_HOLD_CELL].font = Font(bold=True, color="00C00000")
     _widths(ws, {"A": 110})
 
 
@@ -329,7 +331,7 @@ STATE_COLUMNS = ("rate", "cg_share", "surtax_rate", "surtax_threshold", "surtax_
 STATE_LETTERS = dict(zip(STATE_COLUMNS, "CDEFGHIJK"))
 
 
-def _states_table(ws, rules: dict, row: int) -> dict:
+def _states_table(ws, rules: dict, row: int) -> tuple[dict, int]:
     state_cell = lay.facts_ref("state")
     data = []
     for offset, (code, values) in enumerate(sorted(rules["states"].items())):
@@ -349,7 +351,20 @@ def _states_table(ws, rules: dict, row: int) -> dict:
     at = {key: f"${STATE_LETTERS[key]}${first}:${STATE_LETTERS[key]}${last}" for key in STATE_COLUMNS}
     at["match"] = f"$L${first}:$L${last}"
     at["note"] = f"$P${first}:$P${last}"
-    return at
+    return at, last + 3
+
+
+# 29 February dates for the 1-year hold check. The first row (0) catches earlier dates.
+LEAP_YEARS = tuple(year for year in range(1904, 2200, 4) if year % 100 or year % 400 == 0)
+
+
+def _leap_table(ws, row: int) -> str:
+    """Write the 29 February dates. Returns the absolute range of the date column."""
+    data = [[0]] + [[date(year, 2, 29)] for year in LEAP_YEARS]
+    first = _write_table(ws, row, "29 February dates (for the 1-year hold check)", ["Date"], data)
+    last = first + len(data) - 1
+    _format_range(ws, "A", first + 1, last, DATE_FORMAT)
+    return f"$A${first}:$A${last}"
 
 
 def _r(ref: str) -> str:
@@ -372,8 +387,18 @@ def _known_check(cell: str, allowed, key: str) -> str:
     return f'=IF(OR({known}),"","{lay.CHECK_TEXTS[key]}")'
 
 
+def _long_term(leap: str) -> str:
+    """deal.long_term: the close is after the first anniversary of the acquired date.
+
+    The anniversary is 365 days later, plus 1 day when a 29 February falls in the year.
+    """
+    acquired, closed = lay.facts_ref("acquired"), lay.facts_ref("close_date")
+    leap_days = f"MATCH({acquired}+365,{_r(leap)},1)-MATCH({acquired},{_r(leap)},1)"
+    return f"=({closed}-{acquired})>365+{leap_days}"
+
+
 def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dict,
-                     rules_states: dict) -> dict:
+                     rules_states: dict, leap: str) -> dict:
     a, f = layout.active, lay.facts_ref
     setting = a["state_set"]
 
@@ -403,6 +428,7 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "niit_threshold": (f"=INDEX({_r(fed['niit_values'])},"
                            f"MATCH({a['filing_status']},{_r(fed['niit_codes'])},0))"),
         "holding_years": f"=({f('close_date')}-{f('acquired')})/365.25",
+        "long_term": _long_term(leap),
         "window_row": f"=MATCH(1,{_r(qsbs['match'])},0)",
         "window_percent": f"=INDEX({_r(qsbs['percent'])},{a['window_row']})",
         "window_cap": f"=INDEX({_r(qsbs['cap'])},{a['window_row']})",
@@ -416,6 +442,9 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
                         f'"{lay.CHECK_TEXTS["state_check"]}","")'),
         "formation_check": _known_check(f("formation"), deal.FORMATIONS, "formation_check"),
         "sale_type_check": _known_check(f("sale_type"), deal.SALE_TYPES, "sale_type_check"),
+        "short_hold_check": (f"=IF(AND(NOT({a['long_term']}),"
+                             f"OR(NOT({a['fed_cg_set']}),NOT({setting}))),"
+                             f'"{lay.SHORT_HOLD_TEXT}","")'),
         "other": f"=MAX(0,{f('other_income')})",
         "s_ord_other": "=" + wm.bracket_tax("ordinary", other, layout),
         "s_cg_other": "=" + wm.bracket_tax("capital_gain", other, layout),
@@ -431,7 +460,8 @@ ACTIVE_LABELS = {
     "cg_only_exemption": "State gain-only exemption", "qsbs_conforms": "State follows QSBS",
     "state_corporate_rate": "State corporate rate", "federal_corporate_rate": "Federal corporate rate",
     "rate_28": "Rate on the 28% gain", "niit_rate": "NIIT rate", "niit_threshold": "NIIT threshold",
-    "holding_years": "Years held at close", "window_row": "QSBS window row",
+    "holding_years": "Years held at close", "long_term": "Held more than 1 year at close",
+    "window_row": "QSBS window row",
     "window_percent": "QSBS percent for the years held", "window_cap": "QSBS dollar cap",
     "is_c_corp": "C corp", "is_us": "Owner pays tax in the US",
     "state_note": "State note", "gain_is_nii": "Sale gain counts for NIIT",
@@ -439,14 +469,15 @@ ACTIVE_LABELS = {
     "ordinary_set": "Federal ordinary override set", "other": "Other income (0 or more)",
     "s_ord_other": "Ordinary tax on other income", "s_cg_other": "Capital gain tax on other income",
     "state_check": "Check: state code", "formation_check": "Check: company tax type",
-    "sale_type_check": "Check: sale type",
+    "sale_type_check": "Check: sale type", "short_hold_check": "Check: 1-year hold",
 }
 ACTIVE_PERCENT = {"rate", "cg_share", "surtax_rate", "cg_only_rate", "state_corporate_rate",
                   "federal_corporate_rate", "rate_28", "niit_rate", "window_percent"}
 ACTIVE_TEXT = {"filing_status", "state", "state_row", "surtax_base", "surtax_on_gain",
                "qsbs_conforms", "window_row", "is_c_corp", "is_us", "state_note", "gain_is_nii",
                "fed_cg_set",
-               "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check"}
+               "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check",
+               "long_term", "short_hold_check"}
 
 
 def _write_active(ws, layout: lay.RulesLayout, formulas: dict, fed: dict) -> None:
@@ -483,8 +514,10 @@ def write_rules(ws, rules: dict, layout: lay.RulesLayout) -> None:
     fed, row = _federal_tables(ws, rules, layout.tables_start)
     years_cell = layout.active["holding_years"]
     qsbs, row = _qsbs_table(ws, rules, row, years_cell)
-    states = _states_table(ws, rules, row)
-    _write_active(ws, layout, _active_formulas(layout, fed, qsbs, states, rules["states"]), fed)
+    states, row = _states_table(ws, rules, row)
+    leap = _leap_table(ws, row)
+    formulas = _active_formulas(layout, fed, qsbs, states, rules["states"], leap)
+    _write_active(ws, layout, formulas, fed)
     _widths(ws, {"A": 40, "B": 16, "C": 14, "D": 16, "E": 12, "F": 14, "G": 14, "H": 12,
                  "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60})
 
