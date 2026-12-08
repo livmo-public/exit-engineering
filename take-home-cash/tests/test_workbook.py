@@ -27,7 +27,7 @@ TOTAL_KEYS = ("closing_cash", "total_cash", "total_tax", "total_fees", "rollover
 TABS = ("Start", "Owner facts", "Inputs", "Tax rules", "Model", "Waterfall", "Cases", "Timeline",
         "What changes the cash", "Compare", "Keep", "Terms", "Sources")
 ALLOWED_FUNCTIONS = {"IF", "AND", "OR", "NOT", "MAX", "MIN", "SUM", "ABS", "ROUNDUP", "INDEX",
-                     "MATCH", "ISBLANK"}
+                     "MATCH"}
 NEXT_STEP_LINK = "https://calendly.com/khaledazar/exit-builder"
 
 
@@ -187,6 +187,33 @@ def test_state_change_follows(built, rules, tmp_path, code, filing):
     old = _model(before, path, 1, "total_cash")
     new = _model(values, changed, 1, "total_cash")
     assert abs(old - new) > 1000
+
+
+def test_unknown_codes_show_checks(built, tmp_path):
+    """An unknown state code, company tax type, or sale type shows a message, not a silent 0."""
+    state, path, before = built("state_ca_qsbs")
+    for sheet, cells in (("Start", layout.START_CHECK_CELLS), ("Cases", layout.CASES_CHECK_CELLS)):
+        assert [cell_value(before, path, sheet, cell) for cell in cells] == ["", "", ""], sheet
+    book = load_workbook(path)
+    facts = book["Owner facts"]
+    facts[layout.FACT_CELLS["state"]] = "ZZ"
+    facts[layout.FACT_CELLS["formation"]] = "llc"
+    facts[layout.FACT_CELLS["sale_type"]] = "merger"
+    changed = tmp_path / "unknown.xlsx"
+    book.save(changed)
+    values = recalculate(changed)
+    expected = [layout.CHECK_TEXTS[key] for key in layout.CHECK_KEYS]
+    for sheet, cells in (("Start", layout.START_CHECK_CELLS), ("Cases", layout.CASES_CHECK_CELLS)):
+        assert [cell_value(values, changed, sheet, cell) for cell in cells] == expected, sheet
+    assert error_cells(values, list(TABS)) == []
+
+
+def test_validations_stop_other_values(built):
+    _, path, _ = built(SAMPLE)
+    rules = load_workbook(path)["Owner facts"].data_validations.dataValidation
+    assert len(rules) == 4
+    for rule in rules:
+        assert rule.showErrorMessage is True and rule.errorStyle == "stop", rule.sqref
 
 
 def test_formulas_visible(built):

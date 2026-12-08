@@ -156,9 +156,22 @@ ACTIVE_KEYS = (
     "cg_only_exemption", "qsbs_conforms", "state_corporate_rate", "federal_corporate_rate",
     "rate_28", "niit_rate", "niit_threshold", "holding_years", "window_row", "window_percent",
     "window_cap", "is_c_corp", "gain_is_nii", "fed_cg_set", "state_set", "ordinary_set",
-    "other", "s_ord_other", "s_cg_other",
+    "other", "s_ord_other", "s_cg_other", "state_check", "formation_check", "sale_type_check",
 )
+CHECK_KEYS = ("state_check", "formation_check", "sale_type_check")
+CHECK_TEXTS = {
+    "state_check": "State code not in the table. Set an owner state rate.",
+    "formation_check": "Company tax type not known. Use c_corp, s_corp, partnership, or sole.",
+    "sale_type_check": "Sale type not known. Use stock or asset.",
+}
+START_CHECK_CELLS = ("A12", "A13", "A14")
+CASES_CHECK_CELLS = ("H4", "H5", "H6")
 ACTIVE_FIRST_ROW = 4
+
+
+def active_cell(key: str) -> str:
+    """Tax rules cell (such as B5) of one active block value."""
+    return f"B{ACTIVE_FIRST_ROW + ACTIVE_KEYS.index(key)}"
 
 
 def rules_ref(cell: str) -> str:

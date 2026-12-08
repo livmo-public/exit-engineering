@@ -119,7 +119,9 @@ def _flag_formulas(offer_index: int, layout: lay.RulesLayout) -> list:
 
 
 def write_cases(ws, state: dict, layout: lay.RulesLayout) -> None:
-    _title(ws, "Cases: worst, likely, and best", {"A": 16, "B": 30, "C": 60, "D": 18, "E": 18, "F": 40})
+    _title(ws, "Cases: worst, likely, and best",
+           {"A": 16, "B": 30, "C": 60, "D": 18, "E": 18, "F": 40, "H": 60})
+    tabs.write_checks(ws, lay.CASES_CHECK_CELLS)
     tabs._header(ws, 3, ["Offer", "Line", "Worst", "Likely", "Best", "Note"])
     for index, offer in enumerate(state["offers"]):
         ws.cell(row=lay.cases_row(index, 0), column=1,

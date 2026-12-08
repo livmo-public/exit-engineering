@@ -115,7 +115,18 @@ def write_start(ws) -> None:
     link = ws.cell(row=3 + len(rows), column=1, value=lay.REPO_URL)
     link.hyperlink = lay.REPO_URL
     link.font = LINK
+    write_checks(ws, lay.START_CHECK_CELLS)
     _widths(ws, {"A": 110})
+
+
+def write_checks(ws, cells: tuple) -> None:
+    """Input check messages from the Tax rules active block. A blank cell means no problem."""
+    header = cells[0][0] + str(int(cells[0][1:]) - 1)
+    ws[header] = "Input checks (blank: no problem)"
+    ws[header].font = BOLD
+    for cell, key in zip(cells, lay.CHECK_KEYS):
+        ws[cell] = f"={lay.rules_ref(lay.active_cell(key))}"
+        ws[cell].font = Font(bold=True, color="00C00000")
 
 
 # ---------------------------------------------------------------- Owner facts
@@ -139,7 +150,10 @@ def _source(state: dict, path: str, default: str) -> str:
 
 
 def _validate(ws, cell: str, options) -> None:
-    rule = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=False)
+    """List validation that stops a value outside the list."""
+    rule = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=False,
+                          showErrorMessage=True, errorStyle="stop", errorTitle="Value not in the list",
+                          error="Select a value from the list.")
     ws.add_data_validation(rule)
     rule.add(cell)
 
@@ -260,10 +274,10 @@ def _window_row(window: dict, years_cell: str, row: int, acquired: str) -> list:
     if len(schedule) > 3:
         raise deal.InputError("A QSBS window can hold at most 3 (years, percent) pairs.")
     pairs = [value for pair in schedule for value in pair] + [None] * (6 - 2 * len(schedule))
-    match = (f"=IF(AND(OR(ISBLANK(A{row}),A{row}<={acquired}),"
-             f"OR(ISBLANK(B{row}),{acquired}<=B{row})),1,0)")
+    match = (f'=IF(AND(OR(A{row}="",A{row}<={acquired}),'
+             f'OR(B{row}="",{acquired}<=B{row})),1,0)')
     percent = "=" + "".join(
-        f"IF(AND(NOT(ISBLANK({y}{row})),{y}{row}<={years_cell}),{p}{row}," for y, p in
+        f'IF(AND({y}{row}<>"",{y}{row}<={years_cell}),{p}{row},' for y, p in
         (("G", "H"), ("E", "F"), ("C", "D"))) + "0" + ")" * 3
     return ([_iso_date(window["acquired_from"]), _iso_date(window["acquired_to"])] + pairs
             + [window["dollar_cap"], window.get("gross_assets_cap"), match, percent])
@@ -322,7 +336,14 @@ def _r(ref: str) -> str:
     return f"'{lay.TAB_RULES}'!{ref}"
 
 
-def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dict) -> dict:
+def _known_check(cell: str, allowed, key: str) -> str:
+    """Message formula: blank text when the cell holds one of the allowed codes."""
+    known = ",".join(f'{cell}="{code}"' for code in allowed)
+    return f'=IF(OR({known}),"","{lay.CHECK_TEXTS[key]}")'
+
+
+def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dict,
+                     rules_states: dict) -> dict:
     a, f = layout.active, lay.facts_ref
     setting = a["state_set"]
 
@@ -353,9 +374,13 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "window_cap": f"=INDEX({_r(qsbs['cap'])},{a['window_row']})",
         "is_c_corp": f'={f("formation")}="c_corp"',
         "gain_is_nii": f"=OR({a['is_c_corp']},NOT({f('material_participation')}))",
-        "fed_cg_set": f"=NOT(ISBLANK({f('overrides.federal_cg_rate')}))",
-        "state_set": f"=NOT(ISBLANK({f('overrides.state_rate')}))",
-        "ordinary_set": f"=NOT(ISBLANK({f('overrides.ordinary_rate')}))",
+        "fed_cg_set": f'={f("overrides.federal_cg_rate")}<>""',
+        "state_set": f'={f("overrides.state_rate")}<>""',
+        "ordinary_set": f'={f("overrides.ordinary_rate")}<>""',
+        "state_check": (f"=IF(AND(NOT({setting}),{a['state_row']}={len(rules_states) + 1}),"
+                        f'"{lay.CHECK_TEXTS["state_check"]}","")'),
+        "formation_check": _known_check(f("formation"), deal.FORMATIONS, "formation_check"),
+        "sale_type_check": _known_check(f("sale_type"), deal.SALE_TYPES, "sale_type_check"),
         "other": f"=MAX(0,{f('other_income')})",
         "s_ord_other": "=" + wm.bracket_tax("ordinary", other, layout),
         "s_cg_other": "=" + wm.bracket_tax("capital_gain", other, layout),
@@ -377,12 +402,14 @@ ACTIVE_LABELS = {
     "fed_cg_set": "Federal capital gain override set", "state_set": "State override set",
     "ordinary_set": "Federal ordinary override set", "other": "Other income (0 or more)",
     "s_ord_other": "Ordinary tax on other income", "s_cg_other": "Capital gain tax on other income",
+    "state_check": "Check: state code", "formation_check": "Check: company tax type",
+    "sale_type_check": "Check: sale type",
 }
 ACTIVE_PERCENT = {"rate", "cg_share", "surtax_rate", "cg_only_rate", "state_corporate_rate",
                   "federal_corporate_rate", "rate_28", "niit_rate", "window_percent"}
 ACTIVE_TEXT = {"filing_status", "state", "state_row", "surtax_base", "surtax_on_gain",
                "qsbs_conforms", "window_row", "is_c_corp", "gain_is_nii", "fed_cg_set",
-               "state_set", "ordinary_set"}
+               "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check"}
 
 
 def _write_active(ws, layout: lay.RulesLayout, formulas: dict, fed: dict) -> None:
@@ -420,7 +447,7 @@ def write_rules(ws, rules: dict, layout: lay.RulesLayout) -> None:
     years_cell = layout.active["holding_years"]
     qsbs, row = _qsbs_table(ws, rules, row, years_cell)
     states = _states_table(ws, rules, row)
-    _write_active(ws, layout, _active_formulas(layout, fed, qsbs, states), fed)
+    _write_active(ws, layout, _active_formulas(layout, fed, qsbs, states, rules["states"]), fed)
     _widths(ws, {"A": 40, "B": 16, "C": 14, "D": 16, "E": 12, "F": 14, "G": 14, "H": 12,
                  "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60})
 
