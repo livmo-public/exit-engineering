@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "stage": 6,
+  "facts": {
+    "formation": "partnership",
+    "sale_type": "asset",
+    "country": "US",
+    "state": "WA",
+    "filing_status": "single",
+    "other_income": 150000,
+    "ownership_pct": 1.0,
+    "acquired": "2010-01-01",
+    "close_date": "2027-01-31",
+    "basis": 800000,
+    "material_participation": false,
+    "c_to_s_recent": false,
+    "qsbs": {
+      "original_issuance": false,
+      "gross_assets_ok": false,
+      "qualified_business": false
+    },
+    "overrides": {
+      "federal_cg_rate": null,
+      "state_rate": null,
+      "ordinary_rate": null
+    }
+  },
+  "offers": [
+    {
+      "name": "Offer 1",
+      "price": 6000000,
+      "cash_at_close": 3000000,
+      "holdback_amount": 500000,
+      "holdback_months": 24,
+      "holdback_likely_pct": 0.8,
+      "earnout_max": 1000000,
+      "earnout_years": 3,
+      "earnout_likely_pct": 0.6,
+      "note_amount": 1500000,
+      "note_years": 5,
+      "note_rate": 0.07,
+      "note_after_bank": false,
+      "rollover_value": 0,
+      "retention_amount": 300000,
+      "retention_years": 3,
+      "wc_peg": 400000,
+      "wc_actual": 450000,
+      "dr_balance": 0,
+      "dr_treatment": "none",
+      "debt_payoff": 250000,
+      "cash_kept": 50000,
+      "fee_rate": 0.05,
+      "fee_base": "headline",
+      "legal": 80000,
+      "accounting": 40000,
+      "other_costs": 10000,
+      "ordinary_part": 400000,
+      "corp_asset_basis": 0
+    }
+  ],
+  "business": {
+    "is_saas": true,
+    "ttm_revenue": 3000000,
+    "ttm_ebitda": 900000,
+    "growth_rate": 0.04,
+    "include_exit_value": false
+  },
+  "approvals": {}
+}
