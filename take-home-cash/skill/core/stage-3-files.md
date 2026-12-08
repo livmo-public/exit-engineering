@@ -58,7 +58,8 @@ import progress
 
 DATA = Path("data")
 state = deal.load_state("progress.json")
-state = progress.set_file(state, "F5", "not_applicable")
+# The model fills each OWNER_ value only from a value the owner confirmed.
+state = progress.set_file(state, OWNER_FILE_ID, OWNER_FILE_STATUS)
 deal.save_state(state, "progress.json")
 for text, passed in progress.gate_checklist(state, 3, DATA):
     print(("[x] " if passed else "[ ] ") + text)

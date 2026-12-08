@@ -65,8 +65,9 @@ state = deal.load_state("progress.json")
 comps = json.loads((DATA / "comps.json").read_text(encoding="utf-8"))
 structure = json.loads((DATA / "structure.json").read_text(encoding="utf-8"))
 revenue = estimates.ttm(estimates.read_rows("work/pl.csv"))["revenue"]
-print(estimates.rough_valuation(revenue, True, comps))
-offer = estimates.starting_offer(5000000, structure)
+# The model fills each OWNER_ value only from a value the owner confirmed.
+print(estimates.rough_valuation(revenue, OWNER_IS_SAAS, comps))
+offer = estimates.starting_offer(OWNER_PRICE, structure)
 deal.check_offer(offer)
 state = progress.add_offer(state, offer)
 index = len(state["offers"]) - 1

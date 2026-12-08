@@ -215,3 +215,47 @@ def test_stage_5_asks_the_asset_sale_inputs_for_every_sale():
     order = text.split("### Estimate order", 1)[1].split("\n### ", 1)[0]
     assert "`ordinary_part` is 0" not in order and "For any other sale, it is 0" not in order
     assert order.count("every sale type") >= 2
+
+
+PLACEHOLDER_NOTE = "# The model fills each OWNER_ value only from a value the owner confirmed."
+LITERAL_APPROVE = re.compile(
+    r"progress\.approve\(\s*[^,()]+,\s*[^,()]+,\s*(?:-?\d[\d_.]*|[\"'][A-Z]{2}[\"'])\s*\)")
+
+
+def _code_blocks(text):
+    return re.findall(r"```python\n(.*?)```", text, flags=re.S)
+
+
+def _literal_problems(block):
+    """Approve calls on a literal number or state code, and placeholders without the note."""
+    problems = LITERAL_APPROVE.findall(block)
+    if "OWNER_" in block.replace(PLACEHOLDER_NOTE, "") and PLACEHOLDER_NOTE not in block:
+        problems.append("OWNER_ placeholder without the note")
+    return problems
+
+
+def test_literal_check_finds_a_literal_approve():
+    assert _literal_problems('state = progress.approve(state, "facts.state", "TX")')
+    assert _literal_problems('state = progress.approve(state, f"offers.{i}.price", 5000000)')
+    assert _literal_problems('state = progress.approve(state, "facts.state", OWNER_STATE)')
+    good = PLACEHOLDER_NOTE + '\nstate = progress.approve(state, "facts.state", OWNER_STATE)'
+    assert not _literal_problems(good)
+
+
+@pytest.mark.parametrize("path", [SKILL_MD] + [CORE / n for n in STAGE_FILES], ids=lambda p: p.name)
+def test_stage_code_has_no_owner_literals(path):
+    """I5: code blocks name owner values as placeholders that the owner confirmed."""
+    for block in _code_blocks(_text(path)):
+        assert not _literal_problems(block), (path.name, _literal_problems(block))
+    for literal in ('"TX"', "5000000", "rough_valuation(revenue, True", '"F5", "not_applicable"',
+                    'latest, "debt")', 'average_working_capital(bs, "debt")'):
+        assert literal not in _text(path), (path.name, literal)
+
+
+def test_stage_6_marks_results_shown_after_the_results():
+    """I5: results_shown is set in its own code block, after the block that shows the results."""
+    blocks = _code_blocks(_text(CORE / "stage-6-results.md"))
+    shown = [i for i, block in enumerate(blocks) if "results_shown" in block]
+    results = [i for i, block in enumerate(blocks) if "engine.cases" in block]
+    assert len(shown) == 1 and results and max(results) < shown[0]
+    assert not any(call in blocks[shown[0]] for call in ("engine.", "print(results"))

@@ -49,10 +49,10 @@ This stage shows the cash on closing day and the total cash in 3 cases. It also 
 
 ### Gate check
 
-1. Set `state["results_shown"]` to true after the owner sees all 4 parts. Save the state with `deal.save_state`.
+1. Set `state["results_shown"]` to true only after the owner sees all the parts above. Save the state with `deal.save_state`.
 2. Show the gate checklist. If every item passes, set `state["stage"]` to 7. Save the state and open stage 7.
 
-Code for the results and the gate check:
+Code for the results:
 
 ```python
 import sys
@@ -71,8 +71,22 @@ results = engine.cases(offer, facts, rules)
 print(results["likely"].closing_cash, {k: r.total_cash for k, r in results.items()})
 for effect in engine.term_effects(offer, facts, rules)[:3]:
     print(effect.label, effect.closing_delta, effect.total_delta)
+print(results["likely"].flags)
 if progress.keep_used(state):
     print(engine.keep_number(state["business"], offer, facts, rules))
+```
+
+Code for the gate check. Run it only after the owner saw the results:
+
+```python
+import sys
+sys.path.insert(0, "scripts")
+from pathlib import Path
+import deal
+import progress
+
+DATA = Path("data")
+state = deal.load_state("progress.json")
 state = {**state, "results_shown": True}
 deal.save_state(state, "progress.json")
 for text, passed in progress.gate_checklist(state, 6, DATA):
