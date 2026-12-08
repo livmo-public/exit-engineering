@@ -266,6 +266,7 @@
    "tax_year": 2026,
    "rate": 0.025,
    "cg_share": 0.75,
+   "cg_share_acquired_after": "2011-12-31",
    "surtax_rate": 0.0,
    "surtax_threshold": 0,
    "surtax_base": "income",
@@ -273,7 +274,7 @@
    "cg_only_exemption": 0,
    "corporate_rate": 0.049,
    "qsbs_conforms": false,
-   "note": "Subtraction of 25% of net long-term capital gain from assets acquired after December 31, 2011 (2025 Form 140 instructions, https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf). Arizona has its own subtraction for gain from investment in a qualified small business; that is a state program, not IRC 1202. The estimate applies the 25% subtraction (cg_share 0.75). The estimate does not check the acquisition date. The subtraction applies only to assets acquired after December 31, 2011. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the gain that the federal QSBS rule excludes.",
+   "note": "Subtraction of 25% of net long-term capital gain from assets acquired after December 31, 2011 (2025 Form 140 instructions, https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf). Arizona has its own subtraction for gain from investment in a qualified small business; that is a state program, not IRC 1202. The estimate applies the 25% subtraction (cg_share 0.75) only to assets acquired after December 31, 2011. For assets acquired on or before December 31, 2011, the estimate taxes the full gain. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the gain that the federal QSBS rule excludes.",
    "source_url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ES_f.pdf",
    "checked": "2026-12-08"
   },

@@ -16,6 +16,8 @@ NO_QSBS = (0.0, 0.0)
 STATE_RATE_KEYS = ("rate", "cg_share", "cg_only_rate", "surtax_rate")
 STATE_AMOUNT_KEYS = ("surtax_threshold", "cg_only_exemption")
 OVERRIDE_NOTE = "Owner state rate applies to the whole gain."
+# A state row key: cg_share applies only to assets acquired after this ISO date.
+DATE_RULE_KEY = "cg_share_acquired_after"
 
 
 def load_rules(path):
@@ -138,7 +140,16 @@ def state_rules_for(facts, rules):
         raise InputError(
             f"State {facts['state']!r} is not in the tax rules. Give an owner state rate."
         )
-    return dict(real)
+    return _dated_share(real, facts)
+
+
+def _dated_share(row, facts):
+    """A copy of the state row. cg_share is 1.0 for assets acquired on or before
+    cg_share_acquired_after (for example, the Arizona subtraction)."""
+    after = row.get(DATE_RULE_KEY)
+    if after is not None and date.fromisoformat(facts["acquired"]) <= date.fromisoformat(after):
+        return {**row, "cg_share": 1.0}
+    return dict(row)
 
 
 def state_tax(state_cg, ordinary, other, exemption_left, state_rules):

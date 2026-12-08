@@ -401,6 +401,15 @@ def test_arkansas_taxes_half_of_the_gain():
     assert year["state"] == approx(0.037 * 0.5 * 1000000)
 
 
+@pytest.mark.parametrize("acquired, share", [
+    ("2010-06-01", 1.0), ("2011-12-31", 1.0), ("2012-01-01", 0.75), ("2015-06-01", 0.75)])
+def test_arizona_deduction_needs_assets_acquired_after_2011(acquired, share):
+    """P-4c: the Arizona 25% subtraction applies only to assets acquired after 2011-12-31."""
+    facts = plain_facts(state="AZ", basis=0, acquired=acquired)
+    year = engine.evaluate(cash_offer(1000000), facts, _real_rules()).years[0]
+    assert year["state"] == approx(0.025 * share * 1000000)
+
+
 def _real_rules():
     with open(REAL_RULES, encoding="utf-8") as handle:
         return json.load(handle)

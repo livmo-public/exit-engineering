@@ -392,3 +392,21 @@ def test_short_hold_check_message(built, tmp_path, acquired, closed, federal, st
     assert shown == (not deal.long_term(facts) and (federal is None or state_rate is None))
     want = layout.SHORT_HOLD_TEXT if shown else ""
     assert cell_value(values, changed, "Start", layout.SHORT_HOLD_CELL) == want
+
+
+def test_arizona_date_rule_parity(rules, tmp_path):
+    """P-4c: the workbook uses the AZ share only for assets acquired after 2011-12-31."""
+    state_taxes = {}
+    for acquired in ("2010-01-01", "2015-01-01"):
+        state = _load_state("state_wa_partnership_asset")
+        state["facts"]["state"], state["facts"]["acquired"] = "AZ", acquired
+        state["business"]["include_exit_value"] = True
+        out = tmp_path / f"az_{acquired[:4]}.xlsx"
+        build_workbook.build(state, rules, out)
+        values = recalculate(out)
+        assert error_cells(values, list(TABS)) == []
+        columns = layout.scenario_columns(state, rules)
+        _assert_model(values, out, state, state["facts"], rules, columns)
+        _assert_keep(values, out, state, state["facts"], rules)
+        state_taxes[acquired] = _model(values, out, 1, "state.0")
+    assert state_taxes["2010-01-01"] > state_taxes["2015-01-01"] > 0

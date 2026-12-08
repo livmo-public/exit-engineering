@@ -123,6 +123,20 @@ def test_flat_capital_gain_deductions_in_cg_share(rules):
         assert "The estimate does not apply this deduction" in row["note"], code
 
 
+DATE_RULE_KEY = "cg_share_acquired_after"
+
+
+def test_cg_share_date_rule(rules):
+    """P-4c: only AZ has a date rule; it is an ISO date, and the note states it."""
+    dated = {code: row[DATE_RULE_KEY] for code, row in rules["states"].items() if DATE_RULE_KEY in row}
+    assert dated == {"AZ": "2011-12-31"}
+    assert DATE.fullmatch(dated["AZ"])
+    note = rules["states"]["AZ"]["note"]
+    assert "The estimate applies the 25%" in note
+    assert "does not check the acquisition date" not in note
+    assert "acquired on or before December 31, 2011" in note
+
+
 def test_arkansas_half_of_the_gain(rules):
     """P-4b: AR taxes 50% of the gain; the note keeps the $10,000,000 rule as text."""
     row = rules["states"]["AR"]

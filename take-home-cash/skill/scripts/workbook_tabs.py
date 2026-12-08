@@ -338,10 +338,12 @@ def _states_table(ws, rules: dict, row: int) -> tuple[dict, int]:
         r = row + 2 + offset
         data.append([code, values["name"]] + [values[key] for key in STATE_COLUMNS]
                     + [f'=IF(A{r}={state_cell},1,0)', values.get("tax_year"),
-                       values.get("source_url"), values.get("checked"), values.get("note")])
+                       values.get("source_url"), values.get("checked"), values.get("note"),
+                       _iso_date(values.get(tax.DATE_RULE_KEY))])
     data.append(["No match", "State not in the table (set an owner state rate)",
-                 0, 0, 0, 0, "income", 0, 0, 0, False, 1, None, None, None, None])
-    header = ["Code", "Name"] + list(STATE_COLUMNS) + ["Match", "Tax year", "Source", "Checked", "Note"]
+                 0, 0, 0, 0, "income", 0, 0, 0, False, 1, None, None, None, None, None])
+    header = (["Code", "Name"] + list(STATE_COLUMNS)
+              + ["Match", "Tax year", "Source", "Checked", "Note", "Gain share only if acquired after"])
     first = _write_table(ws, row, "States (the last row catches no match)", header, data)
     last = first + len(data) - 1
     for key in ("rate", "cg_share", "surtax_rate", "cg_only_rate", "corporate_rate"):
@@ -351,6 +353,8 @@ def _states_table(ws, rules: dict, row: int) -> tuple[dict, int]:
     at = {key: f"${STATE_LETTERS[key]}${first}:${STATE_LETTERS[key]}${last}" for key in STATE_COLUMNS}
     at["match"] = f"$L${first}:$L${last}"
     at["note"] = f"$P${first}:$P${last}"
+    _format_range(ws, "Q", first, last, DATE_FORMAT)
+    at["share_after"] = f"$Q${first}:$Q${last}"
     return at, last + 3
 
 
@@ -387,6 +391,17 @@ def _known_check(cell: str, allowed, key: str) -> str:
     return f'=IF(OR({known}),"","{lay.CHECK_TEXTS[key]}")'
 
 
+def _cg_share(a: dict, states: dict) -> str:
+    """tax.state_rules_for: cg_share is 1 for assets acquired on or before the date rule.
+
+    A blank date cell reads as 0, so the rule needs a date above 0.
+    """
+    after = f"INDEX({_r(states['share_after'])},{a['state_row']})"
+    share = f"INDEX({_r(states['cg_share'])},{a['state_row']})"
+    dated = f"AND({after}>0,{lay.facts_ref('acquired')}<={after})"
+    return f"=IF({a['state_set']},1,IF({dated},1,{share}))"
+
+
 def _long_term(leap: str) -> str:
     """deal.long_term: the close is after the first anniversary of the acquired date.
 
@@ -410,7 +425,8 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "filing_status": f"={f('filing_status')}", "state": f"={f('state')}",
         "state_row": f"=MATCH(1,{_r(states['match'])},0)",
         "rate": state_value("rate", f("overrides.state_rate")),
-        "cg_share": state_value("cg_share", "1"), "surtax_rate": state_value("surtax_rate", "0"),
+        "cg_share": _cg_share(a, states),
+        "surtax_rate": state_value("surtax_rate", "0"),
         "surtax_threshold": state_value("surtax_threshold", "0"),
         "surtax_base": state_value("surtax_base", '"income"'),
         "surtax_on_gain": f'={a["surtax_base"]}="capital_gains"',
@@ -519,7 +535,7 @@ def write_rules(ws, rules: dict, layout: lay.RulesLayout) -> None:
     formulas = _active_formulas(layout, fed, qsbs, states, rules["states"], leap)
     _write_active(ws, layout, formulas, fed)
     _widths(ws, {"A": 40, "B": 16, "C": 14, "D": 16, "E": 12, "F": 14, "G": 14, "H": 12,
-                 "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60})
+                 "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60, "Q": 16})
 
 
 # ---------------------------------------------------------------- Terms and Sources
