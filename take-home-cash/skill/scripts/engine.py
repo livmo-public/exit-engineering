@@ -52,6 +52,16 @@ FLAG_C_CORP_ASSET = (
 )
 FLAG_QSBS = "QSBS applied: part of the gain has no federal tax. Confirm that the stock qualifies."
 FLAG_OVERRIDE = "Owner rate override used: an owner rate replaces the estimate for that tax."
+TAX_LABEL = "Estimate. Confirm with a tax advisor."
+FLAG_OVERRIDE_NIIT = (
+    "Owner capital gain rate used: the tool adds no net investment income tax. "
+    "Include the 3.8% net investment income tax in your rate when it applies. " + TAX_LABEL
+)
+FLAG_STATE_QSBS = (
+    "Your state may tax the gain that the federal QSBS rule excludes. " + TAX_LABEL
+)
+# The state note flag is this prefix, the note of the state row, a space, and TAX_LABEL.
+FLAG_STATE_NOTE = "State note: "
 
 # The exit value is taxed as an all-cash stock sale with no adjustments and no costs.
 EXIT_ZERO_KEYS = (
@@ -101,6 +111,7 @@ class _Context:
     corp_rate: float
     qsbs_p: float
     gain_is_nii: bool
+    is_us: bool
 
 
 class _Carry(NamedTuple):
@@ -141,6 +152,7 @@ def _context(facts: dict, rules: dict) -> _Context:
         corp_rate=_corporate_rate(facts, rules) if c_corp and asset else 0.0,
         qsbs_p=tax.qsbs_percent(facts, rules)[0],
         gain_is_nii=c_corp or not facts["material_participation"],
+        is_us=deal.is_us(facts),
     )
 
 
@@ -288,8 +300,13 @@ def _flags(offer: dict, facts: dict, ctx: _Context) -> tuple:
         (ctx.c_corp_asset, FLAG_C_CORP_ASSET),
         (ctx.qsbs_p > 0, FLAG_QSBS),
         (any(value is not None for value in facts["overrides"].values()), FLAG_OVERRIDE),
+        (ctx.is_us and ctx.gain_is_nii and ctx.overrides["federal_cg_rate"] is not None,
+         FLAG_OVERRIDE_NIIT),
+        (ctx.qsbs_p > 0 and not ctx.state_rules["qsbs_conforms"], FLAG_STATE_QSBS),
     )
-    return tuple(text for active, text in checks if active)
+    note = ctx.state_rules.get("note") or ""
+    flags = tuple(text for active, text in checks if active)
+    return flags + ((f"{FLAG_STATE_NOTE}{note} {TAX_LABEL}",) if note else ())
 
 
 def evaluate(offer: dict, facts: dict, rules: dict, case: str = "likely") -> Result:

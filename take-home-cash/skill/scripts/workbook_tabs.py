@@ -13,6 +13,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 import deal
+import tax
 import workbook_layout as lay
 import workbook_model as wm
 
@@ -330,6 +331,7 @@ def _states_table(ws, rules: dict, row: int) -> dict:
         _format_range(ws, STATE_LETTERS[key], first, last, lay.MONEY)
     at = {key: f"${STATE_LETTERS[key]}${first}:${STATE_LETTERS[key]}${last}" for key in STATE_COLUMNS}
     at["match"] = f"$L${first}:$L${last}"
+    at["note"] = f"$P${first}:$P${last}"
     return at
 
 
@@ -374,6 +376,10 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "cg_only_rate": state_value("cg_only_rate", "0"),
         "cg_only_exemption": state_value("cg_only_exemption", "0"),
         "qsbs_conforms": state_value("qsbs_conforms", "FALSE"),
+        # A blank note cell reads as 0 through INDEX, so the formula tests it for "" first.
+        "state_note": (f'=IF({setting},"{tax.OVERRIDE_NOTE}",'
+                       f'IF(INDEX({_r(states["note"])},{a["state_row"]})="","",'
+                       f'INDEX({_r(states["note"])},{a["state_row"]})))'),
         "state_corporate_rate": f"=INDEX({_r(states['corporate_rate'])},{a['state_row']})",
         "federal_corporate_rate": f"={_r(fed['corporate'])}", "rate_28": f"={_r(fed['rate_28'])}",
         "niit_rate": f"={_r(fed['niit_rate'])}",
@@ -410,7 +416,8 @@ ACTIVE_LABELS = {
     "rate_28": "Rate on the 28% gain", "niit_rate": "NIIT rate", "niit_threshold": "NIIT threshold",
     "holding_years": "Years held at close", "window_row": "QSBS window row",
     "window_percent": "QSBS percent for the years held", "window_cap": "QSBS dollar cap",
-    "is_c_corp": "C corp", "is_us": "Owner pays tax in the US", "gain_is_nii": "Sale gain counts for NIIT",
+    "is_c_corp": "C corp", "is_us": "Owner pays tax in the US",
+    "state_note": "State note", "gain_is_nii": "Sale gain counts for NIIT",
     "fed_cg_set": "Federal capital gain override set", "state_set": "State override set",
     "ordinary_set": "Federal ordinary override set", "other": "Other income (0 or more)",
     "s_ord_other": "Ordinary tax on other income", "s_cg_other": "Capital gain tax on other income",
@@ -420,7 +427,7 @@ ACTIVE_LABELS = {
 ACTIVE_PERCENT = {"rate", "cg_share", "surtax_rate", "cg_only_rate", "state_corporate_rate",
                   "federal_corporate_rate", "rate_28", "niit_rate", "window_percent"}
 ACTIVE_TEXT = {"filing_status", "state", "state_row", "surtax_base", "surtax_on_gain",
-               "qsbs_conforms", "window_row", "is_c_corp", "is_us", "gain_is_nii", "fed_cg_set",
+               "qsbs_conforms", "window_row", "is_c_corp", "is_us", "state_note", "gain_is_nii", "fed_cg_set",
                "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check"}
 
 

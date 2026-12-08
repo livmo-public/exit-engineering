@@ -190,3 +190,20 @@ def test_offer_record_asks_if_the_business_is_saas():
     text = _text(CORE / "stage-4-price.md")
     record = text.split("### Offer record", 1)[1].split("\n## ", 1)[0]
     assert "business.is_saas" in record
+
+
+def test_override_question_names_niit():
+    """I4: the owner rate replaces the NIIT too, so the question asks the owner to include it."""
+    questions = json.loads(_text(SKILL / "data" / "questions.json"))
+    entry = next(q for q in questions if q["key"] == "overrides.federal_cg_rate")
+    text = entry["question"] + " " + entry["why"]
+    assert "3.8% net investment income tax" in text
+    assert "C corp stock sale" in text
+
+
+@pytest.mark.parametrize("name", ["stage-5-estimates.md", "stage-6-results.md"])
+def test_stages_5_and_6_show_the_flags(name):
+    """I3 and I4: the owner sees every flag, with the state notes and the QSBS state flag."""
+    text = _text(CORE / name)
+    assert "`flags`" in text and "word for word" in text
+    assert "state note" in text.lower() and "QSBS" in text

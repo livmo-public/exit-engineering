@@ -26,6 +26,11 @@ This stage shows the cash on closing day and the total cash in 3 cases. It also 
 4. The seller note pays in every case. If `note_after_bank` is true, show the flag about the bank loan.
 5. If the state has more than 1 offer, show the offers side by side.
 
+### Flags
+
+1. Show each text in `flags` of the likely result word for word. Then explain it in one plain sentence.
+2. The flags include the state note of the owner's state and the QSBS state flag. Show them with the cases.
+
 ### Term effects
 
 1. Run `engine.term_effects(offer, state["facts"], rules)` for the first offer.

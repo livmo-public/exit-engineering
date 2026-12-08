@@ -103,8 +103,8 @@
   },
   {
     "key": "overrides.federal_cg_rate",
-    "question": "Do you want to use your own federal capital gain rate? Leave this blank to use the tool rate.",
-    "why": "Your advisor may give you a rate that differs from the estimate.",
+    "question": "Do you want to use your own federal capital gain rate? Leave this blank to use the tool rate. If the 3.8% net investment income tax applies to you, include it in your rate.",
+    "why": "Your advisor may give you a rate that differs from the estimate. With your rate, the tool adds no net investment income tax. That tax can apply to a C corp stock sale, or when you do not work in the business.",
     "type": "rate_or_blank"
   },
   {

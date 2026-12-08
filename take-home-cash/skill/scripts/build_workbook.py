@@ -37,7 +37,8 @@ WATERFALL_LABELS = {
 CASE_LABELS = {"closing_cash": "Cash on closing day", "total_cash": "Total cash, years 0 to 5",
                "total_tax": "Total tax", "total_fees": "Total fees and deal costs"}
 FLAG_TEXTS = (engine.FLAG_NOTE_AFTER_BANK, engine.FLAG_C_TO_S, engine.FLAG_ROLLOVER,
-              engine.FLAG_C_CORP_ASSET, engine.FLAG_QSBS, engine.FLAG_OVERRIDE)
+              engine.FLAG_C_CORP_ASSET, engine.FLAG_QSBS, engine.FLAG_OVERRIDE,
+              engine.FLAG_OVERRIDE_NIIT, engine.FLAG_STATE_QSBS)
 KEEP_LABELS = {
     "company_profit": "Company profit before tax", "owner_profit": "Your share of the profit",
     "pass_federal": "Pass-through: federal ordinary tax", "pass_state": "Pass-through: state tax",
@@ -114,8 +115,16 @@ def _flag_formulas(offer_index: int, layout: lay.RulesLayout) -> list:
         _model(c, "c_corp_asset"),
         f"{_model(c, 'qsbs_p')}>0",
         f"OR({a['fed_cg_set']},{a['state_set']},{a['ordinary_set']})",
+        f"AND({a['is_us']},{a['gain_is_nii']},{a['fed_cg_set']})",
+        f"AND({_model(c, 'qsbs_p')}>0,NOT({a['qsbs_conforms']}))",
     )
-    return [f'=IF({cond},"{text}","")' for cond, text in zip(conditions, FLAG_TEXTS)]
+    if len(conditions) != len(FLAG_TEXTS) or len(FLAG_TEXTS) + 1 != lay.FLAG_COUNT:
+        raise ValueError("Each flag text needs one condition and one Cases cell.")
+    fixed = [f'=IF({cond},"{text}","")' for cond, text in zip(conditions, FLAG_TEXTS)]
+    note = a["state_note"]
+    # The note can be longer than 255 characters, so the formula reads it from its cell.
+    state_note = (f'=IF({note}<>"","{engine.FLAG_STATE_NOTE}"&{note}&" {engine.TAX_LABEL}","")')
+    return fixed + [state_note]
 
 
 def write_cases(ws, state: dict, layout: lay.RulesLayout) -> None:

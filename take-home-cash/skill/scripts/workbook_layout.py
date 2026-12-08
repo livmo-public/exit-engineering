@@ -155,7 +155,7 @@ ACTIVE_KEYS = (
     "surtax_threshold", "surtax_base", "surtax_on_gain", "surtax_floor", "cg_only_rate",
     "cg_only_exemption", "qsbs_conforms", "state_corporate_rate", "federal_corporate_rate",
     "rate_28", "niit_rate", "niit_threshold", "holding_years", "window_row", "window_percent",
-    "window_cap", "is_c_corp", "is_us", "gain_is_nii", "fed_cg_set", "state_set", "ordinary_set",
+    "window_cap", "is_c_corp", "is_us", "gain_is_nii", "state_note", "fed_cg_set", "state_set", "ordinary_set",
     "other", "s_ord_other", "s_cg_other", "state_check", "formation_check", "sale_type_check",
 )
 CHECK_KEYS = ("state_check", "formation_check", "sale_type_check")
@@ -232,7 +232,7 @@ WATERFALL_CASH_CELL = f"B{WATERFALL_ROWS['cash']}"
 CASE_LINES = ("closing_cash", "total_cash", "total_tax", "total_fees")
 CASE_COLUMNS = {"worst": "C", "likely": "D", "best": "E"}
 CASES_FIRST_ROW = 4
-FLAG_COUNT = 6
+FLAG_COUNT = 9
 CASES_BLOCK = len(CASE_LINES) + FLAG_COUNT + 1
 
 

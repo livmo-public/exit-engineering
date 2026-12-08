@@ -15,6 +15,7 @@ from deal import InputError
 NO_QSBS = (0.0, 0.0)
 STATE_RATE_KEYS = ("rate", "cg_share", "cg_only_rate", "surtax_rate")
 STATE_AMOUNT_KEYS = ("surtax_threshold", "cg_only_exemption")
+OVERRIDE_NOTE = "Owner state rate applies to the whole gain."
 
 
 def load_rules(path):
@@ -131,7 +132,7 @@ def state_rules_for(facts, rules):
             "cg_only_exemption": 0,
             "corporate_rate": real["corporate_rate"] if real is not None else 0,
             "qsbs_conforms": False,
-            "note": "Owner state rate applies to the whole gain.",
+            "note": OVERRIDE_NOTE,
         }
     if real is None:
         raise InputError(

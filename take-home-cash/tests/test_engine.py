@@ -392,3 +392,58 @@ def test_wisconsin_deduction_applies():
     facts = plain_facts(state="WI", basis=0)
     year = engine.evaluate(cash_offer(1000000), facts, rules).years[0]
     assert year["state"] == approx(0.0765 * 0.7 * 1000000)
+
+
+def _real_rules():
+    with open(REAL_RULES, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def test_state_note_flag():
+    """I3: the engine shows the state note as a flag when the note is not empty."""
+    rules = _real_rules()
+    facts = plain_facts(state="WI")
+    flags = engine.evaluate(cash_offer(1000000), facts, rules).flags
+    note = rules["states"]["WI"]["note"]
+    assert engine.FLAG_STATE_NOTE + note + " " + engine.TAX_LABEL in flags
+    facts = plain_facts(state="CA")
+    flags = engine.evaluate(cash_offer(1000000), facts, rules).flags
+    assert not any(flag.startswith(engine.FLAG_STATE_NOTE) for flag in flags)
+
+
+def _qsbs_owner(state):
+    facts = plain_facts(state=state, formation="c_corp", acquired="2015-01-01")
+    facts["qsbs"] = {"original_issuance": True, "gross_assets_ok": True, "qualified_business": True}
+    return facts
+
+
+@pytest.mark.parametrize("state, shown", [("NY", True), ("WA", True), ("NJ", False), ("TX", False)])
+def test_state_qsbs_flag(state, shown):
+    """I3: QSBS applies federally, and the state does not follow QSBS or is not confirmed."""
+    flags = engine.evaluate(cash_offer(1000000), _qsbs_owner(state), _real_rules()).flags
+    assert (engine.FLAG_STATE_QSBS in flags) is shown
+    assert "Your state may tax the gain that the federal QSBS rule excludes." in engine.FLAG_STATE_QSBS
+
+
+def test_no_state_qsbs_flag_without_qsbs():
+    facts = plain_facts(state="NY")
+    assert engine.FLAG_STATE_QSBS not in engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
+
+
+@pytest.mark.parametrize("formation, participates, shown", [
+    ("c_corp", True, True), ("s_corp", False, True), ("s_corp", True, False)])
+def test_override_niit_flag(formation, participates, shown):
+    """I4: with a federal capital gain override, the tool adds no NIIT, so a flag says so."""
+    facts = plain_facts(state="TX", formation=formation, material_participation=participates)
+    facts["overrides"]["federal_cg_rate"] = 0.2
+    result = engine.evaluate(cash_offer(1000000), facts, _real_rules())
+    assert result.years[0]["niit"] == 0
+    assert (engine.FLAG_OVERRIDE_NIIT in result.flags) is shown
+    assert "3.8%" in engine.FLAG_OVERRIDE_NIIT
+    facts["overrides"]["federal_cg_rate"] = None
+    assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
+
+
+def test_no_override_niit_flag_outside_the_us():
+    facts, offer = canada_c_corp()
+    assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(offer, facts, _real_rules()).flags

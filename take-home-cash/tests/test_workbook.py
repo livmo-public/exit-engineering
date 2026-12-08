@@ -320,3 +320,19 @@ def test_us_alias_written_as_us(rules, tmp_path):
     out = tmp_path / "alias.xlsx"
     build_workbook.build(state, rules, out)
     assert load_workbook(out)["Owner facts"][layout.FACT_CELLS["country"]].value == "US"
+
+
+def test_override_niit_flag_in_the_workbook(built, rules, tmp_path):
+    """I4: the Cases tab shows the NIIT flag when the owner sets a federal capital gain rate."""
+    state, path, _ = built("state_ca_qsbs")
+    book = load_workbook(path)
+    book["Owner facts"][layout.FACT_CELLS["overrides.federal_cg_rate"]] = 0.2
+    changed = tmp_path / "override.xlsx"
+    book.save(changed)
+    values = recalculate(changed)
+    facts = copy.deepcopy(state["facts"])
+    facts["overrides"]["federal_cg_rate"] = 0.2
+    want = engine.evaluate(state["offers"][0], facts, rules, "likely").flags
+    assert engine.FLAG_OVERRIDE_NIIT in want
+    shown = [cell_value(values, changed, "Cases", cell) for cell in layout.flag_cells(0)]
+    assert [text for text in shown if text] == list(want)
