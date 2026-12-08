@@ -37,7 +37,7 @@ This stage records the price and the payment parts of each offer. Without an off
 
 1. Make the offer dict with `estimates.starting_offer(price, structure)`. For an offer from a buyer, use its headline price.
 2. For an offer from a buyer, replace each of the 13 parts with the value from the offer. Set `name` to the offer name.
-3. The offer needs every key in `deal.OFFER_KEYS`. The other keys keep their start values until stage 5. Do not approve them.
+3. The offer needs every key in `deal.OFFER_KEYS`. Each key that is not a payment part keeps its unapproved start value until stage 5 approves it.
 4. Tell the owner that stage 5 replaces each start value with a number that the owner approves.
 5. Run `deal.check_offer(offer)`. If it raises `InputError`, show the message in plain words.
 6. If the price is not the sum of the parts, ask the owner which part to fix.

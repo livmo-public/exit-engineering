@@ -53,7 +53,10 @@ def test_stages():
 
 def test_fact_keys_match_questions():
     questions = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))
-    assert ["facts." + q["key"] for q in questions] == list(progress.FACT_APPROVAL_KEYS)
+    keys = ["facts." + q["key"] for q in questions]
+    assert sorted(keys) == sorted(progress.FACT_APPROVAL_KEYS)
+    assert len(keys) == len(set(keys))
+    assert keys[0] == "facts.country"
     tops = {key.split(".")[1] for key in progress.FACT_APPROVAL_KEYS}
     assert tops == set(deal.FACT_KEYS)
 
@@ -268,3 +271,34 @@ def test_flow_from_new_state(basis_known, ebitda, rules):
         assert result.closing_cash == pytest.approx(2300000)
     state = dict(state, results_shown=True)
     assert all(progress.gate_passed(state, stage, DATA) for stage in progress.STAGES)
+
+
+NON_US_OVERRIDES = {"federal_cg_rate": 0.2, "state_rate": 0.05, "ordinary_rate": 0.3}
+
+
+def _non_us(overrides):
+    state = _ready()
+    state = progress.approve(state, "facts.country", "Canada")
+    state = progress.approve(state, "facts.state", "NA")
+    for key, value in overrides.items():
+        state = progress.approve(state, f"facts.overrides.{key}", value)
+    return state
+
+
+def test_non_us_owner_passes_gate_2():
+    state = _non_us(NON_US_OVERRIDES)
+    assert progress.gate_passed(state, 2, DATA) is True
+    assert progress.gate_passed(state, 5, DATA) is True
+
+
+@pytest.mark.parametrize("missing", sorted(NON_US_OVERRIDES))
+def test_non_us_owner_needs_all_3_overrides(missing):
+    state = _non_us(dict(NON_US_OVERRIDES, **{missing: None}))
+    assert progress.gate_passed(state, 2, DATA) is False
+
+
+def test_us_owner_may_leave_overrides_blank():
+    state = _ready()
+    for key in NON_US_OVERRIDES:
+        state = progress.approve(state, f"facts.overrides.{key}", None)
+    assert progress.gate_passed(state, 2, DATA) is True

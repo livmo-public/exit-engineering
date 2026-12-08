@@ -21,19 +21,27 @@ This stage collects the owner facts that set the tax path. The owner approves ea
 - `percent`: a number from 0 to 1. Store 60% as 0.6.
 - `date`: a date in the form YYYY-MM-DD.
 - `boolean`: true or false.
-- `state_code`: a 2-letter code that is a key of `states` in `data/tax_rules.json`.
+- `country`: `US`, or the name of another country, such as Canada.
+- `state_code`: a 2-letter code that is a key of `states` in `data/tax_rules.json`. Outside the US, the value is `NA`.
 - `rate_or_blank`: a number from 0 to 1, or None when the owner wants the tool rate.
 
 ### Rules for each fact
 
 - `formation`: `c_corp` is a C corp. `s_corp` is an S corp. `partnership` is an LLC that files as a partnership. `sole` is a single-member LLC or a sole owner.
 - `sale_type`: the value is `stock` or `asset`. If the offer does not say, record the type that the owner expects. Stage 6 shows the effect of the other type.
-- `country`: the only value is `US`. The tool supports the US only.
-- If the owner pays tax outside the US, say that the tool supports the US only. Do not continue to stage 3.
+- `country`: `questions.json` asks it first. Store `US` for an owner who pays tax in the United States.
+- Outside the US, store the country name. Tell the owner that the skill does not estimate tax outside the US.
+- Outside the US, do not ask the `state` question. Record `state` as `NA` and approve it.
+- Outside the US, ask for all 3 override rates, one at a time:
+  - `overrides.federal_cg_rate`: the federal or national capital gain rate.
+  - `overrides.state_rate`: the state or provincial rate.
+  - `overrides.ordinary_rate`: the ordinary income rate.
+- Outside the US, do not accept a blank override. The engine needs all 3 rates.
 - `basis`: if the owner does not know the basis, leave `facts.basis` blank and do not approve it. Stage 5 estimates it from the balance sheet.
+- An unknown basis passes the stage 2 gate, and the stage 5 gate requires an approved basis.
 - `qsbs.*`: ask these 3 questions only when `formation` is `c_corp`.
 - For any other formation, do not ask them. Record each as false and approve it with `progress.approve(state, "facts.qsbs." + flag, False)`.
-- `overrides.*`: a blank answer keeps the tool rate. Approve the blank answer as None.
+- `overrides.*`: in the US, a blank answer keeps the tool rate. Approve the blank answer as None.
 - The owner may ask about a move to another state or a change of company type. Say that the skill gives no such advice.
 
 ### Gate check
@@ -72,3 +80,4 @@ Your answers stay in this chat and in the `progress.json` file.
 
 - [ ] Every owner fact has an approved answer.
 - [ ] The QSBS facts are false for a company that is not a C corp.
+- [ ] Outside the US, the owner gave all 3 override rates.

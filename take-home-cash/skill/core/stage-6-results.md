@@ -35,11 +35,12 @@ This stage shows the cash on closing day and the total cash in 3 cases. It also 
 
 ### Keep number
 
-1. Run `progress.keep_used(state)`. If it is false, say that the keep number needs a TTM EBITDA value. Skip to the gate.
-2. Run `engine.keep_number(state["business"], offer, state["facts"], rules)` for the first offer.
-3. Show `profit_after_tax` for years 1 to 5 and the `total`.
-4. If `exit_value_after_tax` has a value, show it on its own line, as the optional year-5 business value.
-5. Show the likely total cash of the first offer next to the keep number.
+1. The skill uses the keep number only when `business.ttm_ebitda` has a value, as `progress.keep_used(state)` shows.
+2. If it is false, say that the keep number needs a TTM EBITDA value. Skip to the gate.
+3. Run `engine.keep_number(state["business"], offer, state["facts"], rules)` for the first offer.
+4. Show `profit_after_tax` for years 1 to 5 and the `total`.
+5. If `exit_value_after_tax` has a value, show it on its own line, as the optional year-5 business value.
+6. Show the likely total cash of the first offer next to the keep number.
 
 ### Gate check
 

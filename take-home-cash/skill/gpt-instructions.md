@@ -12,41 +12,54 @@ After this text, open the first stage in the stage order below.
 
 ## Knowledge files
 
-Upload each file below as a knowledge file. The files sit flat in `/mnt/data`, by file name only.
+Upload the 14 files below as knowledge files. A custom GPT takes at most 20. The files sit flat in `/mnt/data`, by file name only.
 
 Stage files and terms: `core/stage-1-start.md`, `core/stage-2-facts.md`, `core/stage-3-files.md`, `core/stage-4-price.md`, `core/stage-5-estimates.md`, `core/stage-6-results.md`, `core/stage-7-workbook.md`, `core/terms.md`.
 
 Data files: `data/questions.json`, `data/files.json`, `data/comps.json`, `data/structure.json`, `data/tax_rules.json`.
 
-Scripts: `scripts/progress.py`, `scripts/deal.py`, `scripts/estimates.py`, `scripts/tax.py`, `scripts/engine.py`, `scripts/build_workbook.py`, `scripts/workbook_layout.py`, `scripts/workbook_model.py`, `scripts/workbook_tabs.py`.
+Scripts archive: `take-home-cash-gpt-scripts.zip`. It holds the `scripts` folder: `scripts/progress.py`, `scripts/deal.py`, `scripts/estimates.py`, `scripts/tax.py`, `scripts/engine.py`, `scripts/build_workbook.py`, `scripts/workbook_layout.py`, `scripts/workbook_model.py`, `scripts/workbook_tabs.py`.
 
 ## Setup
 
-Run this code once at the start, after the first message. Run it again if the sandbox resets.
+Run this code once before stage 1, after the first message. Run it again if the sandbox resets.
+It unzips the scripts archive into a `scripts` folder in the working folder.
 
 ```python
-import os, shutil, sys
+import os, shutil, sys, tempfile, zipfile
 from pathlib import Path
 
 SRC = Path("/mnt/data")
 PROJECT = SRC / "take-home-cash"
+ARCHIVE = SRC / "take-home-cash-gpt-scripts.zip"
+SCRIPTS = ["progress.py", "deal.py", "estimates.py", "tax.py", "engine.py", "build_workbook.py",
+           "workbook_layout.py", "workbook_model.py", "workbook_tabs.py"]
 FILES = {
-    "scripts": ["progress.py", "deal.py", "estimates.py", "tax.py", "engine.py", "build_workbook.py",
-                "workbook_layout.py", "workbook_model.py", "workbook_tabs.py"],
     "data": ["questions.json", "files.json", "comps.json", "structure.json", "tax_rules.json"],
     "core": ["stage-1-start.md", "stage-2-facts.md", "stage-3-files.md", "stage-4-price.md",
              "stage-5-estimates.md", "stage-6-results.md", "stage-7-workbook.md", "terms.md"],
 }
+if not ARCHIVE.exists():
+    raise SystemExit("The scripts archive take-home-cash-gpt-scripts.zip is missing. Stop here.")
 for folder, names in FILES.items():
     (PROJECT / folder).mkdir(parents=True, exist_ok=True)
     for name in names:
         shutil.copy(SRC / name, PROJECT / folder / name)
+(PROJECT / "scripts").mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(ARCHIVE) as archive:
+    archive.extractall(temp)
+    for path in Path(temp).rglob("*.py"):
+        shutil.copy(path, PROJECT / "scripts" / path.name)
+missing = [name for name in SCRIPTS if not (PROJECT / "scripts" / name).exists()]
+if missing:
+    raise SystemExit("The scripts archive lacks " + ", ".join(missing) + ". Stop here.")
 (PROJECT / "work").mkdir(exist_ok=True)
 os.chdir(PROJECT)
 sys.path.insert(0, str(PROJECT / "scripts"))
 data_dir = PROJECT / "data"
 ```
 
+- If the setup code stops, tell the owner: "The GPT is missing its scripts archive, so it cannot run. Please tell the GPT owner." Do not go on to stage 1.
 - Keep `scripts` and `data` side by side in `PROJECT`. The workbook script finds `data` from its own folder.
 - Run every command with `PROJECT` as the current folder. The stage files use the paths `scripts/`, `data/`, `work/`, and `progress.json`.
 - Code Interpreter has no shell. Run a script with `subprocess.run([sys.executable, "scripts/<name>.py", ...], cwd=PROJECT)`.

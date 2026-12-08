@@ -35,14 +35,24 @@ def _text(path):
     return path.read_text(encoding="utf-8")
 
 
-def _knowledge_files():
-    """Every file in core, data, and scripts, as folder/name. Cache folders do not count."""
+GPT_ARCHIVE = "take-home-cash-gpt-scripts.zip"
+GPT_FILE_LIMIT = 20
+
+
+def _gpt_knowledge_files():
+    """The core and data files plus the scripts archive: what the GPT uploads."""
     out = []
-    for folder in ("core", "data", "scripts"):
+    for folder in ("core", "data"):
         for path in sorted((SKILL / folder).iterdir()):
-            if path.is_file() and path.suffix in (".md", ".json", ".py"):
+            if path.is_file() and path.suffix in (".md", ".json"):
                 out.append(f"{folder}/{path.name}")
-    return out
+    return out + [GPT_ARCHIVE]
+
+
+def _gpt_listed_files():
+    """The backticked names in the Knowledge files section of gpt-instructions.md."""
+    section = _text(GPT_MD).split("## Knowledge files", 1)[1].split("\n## ", 1)[0]
+    return set(re.findall(r"`([\w./-]+\.(?:md|json|zip))`", section))
 
 
 def test_stage_files_exist():
@@ -86,12 +96,23 @@ def test_frontmatter():
 
 
 def test_gpt_lists_all_knowledge_files():
+    files = _gpt_knowledge_files()
+    assert len(files) == 14
+    assert _gpt_listed_files() == set(files)
     text = _text(GPT_MD)
-    files = _knowledge_files()
-    assert len(files) >= 20
-    for ref in files:
-        assert f"`{ref}`" in text, ref
+    for ref in files[:-1]:
         assert f'"{ref.split("/")[1]}"' in text, f"{ref} is missing from the setup code"
+
+
+def test_gpt_knowledge_file_count():
+    assert len(_gpt_listed_files()) <= GPT_FILE_LIMIT
+
+
+def test_gpt_setup_unzips_the_scripts():
+    text = _text(GPT_MD)
+    assert GPT_ARCHIVE in text.split("```python", 1)[1]
+    for path in sorted((SKILL / "scripts").glob("*.py")):
+        assert f"`scripts/{path.name}`" in text, path.name
 
 
 def test_gpt_turns_on_code_interpreter():

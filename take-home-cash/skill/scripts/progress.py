@@ -43,6 +43,7 @@ KEEP_KEYS = ("business.ttm_ebitda", "business.growth_rate")
 TEXT_START = "The owner saw the start text."
 TEXT_FACTS = "Every owner fact has an approved answer."
 TEXT_QSBS = "The QSBS facts are false for a company that is not a C corp."
+TEXT_NON_US = "Outside the US, the owner gave all 3 override rates."
 TEXT_FILES = "Every file has a status: uploaded, missing, or not applicable."
 TEXT_OFFER = "At least 1 offer is in the state."
 TEXT_OFFER_CHECK = "Every offer passes the offer check."
@@ -180,6 +181,13 @@ def _qsbs_ok(state: dict) -> bool:
     return all(_value(state, key) is False for key in QSBS_APPROVAL_KEYS)
 
 
+def _non_us_ok(state: dict) -> bool:
+    """Outside the US the engine has no tax rules, so all 3 override rates must be set."""
+    if _value(state, "facts.country") in (None, "US"):
+        return True
+    return all(_value(state, key) is not None for key in NULLABLE_FACT_KEYS)
+
+
 def _offer_checks(state: dict) -> bool:
     offers = _offers(state)
     if not offers:
@@ -221,7 +229,11 @@ def _stage1(state: dict, data_dir: Path) -> list[tuple[str, bool]]:
 
 
 def _stage2(state: dict, data_dir: Path) -> list[tuple[str, bool]]:
-    return [(TEXT_FACTS, _facts_done(state)), (TEXT_QSBS, _qsbs_ok(state))]
+    return [
+        (TEXT_FACTS, _facts_done(state)),
+        (TEXT_QSBS, _qsbs_ok(state)),
+        (TEXT_NON_US, _non_us_ok(state)),
+    ]
 
 
 def _stage3(state: dict, data_dir: Path) -> list[tuple[str, bool]]:

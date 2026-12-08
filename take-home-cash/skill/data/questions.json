@@ -1,5 +1,11 @@
 [
   {
+    "key": "country",
+    "question": "In which country do you pay tax?",
+    "why": "The tool estimates the tax for the United States only. Outside the United States, you give your own tax rates.",
+    "type": "country"
+  },
+  {
     "key": "formation",
     "question": "How is your company taxed?",
     "why": "The tax rules differ for each company type.",
@@ -17,14 +23,6 @@
     "values": [
       "stock",
       "asset"
-    ]
-  },
-  {
-    "key": "country",
-    "question": "In which country do you pay tax?",
-    "why": "This tool supports the United States only.",
-    "values": [
-      "US"
     ]
   },
   {

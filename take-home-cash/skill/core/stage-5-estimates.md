@@ -32,7 +32,7 @@ This stage estimates each number that the engine reads. The owner approves each 
 13. The engine limits the ordinary part to the gain. For any other sale, `ordinary_part` is 0.
 14. Corporate asset basis: for a C corp asset sale, ask the owner for `corp_asset_basis`. No script estimates it. For any other sale, it is 0.
 15. Likely shares: ask the owner for `holdback_likely_pct` and `earnout_likely_pct`, from 0 to 1. These set the likely case.
-16. Basis: if `facts.basis` is blank, use `estimates.basis_estimate(bs, latest, formation)`.
+16. Basis: if `facts.basis` is blank, use `estimates.basis_estimate(bs, latest, formation)`. The stage 5 gate requires an approved basis.
 17. The basis estimate is paid-in capital for a C corp. For every other formation, it is the total equity. Approve it as `facts.basis`.
 18. Keep number inputs: `ttm_ebitda` is the `ebitda` value of `estimates.ttm(pl)`: revenue less `cogs` and `opex`.
 19. Ask the owner for `growth_rate`, a yearly rate such as 0.05. No script estimates it.
