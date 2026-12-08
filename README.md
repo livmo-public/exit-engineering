@@ -58,7 +58,7 @@ The [LIVMO SaaS Valuation Calculator](https://saasvaluation.livmo.com) estimates
 
 ### How much of my sale price do I take home?
 
-Usually less than the headline price. Part of the price arrives later, as a holdback, an earnout, or a seller note. Working capital below the peg, deferred revenue, fees, and tax reduce the cash. The [Take-Home Cash](take-home-cash/) skill estimates your cash on closing day and your total cash in a worst, likely, and best case.
+Your cash is usually less than the headline price. Part of the price arrives later, as a holdback, an earnout, or a seller note. Working capital below the peg, deferred revenue, fees, and tax reduce the cash. The [Take-Home Cash](take-home-cash/) skill estimates your cash on closing day and your total cash in a worst, likely, and best case.
 
 ## Who LIVMO is
 

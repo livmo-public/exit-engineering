@@ -82,6 +82,14 @@ The net investment income tax. It is a federal tax of 3.8% on investment income 
 
 Qualified small business stock. A C corp owner who meets the IRS tests can remove part or all of the gain from federal tax.
 
+### TTM
+
+Trailing twelve months: the last 12 months of results, such as revenue or profit.
+
+### EBITDA
+
+Earnings before interest, taxes, depreciation, and amortization. It is a common measure of the profit of a business.
+
 ### Asset sale
 
 The buyer buys the assets of the company. The tax follows the type of each asset.

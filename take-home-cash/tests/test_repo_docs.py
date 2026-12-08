@@ -196,3 +196,27 @@ def test_license_scope_names_take_home_cash():
                  "take-home-cash/tools/LICENSE"):
         assert name in flat, name
     assert "licensed under the MIT License" in flat
+
+
+def test_readme_claude_code_install_names_openpyxl():
+    """M10: Claude Code runs the scripts on the owner's computer, so it needs openpyxl."""
+    install = _section("Install")
+    claude_code = install.split("### Claude Code", 1)[1].split("\n### ", 1)[0]
+    assert "pip install openpyxl" in claude_code
+
+
+def test_readme_chatgpt_uploads_the_zip_once():
+    install = _section("Install")
+    chatgpt = install.split("### ChatGPT custom GPT", 1)[1].split("| Knowledge file", 1)[0]
+    steps = [line for line in chatgpt.splitlines() if re.match(r"\d+\. ", line)]
+    uploads = [step for step in steps if "Upload" in step or "upload" in step]
+    assert len(uploads) == 1, uploads
+    assert "take-home-cash-gpt-scripts.zip" in uploads[0] and "Do not unzip it" in uploads[0]
+
+
+def test_root_faq_first_sentence_has_a_verb():
+    text = _text(ROOT_README)
+    answer = text.split(FAQ_HEADING, 1)[1].split("\n###", 1)[0].strip()
+    first = _sentences(answer)[0]
+    assert first != "Usually less than the headline price."
+    assert re.search(r"\b(is|are)\b", first), first

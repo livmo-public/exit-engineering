@@ -52,16 +52,16 @@ The skill instructions tell the model to show this text first, word for word.
 
 1. Download `dist/take-home-cash-skill.zip` from the repository and unzip it. The archive holds one folder named `take-home-cash`.
 2. Copy that folder into `~/.claude/skills/`. The result is `~/.claude/skills/take-home-cash/SKILL.md`.
-3. Start Claude Code and write: "How much cash do I take home from this offer?" The skill instructions tell the model to show the start text first.
+3. Install the `openpyxl` package with `pip install openpyxl`. The scripts need it to build the workbook.
+4. Start Claude Code and write: "How much cash do I take home from this offer?" The skill instructions tell the model to show the start text first.
 
 ### ChatGPT custom GPT
 
 1. In ChatGPT, create a new GPT.
 2. Open `skill/gpt-instructions.md` in the repository. Paste its full text into the Instructions field.
-3. Upload the 14 knowledge files in the table below. A custom GPT takes at most 20 files.
-4. Upload `take-home-cash-gpt-scripts.zip` as it is. Do not unzip it. The setup code in the instructions unzips it.
-5. Turn on Code Interpreter. The GPT needs it to run the scripts and to build the Excel workbook.
-6. Save the GPT, start a chat, and write: "How much cash do I take home from this offer?" The GPT instructions tell the model to show the start text first.
+3. Upload the 14 knowledge files in the table below. A custom GPT takes at most 20 files. The table includes `take-home-cash-gpt-scripts.zip`. Do not unzip it. The setup code in the instructions unzips it.
+4. Turn on Code Interpreter. The GPT needs it to run the scripts and to build the Excel workbook.
+5. Save the GPT, start a chat, and write: "How much cash do I take home from this offer?" The GPT instructions tell the model to show the start text first.
 
 | Knowledge file | Where it comes from |
 |---|---|

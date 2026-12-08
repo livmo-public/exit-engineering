@@ -25,7 +25,7 @@ TERMS = (
     "headline price", "cash at close", "holdback", "escrow", "seller note", "earnout",
     "rollover equity", "retention pay", "working capital", "peg", "deferred revenue",
     "cash free debt free", "basis", "capital gain", "ordinary income", "NIIT", "QSBS",
-    "asset sale", "stock sale",
+    "asset sale", "stock sale", "TTM", "EBITDA",
 )
 MAX_WORDS = 25
 GPT_LIMIT = 8000
