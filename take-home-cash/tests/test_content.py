@@ -1,0 +1,154 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skill"
+CORE = SKILL / "core"
+SKILL_MD = SKILL / "SKILL.md"
+GPT_MD = SKILL / "gpt-instructions.md"
+SITE = "saasvaluation.livmo.com"
+TAX_LABEL = "Estimate. Confirm with a tax advisor."
+START_TEXT = (
+    "This skill was designed by LIVMO. LIVMO is not responsible for its output. "
+    "You supply the offer and the files and approve every number, and the results are yours. "
+    "The skill estimates your take-home cash from an offer. "
+    "It gives no tax, legal, or accounting advice."
+)
+STAGE_FILES = (
+    "stage-1-start.md", "stage-2-facts.md", "stage-3-files.md", "stage-4-price.md",
+    "stage-5-estimates.md", "stage-6-results.md", "stage-7-workbook.md",
+)
+TERMS = (
+    "headline price", "cash at close", "holdback", "escrow", "seller note", "earnout",
+    "rollover equity", "retention pay", "working capital", "peg", "deferred revenue",
+    "cash free debt free", "basis", "capital gain", "ordinary income", "NIIT", "QSBS",
+    "asset sale", "stock sale",
+)
+MAX_WORDS = 25
+GPT_LIMIT = 8000
+
+
+def _text(path):
+    return path.read_text(encoding="utf-8")
+
+
+def _knowledge_files():
+    """Every file in core, data, and scripts, as folder/name. Cache folders do not count."""
+    out = []
+    for folder in ("core", "data", "scripts"):
+        for path in sorted((SKILL / folder).iterdir()):
+            if path.is_file() and path.suffix in (".md", ".json", ".py"):
+                out.append(f"{folder}/{path.name}")
+    return out
+
+
+def test_stage_files_exist():
+    for name in STAGE_FILES + ("terms.md",):
+        assert (CORE / name).is_file(), name
+
+
+@pytest.mark.parametrize("path", [SKILL_MD, GPT_MD], ids=["SKILL", "gpt"])
+def test_start_text_word_for_word(path):
+    assert START_TEXT in _text(path)
+
+
+@pytest.mark.parametrize("path", [SKILL_MD, GPT_MD] + [CORE / n for n in STAGE_FILES],
+                         ids=lambda p: p.name)
+def test_every_referenced_file_exists(path):
+    refs = set(re.findall(r"\b((?:core|data|scripts)/[\w.-]+\.(?:md|json|py))\b", _text(path)))
+    assert refs, path.name
+    for ref in refs:
+        assert (SKILL / ref).is_file(), (path.name, ref)
+
+
+def test_no_em_dash():
+    for path in ROOT.rglob("*"):
+        if path.is_file() and path.suffix in (".md", ".json"):
+            assert "—" not in _text(path), str(path)
+
+
+def test_tax_label_in_stage_5():
+    assert TAX_LABEL in _text(CORE / "stage-5-estimates.md")
+
+
+def test_frontmatter():
+    text = _text(SKILL_MD)
+    match = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
+    assert match, "SKILL.md must start with name and description frontmatter"
+    assert match.group(1) == "take-home-cash"
+    description = match.group(2).lower()
+    for word in ("offers", "letters of intent", "earnouts", "holdbacks", "working capital",
+                 "qsbs", "take-home cash"):
+        assert word in description, word
+
+
+def test_gpt_lists_all_knowledge_files():
+    text = _text(GPT_MD)
+    files = _knowledge_files()
+    assert len(files) >= 20
+    for ref in files:
+        assert f"`{ref}`" in text, ref
+        assert f'"{ref.split("/")[1]}"' in text, f"{ref} is missing from the setup code"
+
+
+def test_gpt_turns_on_code_interpreter():
+    assert "Code Interpreter" in _text(GPT_MD)
+
+
+def test_gpt_instructions_length():
+    assert len(_text(GPT_MD)) < GPT_LIMIT
+
+
+def test_site_mentions():
+    counts = {path.name: _text(path).count(SITE)
+              for path in [SKILL_MD, GPT_MD] + sorted(CORE.glob("*.md"))}
+    assert counts.pop("stage-4-price.md") == 1
+    assert counts.pop("stage-7-workbook.md") == 1
+    assert all(count == 0 for count in counts.values()), counts
+
+
+def test_stage_4_says_the_structure_label():
+    structure = json.loads(_text(SKILL / "data" / "structure.json"))
+    assert structure["label"] in _text(CORE / "stage-4-price.md")
+
+
+def test_terms_defined():
+    text = _text(CORE / "terms.md")
+    headings = {line[4:].strip().lower() for line in text.splitlines() if line.startswith("### ")}
+    for term in TERMS:
+        assert term.lower() in headings, term
+
+
+def _prose_units(text):
+    """Lines of prose: no front matter, code blocks, tables, headings, or the start text."""
+    text = text.replace(START_TEXT, "")
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("|", "#")):
+            continue
+        yield re.sub(r"^(?:[-*>]|\d+\.)\s+", "", line)
+
+
+def _sentences(text):
+    for unit in _prose_units(text):
+        unit = re.sub(r"`[^`]*`", "CODE", unit)
+        for sentence in re.split(r"(?<=[.!?])\s+", unit):
+            if sentence.strip():
+                yield sentence
+
+
+@pytest.mark.parametrize("path", [SKILL_MD] + sorted(CORE.glob("*.md")), ids=lambda p: p.name)
+def test_sentence_length(path):
+    long = [s for s in _sentences(_text(path)) if len(s.split()) > MAX_WORDS]
+    assert not long, long
+
+
+def test_sentence_check_finds_a_long_sentence():
+    long = "word " * 26
+    assert [s for s in _sentences(long.strip() + ".") if len(s.split()) > MAX_WORDS]
+    assert not [s for s in _sentences("```\n" + long + "\n```") if len(s.split()) > MAX_WORDS]

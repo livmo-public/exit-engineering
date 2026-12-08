@@ -1,0 +1,199 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+import deal
+import progress
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "skill" / "data"
+FIXTURES = Path(__file__).parent / "fixtures"
+GATED = (1, 2, 3, 4, 5, 6)
+
+
+def _sample():
+    with open(FIXTURES / "sample_state.json", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _read(state, key):
+    node = state
+    for part in key.split("."):
+        node = node[int(part)] if isinstance(node, list) else node[part]
+    return node
+
+
+def _approve_all(state):
+    for key in progress.approval_keys(state):
+        state = progress.approve(state, key, _read(state, key))
+    return state
+
+
+def _ready():
+    """The sample state with every gate key set."""
+    state = _approve_all(_sample())
+    state = dict(state, start_shown=True, results_shown=True)
+    for file_id in ("F1", "F2", "F3", "F4", "F5", "F6"):
+        state = progress.set_file(state, file_id, "uploaded")
+    return state
+
+
+def _unapprove(state, key):
+    approvals = {k: v for k, v in state["approvals"].items() if k != key}
+    return dict(state, approvals=approvals)
+
+
+def test_stages():
+    assert progress.STAGES == (1, 2, 3, 4, 5, 6, 7)
+
+
+def test_fact_keys_match_questions():
+    questions = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))
+    assert ["facts." + q["key"] for q in questions] == list(progress.FACT_APPROVAL_KEYS)
+    tops = {key.split(".")[1] for key in progress.FACT_APPROVAL_KEYS}
+    assert tops == set(deal.FACT_KEYS)
+
+
+@pytest.mark.parametrize("stage", GATED)
+def test_gate_false_on_empty_state(stage):
+    assert progress.gate_passed(progress.new_state(), stage, DATA) is False
+    assert progress.gate_passed({}, stage, DATA) is False
+
+
+@pytest.mark.parametrize("stage", GATED)
+def test_gate_true_on_sample_state(stage):
+    assert progress.gate_passed(_ready(), stage, DATA) is True
+
+
+def test_gate_7_has_no_items():
+    assert progress.gate_checklist(progress.new_state(), 7, DATA) == []
+    assert progress.gate_passed(progress.new_state(), 7, DATA) is True
+
+
+def test_unknown_stage():
+    with pytest.raises(ValueError):
+        progress.gate_checklist(_ready(), 8, DATA)
+
+
+def test_checklist_items_are_text_and_bool():
+    for stage in progress.STAGES:
+        for text, passed in progress.gate_checklist(_ready(), stage, DATA):
+            assert isinstance(text, str) and text
+            assert isinstance(passed, bool)
+
+
+def test_approve_returns_new_dict():
+    state = _sample()
+    before = copy.deepcopy(state)
+    new = progress.approve(state, "offers.0.price", 5000000)
+    assert new is not state
+    assert state == before
+    assert new["approvals"]["offers.0.price"] == "approved"
+    assert new["offers"][0]["price"] == 5000000
+
+
+def test_approve_sets_nested_values_without_mutation():
+    state = _sample()
+    before = copy.deepcopy(state)
+    new = progress.approve(state, "facts.qsbs.original_issuance", True)
+    new = progress.approve(new, "offers.0.legal", 1)
+    new = progress.approve(new, "business.growth_rate", 0.1)
+    assert state == before
+    assert new["facts"]["qsbs"]["original_issuance"] is True
+    assert new["offers"][0]["legal"] == 1
+    assert new["business"]["growth_rate"] == 0.1
+
+
+def test_approve_accepts_none_for_an_override():
+    new = progress.approve(_sample(), "facts.overrides.federal_cg_rate", None)
+    assert new["facts"]["overrides"]["federal_cg_rate"] is None
+    assert new["approvals"]["facts.overrides.federal_cg_rate"] == "approved"
+
+
+@pytest.mark.parametrize("key", ["facts.nothing", "offers.3.price", "offers.0.nothing",
+                                 "business.nothing", "other.price", "facts.qsbs.nothing"])
+def test_approve_rejects_unknown_keys(key):
+    with pytest.raises(ValueError):
+        progress.approve(_sample(), key, 1)
+
+
+def test_set_file_rejects_unknown_status():
+    with pytest.raises(ValueError):
+        progress.set_file(progress.new_state(), "F1", "partial")
+    with pytest.raises(ValueError):
+        progress.set_file(progress.new_state(), "F9", "uploaded")
+
+
+def test_add_offer_returns_new_dict():
+    state = progress.new_state()
+    new = progress.add_offer(state, {"name": "Offer 1"})
+    assert state["offers"] == []
+    assert new["offers"] == [{"name": "Offer 1"}]
+
+
+@pytest.mark.parametrize("key,stage", [
+    ("facts.state", 2),
+    ("offers.0.cash_at_close", 4),
+    ("offers.0.wc_peg", 5),
+    ("facts.filing_status", 5),
+    ("business.ttm_ebitda", 5),
+])
+def test_one_missing_approval_fails_the_gate(key, stage):
+    assert progress.gate_passed(_unapprove(_ready(), key), stage, DATA) is False
+
+
+def test_stage_4_parts_only():
+    state = _ready()
+    state = _unapprove(state, "offers.0.wc_peg")
+    assert progress.gate_passed(state, 4, DATA) is True
+
+
+def test_unknown_basis_waits_for_stage_5():
+    state = _ready()
+    state = dict(state, facts=dict(state["facts"], basis=None))
+    state = _unapprove(state, "facts.basis")
+    assert progress.gate_passed(state, 2, DATA) is True
+    assert progress.gate_passed(state, 5, DATA) is False
+
+
+def test_non_c_corp_qsbs_must_be_false():
+    state = progress.approve(_ready(), "facts.qsbs.original_issuance", True)
+    assert progress.gate_passed(state, 2, DATA) is False
+
+
+def test_c_corp_needs_qsbs_approvals():
+    state = progress.approve(_ready(), "facts.formation", "c_corp")
+    assert progress.gate_passed(state, 2, DATA) is True
+    state = _unapprove(state, "facts.qsbs.gross_assets_ok")
+    assert progress.gate_passed(state, 2, DATA) is False
+
+
+def test_keep_number_not_used_without_ebitda():
+    state = _ready()
+    state = dict(state, business=dict(state["business"], ttm_ebitda=None))
+    state = _unapprove(_unapprove(state, "business.ttm_ebitda"), "business.growth_rate")
+    assert progress.keep_used(state) is False
+    assert progress.gate_passed(state, 5, DATA) is True
+
+
+def test_stage_3_needs_every_file():
+    state = _ready()
+    files = {k: v for k, v in state["files"].items() if k != "F4"}
+    assert progress.gate_passed(dict(state, files=files), 3, DATA) is False
+    state = progress.set_file(state, "F4", "not_applicable")
+    assert progress.gate_passed(state, 3, DATA) is True
+
+
+def test_stage_4_rejects_a_bad_offer():
+    state = _ready()
+    offer = dict(state["offers"][0], price=6000000)
+    assert progress.gate_passed(dict(state, offers=[offer]), 4, DATA) is False
+    assert progress.gate_passed(dict(state, offers=["bad"]), 4, DATA) is False
+
+
+def test_pending_lists_open_keys():
+    state = _unapprove(_ready(), "offers.0.legal")
+    assert progress.pending(state) == ["offers.0.legal"]
+    assert progress.pending(_ready()) == []
