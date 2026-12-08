@@ -232,3 +232,17 @@ def test_sample_bracket_assumption(rules):
     mfj_cg = rules["federal"]["capital_gain"]["mfj"]
     assert mfj_cg[-1][1] == 0.20
     assert mfj_cg[-1][0] < 800000
+
+
+def test_files_json_keys():
+    """M11: every key a file gives is an engine key, and the depreciation file gives ordinary_part."""
+    import deal
+    import progress
+    files = json.loads((DATA / "files.json").read_text(encoding="utf-8"))
+    known = set(deal.OFFER_KEYS) | set(progress.BUSINESS_KEYS)
+    gives = {entry["id"]: entry["gives"] for entry in files}
+    assert list(gives) == list(progress.FILE_IDS)
+    for file_id, keys in gives.items():
+        assert set(keys) <= known, (file_id, set(keys) - known)
+        assert len(keys) == len(set(keys)), file_id
+    assert "ordinary_part" in gives["F2"] and "ordinary_part" not in gives["F1"]

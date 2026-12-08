@@ -17,19 +17,19 @@
       "retention_amount",
       "wc_peg",
       "debt_payoff",
-      "cash_kept",
-      "ordinary_part"
+      "cash_kept"
     ],
     "format": "PDF or free text"
   },
   {
     "id": "F2",
     "name": "Monthly balance sheets for the last 12 months",
-    "why": "The balance sheets show working capital and debt at close.",
+    "why": "The balance sheets show working capital, debt, and depreciation at close.",
     "gives": [
       "wc_actual",
       "debt_payoff",
-      "cash_kept"
+      "cash_kept",
+      "ordinary_part"
     ],
     "format": "bs.csv in the canonical balance sheet columns"
   },
