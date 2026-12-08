@@ -357,3 +357,15 @@ def test_no_qsbs_outside_the_us():
     assert engine.FLAG_QSBS not in result.flags
     ids = {effect.id for effect in engine.term_effects(offer, facts, rules)}
     assert "qsbs_met" not in ids
+
+
+def test_seven_month_hold(simple_rules):
+    """I1: a 7-month hold needs an owner capital gain rate from a tax advisor."""
+    facts, offer, _ = load_sample()
+    facts["state"] = "AA"
+    facts["acquired"], facts["close_date"] = "2026-08-31", "2027-03-31"
+    with pytest.raises(InputError, match="tax advisor"):
+        engine.evaluate(offer, facts, simple_rules)
+    facts["overrides"]["federal_cg_rate"] = 0.37
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert result.years[0]["fed_cg"] == approx(0.37 * result.years[0]["cg"])

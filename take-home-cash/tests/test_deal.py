@@ -228,3 +228,24 @@ def test_us_alias_takes_the_us_path(simple_rules):
     facts["state"] = "ZZ"
     with pytest.raises(InputError, match="state"):
         deal.check_facts(facts, simple_rules)
+
+
+@pytest.mark.parametrize("acquired", ["2026-08-31", "2026-03-31", "2024-03-31"])
+def test_short_hold_needs_a_capital_gain_rate(simple_rules, acquired):
+    """I1: the tool estimates long-term gain only (held more than 1 year at closing)."""
+    facts = good_facts()
+    facts["acquired"], facts["close_date"] = acquired, "2027-03-31"
+    if acquired == "2024-03-31":
+        deal.check_facts(facts, simple_rules)
+        return
+    with pytest.raises(InputError, match="long-term gain only"):
+        deal.check_facts(facts, simple_rules)
+    facts["overrides"]["federal_cg_rate"] = 0.37
+    deal.check_facts(facts, simple_rules)
+
+
+def test_long_term_needs_more_than_1_year():
+    assert deal.long_term({"acquired": "2026-03-31", "close_date": "2027-03-31"}) is False
+    assert deal.long_term({"acquired": "2026-03-31", "close_date": "2027-04-01"}) is True
+    assert deal.long_term({"acquired": "2024-02-29", "close_date": "2025-02-28"}) is False
+    assert deal.long_term({"acquired": "2024-02-29", "close_date": "2025-03-01"}) is True

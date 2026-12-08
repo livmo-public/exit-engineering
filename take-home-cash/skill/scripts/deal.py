@@ -154,6 +154,13 @@ def check_facts(facts, rules):
         if overrides[key] is not None:
             _need_number(overrides, key, f"overrides.{key}", low=0.0, high=1.0)
 
+    if not long_term(facts) and overrides["federal_cg_rate"] is None:
+        raise InputError(
+            "The tool estimates long-term gain only. You held the shares for 1 year or less "
+            "at closing. Ask a tax advisor for a capital gain rate, and set "
+            "overrides.federal_cg_rate."
+        )
+
     if not is_us(facts):
         missing = [key for key in OVERRIDE_KEYS if overrides[key] is None]
         if missing:
@@ -233,6 +240,21 @@ def holding_years(facts):
     acquired = _parse_date(facts["acquired"], "acquired")
     closed = _parse_date(facts["close_date"], "close_date")
     return (closed - acquired).days / 365.25
+
+
+def long_term(facts):
+    """True when the owner held the shares more than 1 year at closing.
+
+    The IRS rule: the holding period starts the day after the purchase, so the gain is
+    long-term when the sale date is after the first anniversary of the purchase date.
+    """
+    acquired = _parse_date(facts["acquired"], "acquired")
+    closed = _parse_date(facts["close_date"], "close_date")
+    if acquired.month == 2 and acquired.day == 29:
+        anniversary = date(acquired.year + 1, 2, 28)
+    else:
+        anniversary = acquired.replace(year=acquired.year + 1)
+    return closed > anniversary
 
 
 def load_state(path):
