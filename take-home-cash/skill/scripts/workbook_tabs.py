@@ -444,7 +444,8 @@ ACTIVE_LABELS = {
 ACTIVE_PERCENT = {"rate", "cg_share", "surtax_rate", "cg_only_rate", "state_corporate_rate",
                   "federal_corporate_rate", "rate_28", "niit_rate", "window_percent"}
 ACTIVE_TEXT = {"filing_status", "state", "state_row", "surtax_base", "surtax_on_gain",
-               "qsbs_conforms", "window_row", "is_c_corp", "is_us", "state_note", "gain_is_nii", "fed_cg_set",
+               "qsbs_conforms", "window_row", "is_c_corp", "is_us", "state_note", "gain_is_nii",
+               "fed_cg_set",
                "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check"}
 
 
