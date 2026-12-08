@@ -447,3 +447,12 @@ def test_override_niit_flag(formation, participates, shown):
 def test_no_override_niit_flag_outside_the_us():
     facts, offer = canada_c_corp()
     assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(offer, facts, _real_rules()).flags
+
+
+def test_sample_asset_sale_term_is_not_zero():
+    """I2: the sample carries an ordinary part, so the asset-sale term shows its cost."""
+    facts, offer, _ = load_sample()
+    assert offer["ordinary_part"] == 40000
+    effects = {effect.id: effect for effect in engine.term_effects(offer, facts, _real_rules())}
+    assert effects["stock_to_asset"].closing_delta < 0
+    assert effects["stock_to_asset"].total_delta < 0

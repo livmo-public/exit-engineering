@@ -45,7 +45,7 @@ OFFER = {
     "note_after_bank": False, "rollover_value": 0, "retention_amount": 0, "retention_years": 0,
     "wc_peg": 600000, "wc_actual": 500000, "dr_balance": 200000, "dr_treatment": "debt",
     "debt_payoff": 0, "cash_kept": 0, "fee_rate": 0.05, "fee_base": "received", "legal": 90000,
-    "accounting": 35000, "other_costs": 0, "ordinary_part": 0, "corp_asset_basis": 0,
+    "accounting": 35000, "other_costs": 0, "ordinary_part": 40000, "corp_asset_basis": 0,
 }
 BUSINESS = {"is_saas": True, "ttm_revenue": TTM_REVENUE, "ttm_ebitda": TTM_EBITDA,
             "growth_rate": 0.05, "include_exit_value": True}

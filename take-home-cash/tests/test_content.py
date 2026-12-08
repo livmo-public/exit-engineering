@@ -207,3 +207,11 @@ def test_stages_5_and_6_show_the_flags(name):
     text = _text(CORE / name)
     assert "`flags`" in text and "word for word" in text
     assert "state note" in text.lower() and "QSBS" in text
+
+
+def test_stage_5_asks_the_asset_sale_inputs_for_every_sale():
+    """I2: the asset-sale term needs both inputs, so stage 5 asks them for every sale type."""
+    text = _text(CORE / "stage-5-estimates.md")
+    order = text.split("### Estimate order", 1)[1].split("\n### ", 1)[0]
+    assert "`ordinary_part` is 0" not in order and "For any other sale, it is 0" not in order
+    assert order.count("every sale type") >= 2

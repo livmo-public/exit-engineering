@@ -28,18 +28,20 @@ This stage estimates each number that the engine reads. The owner approves each 
 9. Cash kept: `cash_kept` is the cash that the owner keeps under a cash free debt free rule. Start from the `cash` line.
 10. Fees: `fee_rate`, `fee_base`, `legal`, `accounting`, and `other_costs` come from F6 or from the owner. The tool has no fee default.
 11. `fee_base` is `headline`, `cash_at_close`, or `received`. The value `received` charges the fee on each payment when it arrives.
-12. Ordinary part: for an asset sale by an S corp, a partnership, or a sole owner, start from `accumulated_depreciation`.
-13. The engine limits the ordinary part to the gain. For any other sale, `ordinary_part` is 0.
-14. Corporate asset basis: for a C corp asset sale, ask the owner for `corp_asset_basis`. No script estimates it. For any other sale, it is 0.
-15. Likely shares: ask the owner for `holdback_likely_pct` and `earnout_likely_pct`, from 0 to 1. These set the likely case.
-16. Basis: if `facts.basis` is blank, use `estimates.basis_estimate(bs, latest, formation)`. The stage 5 gate requires an approved basis.
-17. The basis estimate is paid-in capital for a C corp. For every other formation, it is the total equity. Approve it as `facts.basis`.
-18. Keep number inputs: `ttm_ebitda` is the `ebitda` value of `estimates.ttm(pl)`: revenue less `cogs` and `opex`.
-19. Ask the owner for `growth_rate`, a yearly rate such as 0.05. No script estimates it.
-20. Ask if the keep number shows the year-5 business value. Approve the answer as `business.include_exit_value`.
-21. The skill uses the keep number when `business.ttm_ebitda` has a value. If the owner does not want it, leave `ttm_ebitda` blank.
-22. With a keep number, the stage 5 gate requires approved values for `ttm_ebitda`, `growth_rate`, and `include_exit_value`.
-23. If the engine item of the gate fails, show its error message. Return to the stage that holds the field.
+12. Ordinary part: estimate `ordinary_part` for every sale type. Start from the `accumulated_depreciation` line of `estimates.balances(bs, latest)`.
+13. The engine uses the ordinary part only for an asset sale by an S corp, a partnership, or a sole owner. It limits the part to the gain.
+14. Corporate asset basis: for a C corp, ask the owner for `corp_asset_basis` for every sale type. No script estimates it.
+15. The engine uses the corporate asset basis only for a C corp asset sale. For a company that is not a C corp, it is 0.
+16. Stage 6 uses both numbers for the term "Asset sale instead of stock sale", so a stock sale needs them too.
+17. Likely shares: ask the owner for `holdback_likely_pct` and `earnout_likely_pct`, from 0 to 1. These set the likely case.
+18. Basis: if `facts.basis` is blank, use `estimates.basis_estimate(bs, latest, formation)`. The stage 5 gate requires an approved basis.
+19. The basis estimate is paid-in capital for a C corp. For every other formation, it is the total equity. Approve it as `facts.basis`.
+20. Keep number inputs: `ttm_ebitda` is the `ebitda` value of `estimates.ttm(pl)`: revenue less `cogs` and `opex`.
+21. Ask the owner for `growth_rate`, a yearly rate such as 0.05. No script estimates it.
+22. Ask if the keep number shows the year-5 business value. Approve the answer as `business.include_exit_value`.
+23. The skill uses the keep number when `business.ttm_ebitda` has a value. If the owner does not want it, leave `ttm_ebitda` blank.
+24. With a keep number, the stage 5 gate requires approved values for `ttm_ebitda`, `growth_rate`, and `include_exit_value`.
+25. If the engine item of the gate fails, show its error message. Return to the stage that holds the field.
 
 ### Tax estimate
 
