@@ -59,6 +59,9 @@ FACT_CELLS = {key: f"B{FACT_FIRST_ROW + index}" for index, key in enumerate(FACT
 INPUT_FIRST_ROW = 5
 OFFER_INPUT_ROWS = {key: INPUT_FIRST_ROW + index for index, key in enumerate(deal.OFFER_KEYS)}
 INPUT_NAME_ROW = 4
+INPUT_CHECK_ROW = INPUT_FIRST_ROW + len(deal.OFFER_KEYS) + 1
+PRICE_CHECK_TEXT = ("Price is not the sum of cash at close, holdback, earnout, seller note, "
+                    "and rollover. Fix the price or a part.")
 
 
 def inputs_column(offer_index: int) -> int:

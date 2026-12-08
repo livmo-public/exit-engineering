@@ -53,6 +53,8 @@ OFFER_EXTRA_LABELS = {
     "note_after_bank": "Seller note paid after the bank loan",
 }
 COUNT_KEYS = {"holdback_months", "earnout_years", "note_years", "retention_years"}
+OFFER_LISTS = {"dr_treatment": deal.DR_TREATMENTS, "fee_base": deal.FEE_BASES,
+               "note_after_bank": ("TRUE", "FALSE")}
 
 TERMS = (
     ("Headline price", "The price in the offer. It includes cash, holdback, earnout, seller note, and rollover."),
@@ -217,9 +219,24 @@ def write_inputs(ws, state: dict, file_sources: dict) -> None:
             ws.cell(row=row, column=column + 1,
                     value=_source(state, path, file_sources.get(key, "Owner answer")))
             ws.cell(row=row, column=column + 2, value=_approval(state, path))
+        letter = ws.cell(row=3, column=column).column_letter
+        for key, options in OFFER_LISTS.items():
+            _validate(ws, f"{letter}{lay.OFFER_INPUT_ROWS[key]}", options)
+        check = ws.cell(row=lay.INPUT_CHECK_ROW, column=column, value=_price_check(index))
+        check.font = Font(bold=True, color="00C00000")
         for offset, width in enumerate((16, 34, 14)):
             widths[ws.cell(row=3, column=column + offset).column_letter] = width
+    ws.cell(row=lay.INPUT_CHECK_ROW, column=1,
+            value="Check: price against its parts (blank: no problem)").font = BOLD
     _widths(ws, widths)
+
+
+def _price_check(offer_index: int) -> str:
+    """Message formula: blank text when the price equals the sum of its parts, as in check_offer."""
+    ref = lambda key: lay.inputs_ref(offer_index, key)  # noqa: E731
+    parts = "+".join(ref(key) for key in deal.PART_KEYS)
+    return (f'=IF(ABS({ref("price")}-({parts}))>{deal.PRICE_TOLERANCE},'
+            f'"{lay.PRICE_CHECK_TEXT}","")')
 
 
 # ---------------------------------------------------------------- Tax rules

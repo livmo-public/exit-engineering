@@ -336,3 +336,32 @@ def test_override_niit_flag_in_the_workbook(built, rules, tmp_path):
     assert engine.FLAG_OVERRIDE_NIIT in want
     shown = [cell_value(values, changed, "Cases", cell) for cell in layout.flag_cells(0)]
     assert [text for text in shown if text] == list(want)
+
+
+def test_inputs_list_validations(built):
+    """M5: the Inputs tab stops a value outside the list for the 3 coded offer fields."""
+    state, path, _ = built(SAMPLE)
+    rules = load_workbook(path)["Inputs"].data_validations.dataValidation
+    found = {}
+    for rule in rules:
+        assert rule.showErrorMessage is True and rule.errorStyle == "stop", rule.sqref
+        for cell in str(rule.sqref).split():
+            found[cell] = rule.formula1
+    for index in range(len(state["offers"])):
+        letter = get_column_letter(layout.inputs_column(index))
+        for key, options in (("dr_treatment", deal.DR_TREATMENTS), ("fee_base", deal.FEE_BASES),
+                             ("note_after_bank", ("TRUE", "FALSE"))):
+            cell = f"{letter}{layout.OFFER_INPUT_ROWS[key]}"
+            assert found[cell] == '"' + ",".join(options) + '"', key
+
+
+def test_price_check_message(built, tmp_path):
+    """M5: the Inputs tab shows a message when the price is not the sum of its parts."""
+    _, path, before = built(SAMPLE)
+    cell = f"{get_column_letter(layout.inputs_column(0))}{layout.INPUT_CHECK_ROW}"
+    assert cell_value(before, path, "Inputs", cell) == ""
+    book = load_workbook(path)
+    book["Inputs"][f"{get_column_letter(layout.inputs_column(0))}{layout.OFFER_INPUT_ROWS['price']}"] = 5100000
+    changed = tmp_path / "price.xlsx"
+    book.save(changed)
+    assert cell_value(recalculate(changed), changed, "Inputs", cell) == layout.PRICE_CHECK_TEXT
