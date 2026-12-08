@@ -383,3 +383,12 @@ def test_partial_qsbs_above_the_cap_stacks(simple_rules):
     assert year["normal"] == approx(5000000)
     # The 28% gain fills the 0% band, so all of the normal gain takes 20%.
     assert year["fed_cg"] == approx(0.28 * 7500000 + 0.2 * 5000000)
+
+
+def test_wisconsin_deduction_applies():
+    """I3 probe: Wisconsin taxes 70% of the long-term gain (30% deduction)."""
+    with open(REAL_RULES, encoding="utf-8") as handle:
+        rules = json.load(handle)
+    facts = plain_facts(state="WI", basis=0)
+    year = engine.evaluate(cash_offer(1000000), facts, rules).years[0]
+    assert year["state"] == approx(0.0765 * 0.7 * 1000000)

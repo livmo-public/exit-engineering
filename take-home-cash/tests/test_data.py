@@ -92,6 +92,24 @@ def test_no_denylist_names():
             assert not pat.search(text), (str(path), name)
 
 
+# Flat-percent deductions of net long-term capital gain with no business-type or
+# asset-type condition (Ruling F-3). The state share of the gain is 1 minus the percent.
+CG_DEDUCTIONS = {"WI": 0.7, "ND": 0.6, "SC": 0.56, "AZ": 0.75}
+# Deductions with a dollar cap or a business condition stay as note text only.
+CG_TEXT_ONLY = ("AR", "VT", "NM", "OK")
+
+
+def test_flat_capital_gain_deductions_in_cg_share(rules):
+    for code, share in CG_DEDUCTIONS.items():
+        row = rules["states"][code]
+        assert row["cg_share"] == pytest.approx(share, abs=1e-9), code
+        assert f"The estimate applies the {round((1 - share) * 100)}%" in row["note"], code
+    for code in CG_TEXT_ONLY:
+        row = rules["states"][code]
+        assert row["cg_share"] == 1.0, code
+        assert "The estimate does not apply this deduction" in row["note"], code
+
+
 FILING_MAP = {"single": "single", "mfj": "married_filing_jointly", "hoh": "head_of_household"}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -176,12 +194,18 @@ def test_state_values_match_research(rules):
         corp = src["top_corporate_rate"]
         assert row["corporate_rate"] == (0 if corp is None else corp), code
         ltcg = src["long_term_capital_gain_rate"]
+        share = CG_DEDUCTIONS.get(code, 1.0)
+        if code in CG_DEDUCTIONS:
+            percent = f"{round((1 - share) * 100)}%"
+            assert percent in src["capital_gains_note"], code
+            assert src["capital_gains_note"] in row["note"], code
         if ltcg is not None and code != "WA":
-            assert row["cg_share"] == pytest.approx(ltcg / src["top_individual_rate"], abs=1e-6), code
+            base = ltcg / src["top_individual_rate"]
+            assert row["cg_share"] == pytest.approx(base * share, abs=1e-6), code
         elif code == "MO":
             assert row["cg_share"] == 0.0  # full 100% subtraction is a rule
         else:
-            assert row["cg_share"] == 1.0, code
+            assert row["cg_share"] == pytest.approx(share, abs=1e-9), code
         assert row["source_url"] == src["source_url"] and row["checked"] == src["checked"]
 
 
