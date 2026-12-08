@@ -87,6 +87,20 @@ def test_none_fact_named(simple_rules):
         deal.check_facts(facts, simple_rules)
 
 
+def test_negative_working_capital_allowed():
+    offer = good_offer()
+    offer["wc_peg"] = -50000
+    offer["wc_actual"] = -120000
+    deal.check_offer(offer)
+    offer["dr_balance"] = -1
+    with pytest.raises(InputError, match="dr_balance"):
+        deal.check_offer(offer)
+    offer["dr_balance"] = 0
+    offer["wc_actual"] = float("nan")
+    with pytest.raises(InputError, match="wc_actual"):
+        deal.check_offer(offer)
+
+
 def test_missing_offer_key_named():
     offer = good_offer()
     del offer["legal"]

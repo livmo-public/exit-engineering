@@ -37,14 +37,15 @@ OFFER_KEYS = (
     "fee_rate", "fee_base", "legal", "accounting", "other_costs", "ordinary_part",
     "corp_asset_basis",
 )
-# Dollar amounts that must be >= 0. wc_peg, wc_actual and the other
-# working-capital numbers are balances, so a negative value is refused too.
+# Dollar amounts that must be >= 0.
 MONEY_KEYS = (
     "price", "cash_at_close", "holdback_amount", "earnout_max", "note_amount",
-    "rollover_value", "retention_amount", "wc_peg", "wc_actual", "dr_balance",
+    "rollover_value", "retention_amount", "dr_balance",
     "debt_payoff", "cash_kept", "legal", "accounting", "other_costs", "ordinary_part",
     "corp_asset_basis",
 )
+# Working capital can be negative (for example, deferred revenue inside it).
+SIGNED_KEYS = ("wc_peg", "wc_actual")
 PERCENT_KEYS = ("holdback_likely_pct", "earnout_likely_pct", "fee_rate", "note_rate")
 # (years key, amount key): the years must be 1..HORIZON when the amount is above 0.
 YEAR_PAIRS = (
@@ -67,6 +68,8 @@ def _need_number(data, key, label, low=0.0, high=None):
     value = data[key]
     if not _is_number(value):
         raise InputError(f"{label} must be a number.")
+    if value != value or value in (float("inf"), float("-inf")):
+        raise InputError(f"{label} must be a finite number.")
     if value < low or (high is not None and value > high):
         bound = f"at least {low:g}" if high is None else f"between {low:g} and {high:g}"
         raise InputError(f"{label} must be {bound}. Got {value}.")
@@ -164,6 +167,8 @@ def check_offer(offer):
 
     for key in MONEY_KEYS:
         _need_number(offer, key, key)
+    for key in SIGNED_KEYS:
+        _need_number(offer, key, key, low=float("-inf"))
     for key in PERCENT_KEYS:
         _need_number(offer, key, key, low=0.0, high=1.0)
     _need_bool(offer, "note_after_bank")
