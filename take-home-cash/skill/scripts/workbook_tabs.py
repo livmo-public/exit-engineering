@@ -138,6 +138,8 @@ def _fact_value(state: dict, key: str):
     if "." in key:
         group, name = key.split(".", 1)
         return facts[group][name]
+    if key == "country":
+        return deal.normalize_country(facts[key])
     return _iso_date(facts[key]) if key in FACT_DATES else facts[key]
 
 
@@ -336,6 +338,15 @@ def _r(ref: str) -> str:
     return f"'{lay.TAB_RULES}'!{ref}"
 
 
+# deal.normalize_country maps these names to US. Excel compares text without case.
+US_NAMES = ("US", "USA", "U.S.", "United States", "United States of America")
+
+
+def _us_check(cell: str) -> str:
+    """TRUE when the country cell holds a United States name."""
+    return "=OR(" + ",".join(f'{cell}="{name}"' for name in US_NAMES) + ")"
+
+
 def _known_check(cell: str, allowed, key: str) -> str:
     """Message formula: blank text when the cell holds one of the allowed codes."""
     known = ",".join(f'{cell}="{code}"' for code in allowed)
@@ -373,6 +384,7 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "window_percent": f"=INDEX({_r(qsbs['percent'])},{a['window_row']})",
         "window_cap": f"=INDEX({_r(qsbs['cap'])},{a['window_row']})",
         "is_c_corp": f'={f("formation")}="c_corp"',
+        "is_us": _us_check(f("country")),
         "gain_is_nii": f"=OR({a['is_c_corp']},NOT({f('material_participation')}))",
         "fed_cg_set": f'={f("overrides.federal_cg_rate")}<>""',
         "state_set": f'={f("overrides.state_rate")}<>""',
@@ -398,7 +410,7 @@ ACTIVE_LABELS = {
     "rate_28": "Rate on the 28% gain", "niit_rate": "NIIT rate", "niit_threshold": "NIIT threshold",
     "holding_years": "Years held at close", "window_row": "QSBS window row",
     "window_percent": "QSBS percent for the years held", "window_cap": "QSBS dollar cap",
-    "is_c_corp": "C corp", "gain_is_nii": "Sale gain counts for NIIT",
+    "is_c_corp": "C corp", "is_us": "Owner pays tax in the US", "gain_is_nii": "Sale gain counts for NIIT",
     "fed_cg_set": "Federal capital gain override set", "state_set": "State override set",
     "ordinary_set": "Federal ordinary override set", "other": "Other income (0 or more)",
     "s_ord_other": "Ordinary tax on other income", "s_cg_other": "Capital gain tax on other income",
@@ -408,7 +420,7 @@ ACTIVE_LABELS = {
 ACTIVE_PERCENT = {"rate", "cg_share", "surtax_rate", "cg_only_rate", "state_corporate_rate",
                   "federal_corporate_rate", "rate_28", "niit_rate", "window_percent"}
 ACTIVE_TEXT = {"filing_status", "state", "state_row", "surtax_base", "surtax_on_gain",
-               "qsbs_conforms", "window_row", "is_c_corp", "gain_is_nii", "fed_cg_set",
+               "qsbs_conforms", "window_row", "is_c_corp", "is_us", "gain_is_nii", "fed_cg_set",
                "state_set", "ordinary_set", "state_check", "formation_check", "sale_type_check"}
 
 

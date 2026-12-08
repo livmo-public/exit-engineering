@@ -335,3 +335,25 @@ def test_keep_number_exit_value(simple_rules):
     assert keep.exit_value_after_tax == approx(5000000 - 0.25 * 4500000)
     business["ttm_ebitda"] = 0
     assert engine.keep_number(business, offer, facts, simple_rules).exit_value_after_tax is None
+
+
+def canada_c_corp():
+    """The sample offer for a Canadian C corp owner who answered yes to the 3 QSBS questions."""
+    facts, offer, _ = load_sample()
+    facts.update(formation="c_corp", country="Canada", state="NA")
+    facts["qsbs"] = {"original_issuance": True, "gross_assets_ok": True, "qualified_business": True}
+    facts["overrides"] = {"federal_cg_rate": 0.20, "state_rate": 0.05, "ordinary_rate": 0.30}
+    return facts, offer
+
+
+def test_no_qsbs_outside_the_us():
+    """Probe C1: a non-US owner gets no QSBS exclusion and no QSBS term."""
+    with open(REAL_RULES, encoding="utf-8") as handle:
+        rules = json.load(handle)
+    facts, offer = canada_c_corp()
+    result = engine.evaluate(offer, facts, rules)
+    assert result.closing_cash == approx(2300000)
+    assert result.years[0]["excl"] == approx(0)
+    assert engine.FLAG_QSBS not in result.flags
+    ids = {effect.id for effect in engine.term_effects(offer, facts, rules)}
+    assert "qsbs_met" not in ids

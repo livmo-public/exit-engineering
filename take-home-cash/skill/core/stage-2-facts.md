@@ -30,6 +30,7 @@ This stage collects the owner facts that set the tax path. The owner approves ea
 - `formation`: `c_corp` is a C corp. `s_corp` is an S corp. `partnership` is an LLC that files as a partnership. `sole` is a single-member LLC or a sole owner.
 - `sale_type`: the value is `stock` or `asset`. If the offer does not say, record the type that the owner expects. Stage 6 shows the effect of the other type.
 - `country`: `questions.json` asks it first. Store `US` for an owner who pays tax in the United States.
+- Pass the answer through `deal.normalize_country`. It changes `usa`, `United States`, and `U.S.` to `US`.
 - Outside the US, store the country name. Tell the owner that the skill does not estimate tax outside the US.
 - Outside the US, do not ask the `state` question. Record `state` as `NA` and approve it.
 - Outside the US, ask for all 3 override rates, one at a time:
@@ -41,8 +42,9 @@ This stage collects the owner facts that set the tax path. The owner approves ea
 - Outside the US, the tool cannot estimate the keep number for a C corp. Tell the owner, and leave `business.ttm_ebitda` blank in stage 5.
 - `basis`: if the owner does not know the basis, leave `facts.basis` blank and do not approve it. Stage 5 estimates it from the balance sheet.
 - An unknown basis passes the stage 2 gate, and the stage 5 gate requires an approved basis.
-- `qsbs.*`: ask these 3 questions only when `formation` is `c_corp`.
-- For any other formation, do not ask them. Record each as false and approve it with `progress.approve(state, "facts.qsbs." + flag, False)`.
+- `qsbs.*`: ask these 3 questions only when `formation` is `c_corp` and `country` is `US`.
+- QSBS is a US rule. Outside the US, the skill applies no QSBS exclusion.
+- For any other owner, do not ask them. Record each as false and approve it with `progress.approve(state, "facts.qsbs." + flag, False)`.
 - `overrides.*`: in the US, a blank answer keeps the tool rate. Approve the blank answer as None.
 - The owner may ask about a move to another state or a change of company type. Say that the skill gives no such advice.
 
@@ -81,5 +83,5 @@ Your answers stay in this chat and in the `progress.json` file.
 ## Gate
 
 - [ ] Every owner fact has an approved answer.
-- [ ] The QSBS facts are false for a company that is not a C corp.
+- [ ] The QSBS facts are false for a company that is not a US C corp.
 - [ ] Outside the US, the owner gave all 3 override rates.

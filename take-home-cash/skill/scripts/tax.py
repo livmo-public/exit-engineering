@@ -77,10 +77,14 @@ def _parse(value):
 
 
 def qsbs_percent(facts, rules):
-    """Return (excluded percent, dollar cap), or (0.0, 0.0) when not eligible."""
+    """Return (excluded percent, dollar cap), or (0.0, 0.0) when not eligible.
+
+    QSBS is a US rule, so an owner outside the US gets no exclusion.
+    """
     flags = facts["qsbs"]
     eligible = (
-        facts["formation"] == "c_corp"
+        deal.is_us(facts)
+        and facts["formation"] == "c_corp"
         and facts["sale_type"] == "stock"
         and all(flags[key] for key in ("original_issuance", "gross_assets_ok", "qualified_business"))
     )

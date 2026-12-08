@@ -172,3 +172,14 @@ def test_load_rules(tmp_path):
     path = tmp_path / "rules.json"
     path.write_text('{"tax_year": 2026}', encoding="utf-8")
     assert tax.load_rules(path) == {"tax_year": 2026}
+
+
+@pytest.mark.parametrize("country", ["Canada", "CA", "UK"])
+def test_qsbs_only_in_the_us(simple_rules, country):
+    facts = qsbs_facts(country=country)
+    assert tax.qsbs_percent(facts, simple_rules) == tax.NO_QSBS
+
+
+@pytest.mark.parametrize("country", ["usa", " United States ", "U.S."])
+def test_qsbs_us_aliases(simple_rules, country):
+    assert tax.qsbs_percent(qsbs_facts(country=country), simple_rules) == (1.0, 10000000)

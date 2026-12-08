@@ -284,3 +284,39 @@ def test_cli_writes_workbook(tmp_path):
 def test_model_letters_start_at_b():
     assert layout.model_letter(0) == "B"
     assert layout.model_letter(25) == get_column_letter(27)
+
+
+NON_US_OVERRIDES = {"federal_cg_rate": 0.2, "state_rate": 0.05, "ordinary_rate": 0.3}
+
+
+def test_non_us_owner_gets_no_qsbs_in_the_workbook(built, rules, tmp_path):
+    """C1: both qsbs_p formulas (Model and the Keep exit block) follow the country cell."""
+    state, path, before = built("state_ca_qsbs")
+    exit_qsbs = f"B{layout.EXIT_ROWS['qsbs_p']}"
+    model_qsbs = f"{layout.model_letter(1)}{layout.INPUT_ROWS['qsbs_p']}"
+    assert cell_value(before, path, "Model", model_qsbs) > 0
+    assert cell_value(before, path, "Keep", exit_qsbs) > 0
+    columns = layout.scenario_columns(state, rules)
+    book = load_workbook(path)
+    sheet = book["Owner facts"]
+    sheet[layout.FACT_CELLS["country"]] = "Canada"
+    for key, value in NON_US_OVERRIDES.items():
+        sheet[layout.FACT_CELLS[f"overrides.{key}"]] = value
+    changed = tmp_path / "canada.xlsx"
+    book.save(changed)
+    values = recalculate(changed)
+    assert error_cells(values, list(TABS)) == []
+    facts = copy.deepcopy(state["facts"])
+    facts["country"], facts["overrides"] = "Canada", dict(NON_US_OVERRIDES)
+    assert cell_value(values, changed, "Model", model_qsbs) == 0
+    assert cell_value(values, changed, "Keep", exit_qsbs) == 0
+    _assert_model(values, changed, state, facts, rules, columns)
+    _assert_keep(values, changed, state, facts, rules)
+
+
+def test_us_alias_written_as_us(rules, tmp_path):
+    state = _load_state(SAMPLE)
+    state["facts"]["country"] = " usa "
+    out = tmp_path / "alias.xlsx"
+    build_workbook.build(state, rules, out)
+    assert load_workbook(out)["Owner facts"][layout.FACT_CELLS["country"]].value == "US"

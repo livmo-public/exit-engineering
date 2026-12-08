@@ -355,7 +355,8 @@ def _term_applies(term_id: str, facts: dict) -> bool:
     if term_id == "stock_to_asset":
         return facts["sale_type"] == "stock"
     if term_id == "qsbs_met":
-        return facts["formation"] == "c_corp" and facts["sale_type"] == "stock"
+        return (deal.is_us(facts) and facts["formation"] == "c_corp"
+                and facts["sale_type"] == "stock")
     return True
 
 

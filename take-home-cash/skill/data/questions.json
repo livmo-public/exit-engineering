@@ -85,19 +85,19 @@
   },
   {
     "key": "qsbs.original_issuance",
-    "question": "Did you get your shares from the company when it first issued them? Answer this only for a C corp.",
+    "question": "Did you get your shares from the company when it first issued them? Answer this only for a C corp in the US.",
     "why": "This fact matters only for a C corp. It is one test for the small business stock exclusion.",
     "type": "boolean"
   },
   {
     "key": "qsbs.gross_assets_ok",
-    "question": "Did the company hold gross assets at or below the limit when it issued your shares? The limit is $50 million for shares issued before July 5, 2025, and $75 million for shares issued on or after July 5, 2025. Answer this only for a C corp.",
+    "question": "Did the company hold gross assets at or below the limit when it issued your shares? The limit is $50 million for shares issued before July 5, 2025, and $75 million for shares issued on or after July 5, 2025. Answer this only for a C corp in the US.",
     "why": "This fact matters only for a C corp. It is one test for the small business stock exclusion.",
     "type": "boolean"
   },
   {
     "key": "qsbs.qualified_business",
-    "question": "Does the company run a business that the IRS allows for the small business stock exclusion? Answer this only for a C corp.",
+    "question": "Does the company run a business that the IRS allows for the small business stock exclusion? Answer this only for a C corp in the US.",
     "why": "This fact matters only for a C corp. Some service businesses do not qualify.",
     "type": "boolean"
   },

@@ -152,7 +152,8 @@ def _derived_inputs(r, layout: lay.RulesLayout) -> dict:
         "pass_asset": f'=AND(NOT({a["is_c_corp"]}),{r("sale_type")}="asset")',
         "corp_rate": (f"=IF({r('c_corp_asset')},"
                       f"{a['federal_corporate_rate']}+{a['state_corporate_rate']},0)"),
-        "qsbs_p": (f'=IF(AND({a["is_c_corp"]},{r("sale_type")}="stock",{r("qsbs_facts")}),'
+        "qsbs_p": (f'=IF(AND({a["is_us"]},{a["is_c_corp"]},{r("sale_type")}="stock",'
+                   f'{r("qsbs_facts")}),'
                    f"{a['window_percent']},0)"),
         "qsbs_cap": f"=IF({r('qsbs_p')}>0,MAX({a['window_cap']},10*{f('basis')}),0)",
     }

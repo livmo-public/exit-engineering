@@ -54,6 +54,22 @@ YEAR_PAIRS = (
     ("retention_years", "retention_amount"),
 )
 PART_KEYS = ("cash_at_close", "holdback_amount", "earnout_max", "note_amount", "rollover_value")
+# Owner words for the United States. The match ignores case, spaces, and dots.
+US_NAMES = ("US", "USA", "UNITEDSTATES", "UNITEDSTATESOFAMERICA")
+
+
+def normalize_country(value):
+    """Return "US" for a United States name such as "usa" or "U.S.", else the trimmed value."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    key = text.upper().replace(".", "").replace(" ", "")
+    return "US" if key in US_NAMES else text
+
+
+def is_us(facts):
+    """True when the owner pays tax in the United States."""
+    return normalize_country(facts.get("country")) == "US"
 
 
 def _is_number(value):
@@ -138,7 +154,7 @@ def check_facts(facts, rules):
         if overrides[key] is not None:
             _need_number(overrides, key, f"overrides.{key}", low=0.0, high=1.0)
 
-    if facts["country"] != "US":
+    if not is_us(facts):
         missing = [key for key in OVERRIDE_KEYS if overrides[key] is None]
         if missing:
             raise InputError(

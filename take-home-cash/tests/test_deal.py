@@ -204,3 +204,27 @@ def test_state_round_trip(tmp_path):
     path = deal.save_state(state, tmp_path / "progress.json")
     assert deal.load_state(path) == state
     assert b"\r\n" not in path.read_bytes()
+
+
+@pytest.mark.parametrize("value", ["US", "us", " USA ", "usa", "United States", "united states",
+                                   "U.S.", "u.s.", "  US  "])
+def test_country_aliases_count_as_us(value):
+    assert deal.normalize_country(value) == "US"
+    assert deal.is_us({"country": value}) is True
+
+
+@pytest.mark.parametrize("value", ["Canada", " Canada ", "CA", "UK", "Mexico"])
+def test_other_countries_are_not_us(value):
+    assert deal.normalize_country(value) == value.strip()
+    assert deal.is_us({"country": value}) is False
+
+
+def test_us_alias_takes_the_us_path(simple_rules):
+    facts = good_facts()
+    facts["country"] = "usa"
+    before = copy.deepcopy(facts)
+    deal.check_facts(facts, simple_rules)
+    assert facts == before
+    facts["state"] = "ZZ"
+    with pytest.raises(InputError, match="state"):
+        deal.check_facts(facts, simple_rules)

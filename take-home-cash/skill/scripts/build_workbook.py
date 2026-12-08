@@ -246,7 +246,7 @@ def _exit_formulas(layout: lay.RulesLayout) -> dict:
         "value": f"=IF({ebitda}>0,{lay.inputs_ref(0, 'price')}/{ebitda}*{year5},0)",
         "owner_sale": f"={f('ownership_pct')}*{e('value')}",
         "gain": f"=MAX(0,{e('owner_sale')}-{f('basis')})",
-        "qsbs_p": f"=IF(AND({a['is_c_corp']},{qsbs}),{a['window_percent']},0)",
+        "qsbs_p": f"=IF(AND({a['is_us']},{a['is_c_corp']},{qsbs}),{a['window_percent']},0)",
         "cap": f"=IF({e('qsbs_p')}>0,MAX({a['window_cap']},10*{f('basis')}),0)",
         "elig": f"=IF({e('qsbs_p')}>0,MIN({e('gain')},{e('cap')}),0)",
         "rate28": f"=(1-{e('qsbs_p')})*{e('elig')}",

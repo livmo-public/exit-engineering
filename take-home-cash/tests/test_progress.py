@@ -351,3 +351,18 @@ def test_blank_include_exit_value_fails_gate_5():
     state = progress.approve(_ready(), "business.include_exit_value", None)
     assert progress.pending(state) == []
     assert progress.gate_passed(state, 5, DATA) is False
+
+
+def test_non_us_c_corp_qsbs_must_be_false():
+    """Outside the US, stage 2 records the QSBS facts as false and does not ask them."""
+    state = _non_us_c_corp("stock", None)
+    assert progress.gate_passed(state, 2, DATA) is True
+    state = progress.approve(state, "facts.qsbs.original_issuance", True)
+    failed = [text for text, passed in progress.gate_checklist(state, 2, DATA) if not passed]
+    assert failed == [progress.TEXT_QSBS]
+
+
+@pytest.mark.parametrize("country", ["usa", "United States", "U.S."])
+def test_us_alias_may_leave_overrides_blank(country):
+    state = progress.approve(_ready(), "facts.country", country)
+    assert progress.gate_passed(state, 2, DATA) is True

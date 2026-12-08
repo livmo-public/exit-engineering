@@ -44,7 +44,7 @@ KEEP_KEYS = ("business.ttm_ebitda", "business.growth_rate", "business.include_ex
 
 TEXT_START = "The owner saw the start text."
 TEXT_FACTS = "Every owner fact has an approved answer."
-TEXT_QSBS = "The QSBS facts are false for a company that is not a C corp."
+TEXT_QSBS = "The QSBS facts are false for a company that is not a US C corp."
 TEXT_NON_US = "Outside the US, the owner gave all 3 override rates."
 TEXT_FILES = "Every file has a status: uploaded, missing, or not applicable."
 TEXT_OFFER = "At least 1 offer is in the state."
@@ -178,14 +178,18 @@ def _facts_done(state: dict) -> bool:
 
 
 def _qsbs_ok(state: dict) -> bool:
-    if _value(state, "facts.formation") == "c_corp":
+    """QSBS is a US rule for a C corp. For any other owner, the 3 QSBS facts are false."""
+    country = _value(state, "facts.country")
+    us = country is None or deal.normalize_country(country) == "US"
+    if us and _value(state, "facts.formation") == "c_corp":
         return True
     return all(_value(state, key) is False for key in QSBS_APPROVAL_KEYS)
 
 
 def _non_us_ok(state: dict) -> bool:
     """Outside the US the engine has no tax rules, so all 3 override rates must be set."""
-    if _value(state, "facts.country") in (None, "US"):
+    country = _value(state, "facts.country")
+    if country is None or deal.normalize_country(country) == "US":
         return True
     return all(_value(state, key) is not None for key in NULLABLE_FACT_KEYS)
 
