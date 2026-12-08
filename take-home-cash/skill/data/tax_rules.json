@@ -601,7 +601,7 @@
    "name": "Missouri",
    "tax_year": 2026,
    "rate": 0.047,
-   "cg_share": 1.0,
+   "cg_share": 0.0,
    "surtax_rate": 0.0,
    "surtax_threshold": 0,
    "surtax_base": "income",
@@ -609,7 +609,7 @@
    "cg_only_exemption": 0,
    "corporate_rate": 0.04,
    "qsbs_conforms": true,
-   "note": "Individuals may subtract 100% of capital gains reported on the federal return (https://dor.mo.gov/faq/taxation/individual/capital-gains-subtraction.html). The same page gives two start years ('effective for the 2025 tax year' and 'tax years beginning on or after January 1, 2026'). For tax year 2026 both readings exempt the gain.",
+   "note": "Individuals may subtract 100% of capital gains reported on the federal return (https://dor.mo.gov/faq/taxation/individual/capital-gains-subtraction.html). The same page gives two start years ('effective for the 2025 tax year' and 'tax years beginning on or after January 1, 2026'). For tax year 2026 both readings exempt the gain. The estimate applies the full subtraction (cg_share 0).",
    "source_url": "https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf",
    "checked": "2026-12-08"
   },

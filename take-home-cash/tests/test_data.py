@@ -44,13 +44,26 @@ def _walk_objects(node):
             yield from _walk_objects(v)
 
 
+def _assert_source(path_name, label, obj):
+    assert "source" in obj or "source_url" in obj, (path_name, label)
+    assert "checked" in obj, (path_name, label)
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", obj["checked"]), (path_name, label)
+
+
 def test_every_default_has_source():
+    # tax_rules.json rule: the federal block, the qsbs block, and every state
+    # row each carry source_url and checked. Nested numbers inherit the block source.
     checked_files = 0
     for path in _data_files():
         doc = json.loads(path.read_text(encoding="utf-8"))
-        if path.name == "tax_rules.json":
-            continue  # Task 3A creates this file and its own checks.
         checked_files += 1
+        if path.name == "tax_rules.json":
+            _assert_source(path.name, "federal", doc["federal"])
+            _assert_source(path.name, "qsbs", doc["qsbs"])
+            assert len(doc["states"]) == 51
+            for code, row in doc["states"].items():
+                _assert_source(path.name, code, row)
+            continue
         if path.name in CHECKED_EXEMPT:
             assert "source" in doc or "source_url" in doc, path.name
             continue
@@ -59,7 +72,7 @@ def test_every_default_has_source():
                 assert "source" in obj or "source_url" in obj, (path.name, obj)
                 assert "checked" in obj, (path.name, obj)
                 assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", obj["checked"]), path.name
-    assert checked_files >= 4
+    assert checked_files >= 5
 
 
 def test_no_denylist_names():
@@ -165,6 +178,8 @@ def test_state_values_match_research(rules):
         ltcg = src["long_term_capital_gain_rate"]
         if ltcg is not None and code != "WA":
             assert row["cg_share"] == pytest.approx(ltcg / src["top_individual_rate"], abs=1e-6), code
+        elif code == "MO":
+            assert row["cg_share"] == 0.0  # full 100% subtraction is a rule
         else:
             assert row["cg_share"] == 1.0, code
         assert row["source_url"] == src["source_url"] and row["checked"] == src["checked"]
@@ -184,6 +199,7 @@ def test_state_special_cases(rules):
     for code in ("AK", "FL", "NH", "NV", "SD", "TN", "TX", "WY"):
         assert states[code]["qsbs_conforms"] is True
         assert "No state tax on the gain." in states[code]["note"]
+    assert states["MO"]["cg_share"] == 0.0
     for code in ("AL", "GA", "HI", "ME", "RI", "MN", "MA"):
         assert states[code]["qsbs_conforms"] is False
 
