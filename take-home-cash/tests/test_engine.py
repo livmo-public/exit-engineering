@@ -394,6 +394,13 @@ def test_wisconsin_deduction_applies():
     assert year["state"] == approx(0.0765 * 0.7 * 1000000)
 
 
+def test_arkansas_taxes_half_of_the_gain():
+    """P-4b: Arkansas taxes 50% of the net capital gain."""
+    facts = plain_facts(state="AR", basis=0)
+    year = engine.evaluate(cash_offer(1000000), facts, _real_rules()).years[0]
+    assert year["state"] == approx(0.037 * 0.5 * 1000000)
+
+
 def _real_rules():
     with open(REAL_RULES, encoding="utf-8") as handle:
         return json.load(handle)

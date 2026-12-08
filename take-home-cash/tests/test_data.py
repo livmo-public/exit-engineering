@@ -106,9 +106,10 @@ def test_no_denylist_names():
 
 # Flat-percent deductions of net long-term capital gain with no business-type or
 # asset-type condition (Ruling F-3). The state share of the gain is 1 minus the percent.
-CG_DEDUCTIONS = {"WI": 0.7, "ND": 0.6, "SC": 0.56, "AZ": 0.75}
+# AR (P-4b) taxes 50% of the net capital gain; its $10,000,000 limit stays as note text.
+CG_DEDUCTIONS = {"WI": 0.7, "ND": 0.6, "SC": 0.56, "AZ": 0.75, "AR": 0.5}
 # Deductions with a dollar cap or a business condition stay as note text only.
-CG_TEXT_ONLY = ("AR", "VT", "NM", "OK")
+CG_TEXT_ONLY = ("VT", "NM", "OK")
 
 
 def test_flat_capital_gain_deductions_in_cg_share(rules):
@@ -120,6 +121,14 @@ def test_flat_capital_gain_deductions_in_cg_share(rules):
         row = rules["states"][code]
         assert row["cg_share"] == 1.0, code
         assert "The estimate does not apply this deduction" in row["note"], code
+
+
+def test_arkansas_half_of_the_gain(rules):
+    """P-4b: AR taxes 50% of the gain; the note keeps the $10,000,000 rule as text."""
+    row = rules["states"]["AR"]
+    assert row["cg_share"] == 0.5
+    assert "$10,000,000" in row["note"]
+    assert "The estimate does not apply the $10,000,000 limit" in row["note"]
 
 
 FILING_MAP = {"single": "single", "mfj": "married_filing_jointly", "hoh": "head_of_household"}
@@ -207,8 +216,10 @@ def test_state_values_match_research(rules):
         ltcg = src["long_term_capital_gain_rate"]
         share = CG_DEDUCTIONS.get(code, 1.0)
         if code in CG_DEDUCTIONS:
-            percent = f"{round((1 - share) * 100)}%"
-            assert percent in src["capital_gains_note"], code
+            percent = round((1 - share) * 100)
+            # The AR research note says "50 percent"; the other notes use the % sign.
+            assert (f"{percent}%" in src["capital_gains_note"]
+                    or f"{percent} percent" in src["capital_gains_note"]), code
             assert src["capital_gains_note"] in row["note"], code
         if ltcg is not None and code != "WA":
             base = ltcg / src["top_individual_rate"]
