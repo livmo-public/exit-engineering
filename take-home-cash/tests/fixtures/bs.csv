@@ -1,0 +1,183 @@
+period,account,account_type,subtype,balance
+2025-01,Cash,asset,cash,50000
+2025-01,Accounts Receivable,asset,ar,100000
+2025-01,Inventory,asset,inventory,30000
+2025-01,Work in Progress,asset,wip,10000
+2025-01,Capitalized Software,asset,capitalized_software,20000
+2025-01,Equipment,asset,other_asset,40000
+2025-01,Accumulated Depreciation,asset,other_asset,-9600
+2025-01,Deferred Revenue,liability,deferred_revenue,25000
+2025-01,Accounts Payable,liability,ap,20000
+2025-01,Accrued Expenses,liability,accrued,15000
+2025-01,Bank Loan,liability,debt,60000
+2025-01,Other Liabilities,liability,other_liability,5000
+2025-01,Common Stock,equity,equity,10000
+2025-01,Retained Earnings,equity,equity,60000
+2025-02,Cash,asset,cash,51000
+2025-02,Accounts Receivable,asset,ar,101000
+2025-02,Inventory,asset,inventory,30000
+2025-02,Work in Progress,asset,wip,10000
+2025-02,Capitalized Software,asset,capitalized_software,20000
+2025-02,Equipment,asset,other_asset,40000
+2025-02,Accumulated Depreciation,asset,other_asset,-9600
+2025-02,Deferred Revenue,liability,deferred_revenue,25000
+2025-02,Accounts Payable,liability,ap,20500
+2025-02,Accrued Expenses,liability,accrued,15000
+2025-02,Bank Loan,liability,debt,60000
+2025-02,Other Liabilities,liability,other_liability,5000
+2025-02,Common Stock,equity,equity,10000
+2025-02,Retained Earnings,equity,equity,60100
+2025-03,Cash,asset,cash,52000
+2025-03,Accounts Receivable,asset,ar,102000
+2025-03,Inventory,asset,inventory,30000
+2025-03,Work in Progress,asset,wip,10000
+2025-03,Capitalized Software,asset,capitalized_software,20000
+2025-03,Equipment,asset,other_asset,40000
+2025-03,Accumulated Depreciation,asset,other_asset,-9600
+2025-03,Deferred Revenue,liability,deferred_revenue,25000
+2025-03,Accounts Payable,liability,ap,21000
+2025-03,Accrued Expenses,liability,accrued,15000
+2025-03,Bank Loan,liability,debt,60000
+2025-03,Other Liabilities,liability,other_liability,5000
+2025-03,Common Stock,equity,equity,10000
+2025-03,Retained Earnings,equity,equity,60200
+2025-04,Cash,asset,cash,53000
+2025-04,Accounts Receivable,asset,ar,103000
+2025-04,Inventory,asset,inventory,30000
+2025-04,Work in Progress,asset,wip,10000
+2025-04,Capitalized Software,asset,capitalized_software,20000
+2025-04,Equipment,asset,other_asset,40000
+2025-04,Accumulated Depreciation,asset,other_asset,-9600
+2025-04,Deferred Revenue,liability,deferred_revenue,25000
+2025-04,Accounts Payable,liability,ap,21500
+2025-04,Accrued Expenses,liability,accrued,15000
+2025-04,Bank Loan,liability,debt,60000
+2025-04,Other Liabilities,liability,other_liability,5000
+2025-04,Common Stock,equity,equity,10000
+2025-04,Retained Earnings,equity,equity,60300
+2025-05,Cash,asset,cash,54000
+2025-05,Accounts Receivable,asset,ar,104000
+2025-05,Inventory,asset,inventory,30000
+2025-05,Work in Progress,asset,wip,10000
+2025-05,Capitalized Software,asset,capitalized_software,20000
+2025-05,Equipment,asset,other_asset,40000
+2025-05,Accumulated Depreciation,asset,other_asset,-9600
+2025-05,Deferred Revenue,liability,deferred_revenue,25000
+2025-05,Accounts Payable,liability,ap,22000
+2025-05,Accrued Expenses,liability,accrued,15000
+2025-05,Bank Loan,liability,debt,60000
+2025-05,Other Liabilities,liability,other_liability,5000
+2025-05,Common Stock,equity,equity,10000
+2025-05,Retained Earnings,equity,equity,60400
+2025-06,Cash,asset,cash,55000
+2025-06,Accounts Receivable,asset,ar,105000
+2025-06,Inventory,asset,inventory,30000
+2025-06,Work in Progress,asset,wip,10000
+2025-06,Capitalized Software,asset,capitalized_software,20000
+2025-06,Equipment,asset,other_asset,40000
+2025-06,Accumulated Depreciation,asset,other_asset,-9600
+2025-06,Deferred Revenue,liability,deferred_revenue,25000
+2025-06,Accounts Payable,liability,ap,22500
+2025-06,Accrued Expenses,liability,accrued,15000
+2025-06,Bank Loan,liability,debt,60000
+2025-06,Other Liabilities,liability,other_liability,5000
+2025-06,Common Stock,equity,equity,10000
+2025-06,Retained Earnings,equity,equity,60500
+2025-07,Cash,asset,cash,56000
+2025-07,Accounts Receivable,asset,ar,106000
+2025-07,Inventory,asset,inventory,30000
+2025-07,Work in Progress,asset,wip,10000
+2025-07,Capitalized Software,asset,capitalized_software,20000
+2025-07,Equipment,asset,other_asset,40000
+2025-07,Accumulated Depreciation,asset,other_asset,-9600
+2025-07,Deferred Revenue,liability,deferred_revenue,25000
+2025-07,Accounts Payable,liability,ap,23000
+2025-07,Accrued Expenses,liability,accrued,15000
+2025-07,Bank Loan,liability,debt,60000
+2025-07,Other Liabilities,liability,other_liability,5000
+2025-07,Common Stock,equity,equity,10000
+2025-07,Retained Earnings,equity,equity,60600
+2025-08,Cash,asset,cash,57000
+2025-08,Accounts Receivable,asset,ar,107000
+2025-08,Inventory,asset,inventory,30000
+2025-08,Work in Progress,asset,wip,10000
+2025-08,Capitalized Software,asset,capitalized_software,20000
+2025-08,Equipment,asset,other_asset,40000
+2025-08,Accumulated Depreciation,asset,other_asset,-9600
+2025-08,Deferred Revenue,liability,deferred_revenue,25000
+2025-08,Accounts Payable,liability,ap,23500
+2025-08,Accrued Expenses,liability,accrued,15000
+2025-08,Bank Loan,liability,debt,60000
+2025-08,Other Liabilities,liability,other_liability,5000
+2025-08,Common Stock,equity,equity,10000
+2025-08,Retained Earnings,equity,equity,60700
+2025-09,Cash,asset,cash,58000
+2025-09,Accounts Receivable,asset,ar,108000
+2025-09,Inventory,asset,inventory,30000
+2025-09,Work in Progress,asset,wip,10000
+2025-09,Capitalized Software,asset,capitalized_software,20000
+2025-09,Equipment,asset,other_asset,40000
+2025-09,Accumulated Depreciation,asset,other_asset,-9600
+2025-09,Deferred Revenue,liability,deferred_revenue,25000
+2025-09,Accounts Payable,liability,ap,24000
+2025-09,Accrued Expenses,liability,accrued,15000
+2025-09,Bank Loan,liability,debt,60000
+2025-09,Other Liabilities,liability,other_liability,5000
+2025-09,Common Stock,equity,equity,10000
+2025-09,Retained Earnings,equity,equity,60800
+2025-10,Cash,asset,cash,59000
+2025-10,Accounts Receivable,asset,ar,109000
+2025-10,Inventory,asset,inventory,30000
+2025-10,Work in Progress,asset,wip,10000
+2025-10,Capitalized Software,asset,capitalized_software,20000
+2025-10,Equipment,asset,other_asset,40000
+2025-10,Accumulated Depreciation,asset,other_asset,-9600
+2025-10,Deferred Revenue,liability,deferred_revenue,25000
+2025-10,Accounts Payable,liability,ap,24500
+2025-10,Accrued Expenses,liability,accrued,15000
+2025-10,Bank Loan,liability,debt,60000
+2025-10,Other Liabilities,liability,other_liability,5000
+2025-10,Common Stock,equity,equity,10000
+2025-10,Retained Earnings,equity,equity,60900
+2025-11,Cash,asset,cash,60000
+2025-11,Accounts Receivable,asset,ar,110000
+2025-11,Inventory,asset,inventory,30000
+2025-11,Work in Progress,asset,wip,10000
+2025-11,Capitalized Software,asset,capitalized_software,20000
+2025-11,Equipment,asset,other_asset,40000
+2025-11,Accumulated Depreciation,asset,other_asset,-9600
+2025-11,Deferred Revenue,liability,deferred_revenue,25000
+2025-11,Accounts Payable,liability,ap,25000
+2025-11,Accrued Expenses,liability,accrued,15000
+2025-11,Bank Loan,liability,debt,60000
+2025-11,Other Liabilities,liability,other_liability,5000
+2025-11,Common Stock,equity,equity,10000
+2025-11,Retained Earnings,equity,equity,61000
+2025-12,Cash,asset,cash,61000
+2025-12,Accounts Receivable,asset,ar,111000
+2025-12,Inventory,asset,inventory,30000
+2025-12,Work in Progress,asset,wip,10000
+2025-12,Capitalized Software,asset,capitalized_software,20000
+2025-12,Equipment,asset,other_asset,40000
+2025-12,Accumulated Depreciation,asset,other_asset,-9600
+2025-12,Deferred Revenue,liability,deferred_revenue,25000
+2025-12,Accounts Payable,liability,ap,25500
+2025-12,Accrued Expenses,liability,accrued,15000
+2025-12,Bank Loan,liability,debt,60000
+2025-12,Other Liabilities,liability,other_liability,5000
+2025-12,Common Stock,equity,equity,10000
+2025-12,Retained Earnings,equity,equity,61100
+2026-01,Cash,asset,cash,62000
+2026-01,Accounts Receivable,asset,ar,112000
+2026-01,Inventory,asset,inventory,30000
+2026-01,Work in Progress,asset,wip,10000
+2026-01,Capitalized Software,asset,capitalized_software,20000
+2026-01,Equipment,asset,other_asset,40000
+2026-01,Accumulated Depreciation,asset,other_asset,-9600
+2026-01,Deferred Revenue,liability,deferred_revenue,25000
+2026-01,Accounts Payable,liability,ap,26000
+2026-01,Accrued Expenses,liability,accrued,15000
+2026-01,Bank Loan,liability,debt,60000
+2026-01,Other Liabilities,liability,other_liability,5000
+2026-01,Common Stock,equity,equity,10000
+2026-01,Retained Earnings,equity,equity,61200

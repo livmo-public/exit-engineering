@@ -1,0 +1,10 @@
+{
+  "cash_pct": 0.7,
+  "holdback_pct": 0.1,
+  "holdback_months": 12,
+  "earnout_pct": 0.2,
+  "earnout_years": 1,
+  "source": "LIVMO December 2026 Seller Newsletter example",
+  "checked": "2026-12-08",
+  "label": "A starting point to edit, not a market statistic."
+}

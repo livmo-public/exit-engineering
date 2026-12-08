@@ -4,7 +4,7 @@ Free checklists, calculators, and AI skills from LIVMO for SaaS founders and bus
 
 The repo covers the full path to an exit: how to prepare from the start, what to build in the years before a sale, what to fix 12 months before going to market, how to read your current valuation, and how the process itself runs.
 
-Last updated: November 14, 2026.
+Last updated: December 8, 2026.
 
 ## Contents
 
@@ -14,6 +14,7 @@ Last updated: November 14, 2026.
 | [QoE Readiness](qoe-readiness/) | SaaS and small business owners before a sale or an SBA-financed deal | Are my books ready for a Quality of Earnings report? | Skill for Claude and ChatGPT, guidebook, Excel workbook |
 | [Buyer Debt Capacity Calculator](buyer-debt-capacity/) | Owners who expect a buyer to use a bank or SBA loan | How much debt can a buyer's lender support, and what price does it support? | Excel and Google Sheets |
 | [SaaS Valuation Metrics](saas-valuation-metrics/) | SaaS founders who plan to enter their numbers at saasvaluation.livmo.com | How do I calculate my SaaS metrics for a valuation? | Skill for Claude and ChatGPT, guidebook, procedure, Excel sheet |
+| [Take-Home Cash](take-home-cash/) | Owners with an offer or a sale in view | If I accept this offer, how much cash do I take home, on closing day and in total? | Skill for Claude and ChatGPT, Excel workbook |
 
 More guides are on the [LIVMO Learn Center](https://livmo.com/learn/).
 
@@ -54,6 +55,10 @@ Calculate each input from your own exports. The [SaaS Valuation Metrics](saas-va
 ### What is my SaaS company worth?
 
 The [LIVMO SaaS Valuation Calculator](https://saasvaluation.livmo.com) estimates a value from comparable deal multiples. It gives a range of plus or minus 35% and a 0 to 100 exit readiness score.
+
+### How much of my sale price do I take home?
+
+Your cash is usually less than the headline price. Part of the price arrives later, as a holdback, an earnout, or a seller note. Working capital below the peg, deferred revenue, fees, and tax reduce the cash. The [Take-Home Cash](take-home-cash/) skill estimates your cash on closing day and your total cash in a worst, likely, and best case.
 
 ## Who LIVMO is
 

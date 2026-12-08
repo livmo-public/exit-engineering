@@ -1,0 +1,79 @@
+[
+  {
+    "id": "F1",
+    "name": "The offer or letter of intent (up to 3)",
+    "why": "The offer sets the price and the payment terms.",
+    "gives": [
+      "price",
+      "cash_at_close",
+      "holdback_amount",
+      "holdback_months",
+      "earnout_max",
+      "earnout_years",
+      "note_amount",
+      "note_years",
+      "note_rate",
+      "rollover_value",
+      "retention_amount",
+      "wc_peg",
+      "debt_payoff",
+      "cash_kept"
+    ],
+    "format": "PDF or free text"
+  },
+  {
+    "id": "F2",
+    "name": "Monthly balance sheets for the last 12 months",
+    "why": "The balance sheets show working capital, debt, and depreciation at close.",
+    "gives": [
+      "wc_actual",
+      "debt_payoff",
+      "cash_kept",
+      "ordinary_part"
+    ],
+    "format": "bs.csv in the canonical balance sheet columns"
+  },
+  {
+    "id": "F3",
+    "name": "Profit and loss statement for the last 12 months",
+    "why": "The profit and loss statement gives revenue and EBITDA for the exit value.",
+    "gives": [
+      "ttm_revenue",
+      "ttm_ebitda",
+      "growth_rate"
+    ],
+    "format": "pl.csv in the canonical profit and loss columns"
+  },
+  {
+    "id": "F4",
+    "name": "Deferred revenue balance or schedule, and billing terms",
+    "why": "Customers pay for service before you deliver it. The buyer may treat this balance as debt.",
+    "gives": [
+      "dr_balance",
+      "dr_treatment"
+    ],
+    "format": "Free text or a schedule in any spreadsheet"
+  },
+  {
+    "id": "F5",
+    "name": "The debt schedule",
+    "why": "The buyer takes debt from the price at close.",
+    "gives": [
+      "debt_payoff"
+    ],
+    "format": "Free text or a schedule in any spreadsheet"
+  },
+  {
+    "id": "F6",
+    "name": "The advisor fee letter and the expected legal and accounting costs",
+    "why": "Fees and costs reduce your cash at close.",
+    "gives": [
+      "fee_rate",
+      "fee_base",
+      "legal",
+      "accounting",
+      "other_costs"
+    ],
+    "format": "Free text or PDF"
+  }
+]

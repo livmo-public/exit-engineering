@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "stage": 6,
+  "facts": {
+    "formation": "c_corp",
+    "sale_type": "stock",
+    "country": "US",
+    "state": "CA",
+    "filing_status": "mfj",
+    "other_income": 400000,
+    "ownership_pct": 0.6,
+    "acquired": "2016-01-15",
+    "close_date": "2027-03-31",
+    "basis": 200000,
+    "material_participation": true,
+    "c_to_s_recent": false,
+    "qsbs": {
+      "original_issuance": true,
+      "gross_assets_ok": true,
+      "qualified_business": true
+    },
+    "overrides": {
+      "federal_cg_rate": null,
+      "state_rate": null,
+      "ordinary_rate": null
+    }
+  },
+  "offers": [
+    {
+      "name": "Offer 1",
+      "price": 30000000,
+      "cash_at_close": 24000000,
+      "holdback_amount": 3000000,
+      "holdback_months": 18,
+      "holdback_likely_pct": 0.9,
+      "earnout_max": 3000000,
+      "earnout_years": 2,
+      "earnout_likely_pct": 0.5,
+      "note_amount": 0,
+      "note_years": 0,
+      "note_rate": 0,
+      "note_after_bank": false,
+      "rollover_value": 0,
+      "retention_amount": 0,
+      "retention_years": 0,
+      "wc_peg": 2000000,
+      "wc_actual": 2100000,
+      "dr_balance": 500000,
+      "dr_treatment": "working_capital",
+      "debt_payoff": 1000000,
+      "cash_kept": 300000,
+      "fee_rate": 0.03,
+      "fee_base": "cash_at_close",
+      "legal": 250000,
+      "accounting": 100000,
+      "other_costs": 50000,
+      "ordinary_part": 0,
+      "corp_asset_basis": 4000000
+    }
+  ],
+  "business": {
+    "is_saas": true,
+    "ttm_revenue": 12000000,
+    "ttm_ebitda": 3000000,
+    "growth_rate": 0.08,
+    "include_exit_value": true
+  },
+  "approvals": {
+    "facts.basis": "approved",
+    "offers.0.cash_at_close": "approved"
+  }
+}

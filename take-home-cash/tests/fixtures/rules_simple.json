@@ -1,0 +1,166 @@
+{
+  "tax_year": 2026,
+  "federal": {
+    "source_url": "fixture",
+    "checked": "2026-12-08",
+    "ordinary": {
+      "single": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ],
+      "mfj": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ],
+      "hoh": [
+        [
+          0,
+          0.1
+        ],
+        [
+          100000,
+          0.3
+        ]
+      ]
+    },
+    "capital_gain": {
+      "single": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ],
+      "mfj": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ],
+      "hoh": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100000,
+          0.2
+        ]
+      ]
+    },
+    "niit": {
+      "rate": 0.038,
+      "threshold": {
+        "single": 200000,
+        "mfj": 200000,
+        "hoh": 200000
+      }
+    },
+    "corporate_rate": 0.21,
+    "rate_28": 0.28
+  },
+  "qsbs": {
+    "source_url": "fixture",
+    "checked": "2026-12-08",
+    "windows": [
+      {
+        "acquired_from": "2010-09-28",
+        "acquired_to": "2025-07-04",
+        "schedule": [
+          [
+            5,
+            1.0
+          ]
+        ],
+        "dollar_cap": 10000000,
+        "gross_assets_cap": 50000000
+      },
+      {
+        "acquired_from": "2025-07-05",
+        "acquired_to": null,
+        "schedule": [
+          [
+            3,
+            0.5
+          ],
+          [
+            4,
+            0.75
+          ],
+          [
+            5,
+            1.0
+          ]
+        ],
+        "dollar_cap": 15000000,
+        "gross_assets_cap": 75000000
+      }
+    ]
+  },
+  "states": {
+    "AA": {
+      "name": "State A",
+      "rate": 0.05,
+      "cg_share": 1.0,
+      "surtax_rate": 0.0,
+      "surtax_threshold": 0,
+      "surtax_base": "income",
+      "cg_only_rate": 0.0,
+      "cg_only_exemption": 0,
+      "corporate_rate": 0.05,
+      "qsbs_conforms": true,
+      "note": "",
+      "source_url": "fixture",
+      "checked": "2026-12-08"
+    },
+    "BB": {
+      "name": "State B",
+      "rate": 0.0,
+      "cg_share": 1.0,
+      "surtax_rate": 0.029,
+      "surtax_threshold": 1000000,
+      "surtax_base": "capital_gains",
+      "cg_only_rate": 0.07,
+      "cg_only_exemption": 250000,
+      "corporate_rate": 0.0,
+      "qsbs_conforms": false,
+      "note": "",
+      "source_url": "fixture",
+      "checked": "2026-12-08"
+    },
+    "CC": {
+      "name": "State C",
+      "rate": null,
+      "cg_share": 1.0,
+      "surtax_rate": 0.0,
+      "surtax_threshold": 0,
+      "surtax_base": "income",
+      "cg_only_rate": 0.0,
+      "cg_only_exemption": 0,
+      "corporate_rate": null,
+      "qsbs_conforms": true,
+      "note": "Rate not set in this fixture.",
+      "source_url": "fixture",
+      "checked": "2026-12-08"
+    }
+  }
+}

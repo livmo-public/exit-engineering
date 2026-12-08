@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "stage": 6,
+  "facts": {
+    "formation": "c_corp",
+    "sale_type": "asset",
+    "country": "US",
+    "state": "NY",
+    "filing_status": "single",
+    "other_income": 250000,
+    "ownership_pct": 0.8,
+    "acquired": "2012-05-01",
+    "close_date": "2027-06-30",
+    "basis": 300000,
+    "material_participation": true,
+    "c_to_s_recent": false,
+    "qsbs": {
+      "original_issuance": false,
+      "gross_assets_ok": false,
+      "qualified_business": false
+    },
+    "overrides": {
+      "federal_cg_rate": 0.25,
+      "state_rate": null,
+      "ordinary_rate": 0.35
+    }
+  },
+  "offers": [
+    {
+      "name": "Offer 1",
+      "price": 8000000,
+      "cash_at_close": 5500000,
+      "holdback_amount": 800000,
+      "holdback_months": 12,
+      "holdback_likely_pct": 1.0,
+      "earnout_max": 700000,
+      "earnout_years": 1,
+      "earnout_likely_pct": 0.5,
+      "note_amount": 1000000,
+      "note_years": 4,
+      "note_rate": 0.06,
+      "note_after_bank": true,
+      "rollover_value": 0,
+      "retention_amount": 200000,
+      "retention_years": 2,
+      "wc_peg": 900000,
+      "wc_actual": 850000,
+      "dr_balance": 150000,
+      "dr_treatment": "debt",
+      "debt_payoff": 400000,
+      "cash_kept": 120000,
+      "fee_rate": 0.04,
+      "fee_base": "received",
+      "legal": 120000,
+      "accounting": 60000,
+      "other_costs": 20000,
+      "ordinary_part": 0,
+      "corp_asset_basis": 5000000
+    },
+    {
+      "name": "Offer 2",
+      "price": 7000000,
+      "cash_at_close": 6300000,
+      "holdback_amount": 0,
+      "holdback_months": 0,
+      "holdback_likely_pct": 0,
+      "earnout_max": 0,
+      "earnout_years": 0,
+      "earnout_likely_pct": 0,
+      "note_amount": 0,
+      "note_years": 0,
+      "note_rate": 0,
+      "note_after_bank": false,
+      "rollover_value": 700000,
+      "retention_amount": 0,
+      "retention_years": 0,
+      "wc_peg": 850000,
+      "wc_actual": 850000,
+      "dr_balance": 0,
+      "dr_treatment": "none",
+      "debt_payoff": 400000,
+      "cash_kept": 0,
+      "fee_rate": 0.04,
+      "fee_base": "headline",
+      "legal": 100000,
+      "accounting": 0,
+      "other_costs": 0,
+      "ordinary_part": 0,
+      "corp_asset_basis": 5000000
+    }
+  ],
+  "business": {
+    "is_saas": false,
+    "ttm_revenue": 6000000,
+    "ttm_ebitda": 1200000,
+    "growth_rate": 0.03,
+    "include_exit_value": true
+  },
+  "approvals": {
+    "offers.1.rollover_value": "approved"
+  }
+}

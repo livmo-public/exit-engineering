@@ -1,0 +1,61 @@
+period,account,account_type,amount,basis
+2026-01,Subscription Revenue,revenue,300000,accrual
+2026-01,Hosting,cogs,60000,accrual
+2026-01,Payroll,opex,150000,accrual
+2026-01,Rent and Other,opex,33000,accrual
+2026-01,Depreciation,depreciation,1000,accrual
+2026-02,Subscription Revenue,revenue,306000,accrual
+2026-02,Hosting,cogs,61200,accrual
+2026-02,Payroll,opex,150000,accrual
+2026-02,Rent and Other,opex,33000,accrual
+2026-02,Depreciation,depreciation,1000,accrual
+2026-03,Subscription Revenue,revenue,312000,accrual
+2026-03,Hosting,cogs,62400,accrual
+2026-03,Payroll,opex,150000,accrual
+2026-03,Rent and Other,opex,33000,accrual
+2026-03,Depreciation,depreciation,1000,accrual
+2026-04,Subscription Revenue,revenue,318000,accrual
+2026-04,Hosting,cogs,63600,accrual
+2026-04,Payroll,opex,150000,accrual
+2026-04,Rent and Other,opex,33000,accrual
+2026-04,Depreciation,depreciation,1000,accrual
+2026-05,Subscription Revenue,revenue,324000,accrual
+2026-05,Hosting,cogs,64800,accrual
+2026-05,Payroll,opex,150000,accrual
+2026-05,Rent and Other,opex,33000,accrual
+2026-05,Depreciation,depreciation,1000,accrual
+2026-06,Subscription Revenue,revenue,330000,accrual
+2026-06,Hosting,cogs,66000,accrual
+2026-06,Payroll,opex,150000,accrual
+2026-06,Rent and Other,opex,33000,accrual
+2026-06,Depreciation,depreciation,1000,accrual
+2026-07,Subscription Revenue,revenue,336000,accrual
+2026-07,Hosting,cogs,67200,accrual
+2026-07,Payroll,opex,150000,accrual
+2026-07,Rent and Other,opex,33000,accrual
+2026-07,Depreciation,depreciation,1000,accrual
+2026-08,Subscription Revenue,revenue,342000,accrual
+2026-08,Hosting,cogs,68400,accrual
+2026-08,Payroll,opex,150000,accrual
+2026-08,Rent and Other,opex,33000,accrual
+2026-08,Depreciation,depreciation,1000,accrual
+2026-09,Subscription Revenue,revenue,348000,accrual
+2026-09,Hosting,cogs,69600,accrual
+2026-09,Payroll,opex,150000,accrual
+2026-09,Rent and Other,opex,33000,accrual
+2026-09,Depreciation,depreciation,1000,accrual
+2026-10,Subscription Revenue,revenue,354000,accrual
+2026-10,Hosting,cogs,70800,accrual
+2026-10,Payroll,opex,150000,accrual
+2026-10,Rent and Other,opex,33000,accrual
+2026-10,Depreciation,depreciation,1000,accrual
+2026-11,Subscription Revenue,revenue,360000,accrual
+2026-11,Hosting,cogs,72000,accrual
+2026-11,Payroll,opex,150000,accrual
+2026-11,Rent and Other,opex,33000,accrual
+2026-11,Depreciation,depreciation,1000,accrual
+2026-12,Subscription Revenue,revenue,370000,accrual
+2026-12,Hosting,cogs,74000,accrual
+2026-12,Payroll,opex,150000,accrual
+2026-12,Rent and Other,opex,37000,accrual
+2026-12,Depreciation,depreciation,1000,accrual

@@ -1,0 +1,1085 @@
+{
+ "tax_year": 2026,
+ "federal": {
+  "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+  "checked": "2026-12-08",
+  "ordinary": {
+   "single": [
+    [
+     0,
+     0.1
+    ],
+    [
+     12400,
+     0.12
+    ],
+    [
+     50400,
+     0.22
+    ],
+    [
+     105700,
+     0.24
+    ],
+    [
+     201775,
+     0.32
+    ],
+    [
+     256225,
+     0.35
+    ],
+    [
+     640600,
+     0.37
+    ]
+   ],
+   "mfj": [
+    [
+     0,
+     0.1
+    ],
+    [
+     24800,
+     0.12
+    ],
+    [
+     100800,
+     0.22
+    ],
+    [
+     211400,
+     0.24
+    ],
+    [
+     403550,
+     0.32
+    ],
+    [
+     512450,
+     0.35
+    ],
+    [
+     768700,
+     0.37
+    ]
+   ],
+   "hoh": [
+    [
+     0,
+     0.1
+    ],
+    [
+     17700,
+     0.12
+    ],
+    [
+     67450,
+     0.22
+    ],
+    [
+     105700,
+     0.24
+    ],
+    [
+     201750,
+     0.32
+    ],
+    [
+     256200,
+     0.35
+    ],
+    [
+     640600,
+     0.37
+    ]
+   ]
+  },
+  "capital_gain": {
+   "single": [
+    [
+     0,
+     0.0
+    ],
+    [
+     49450,
+     0.15
+    ],
+    [
+     545500,
+     0.2
+    ]
+   ],
+   "mfj": [
+    [
+     0,
+     0.0
+    ],
+    [
+     98900,
+     0.15
+    ],
+    [
+     613700,
+     0.2
+    ]
+   ],
+   "hoh": [
+    [
+     0,
+     0.0
+    ],
+    [
+     66200,
+     0.15
+    ],
+    [
+     579600,
+     0.2
+    ]
+   ]
+  },
+  "niit": {
+   "rate": 0.038,
+   "threshold": {
+    "single": 200000,
+    "mfj": 250000,
+    "hoh": 200000
+   }
+  },
+  "corporate_rate": 0.21,
+  "rate_28": 0.28
+ },
+ "qsbs": {
+  "source_url": "https://www.law.cornell.edu/uscode/text/26/1202",
+  "checked": "2026-12-08",
+  "windows": [
+   {
+    "acquired_from": "1993-08-11",
+    "acquired_to": "2009-02-17",
+    "schedule": [
+     [
+      5,
+      0.5
+     ]
+    ],
+    "dollar_cap": 10000000,
+    "gross_assets_cap": 50000000
+   },
+   {
+    "acquired_from": "2009-02-18",
+    "acquired_to": "2010-09-27",
+    "schedule": [
+     [
+      5,
+      0.75
+     ]
+    ],
+    "dollar_cap": 10000000,
+    "gross_assets_cap": 50000000
+   },
+   {
+    "acquired_from": "2010-09-28",
+    "acquired_to": "2025-07-04",
+    "schedule": [
+     [
+      5,
+      1.0
+     ]
+    ],
+    "dollar_cap": 10000000,
+    "gross_assets_cap": 50000000
+   },
+   {
+    "acquired_from": "2025-07-05",
+    "acquired_to": null,
+    "schedule": [
+     [
+      3,
+      0.5
+     ],
+     [
+      4,
+      0.75
+     ],
+     [
+      5,
+      1.0
+     ]
+    ],
+    "dollar_cap": 15000000,
+    "gross_assets_cap": 75000000
+   }
+  ]
+ },
+ "states": {
+  "AK": {
+   "name": "Alaska",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.094,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://www.tax.alaska.gov/programs/programs/reports/AnnualReport.aspx?Year=2023",
+   "checked": "2026-12-08"
+  },
+  "AL": {
+   "name": "Alabama",
+   "tax_year": 2026,
+   "rate": 0.05,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.065,
+   "qsbs_conforms": false,
+   "note": "Split by acquisition date. The ADOR OBBBA summary says the 1202 expansion for stock issued after July 4, 2025 is 'Tied to Federal: No'. The summary does not state the treatment of older stock in a quotable sentence.",
+   "owner_note": "Alabama does not follow the federal QSBS changes for stock issued after July 4, 2025. No state source confirms the Alabama rule for older stock. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/",
+   "checked": "2026-12-08"
+  },
+  "AR": {
+   "name": "Arkansas",
+   "tax_year": 2026,
+   "rate": 0.037,
+   "cg_share": 0.5,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.043,
+   "qsbs_conforms": false,
+   "note": "2025 Form AR1000D: net capital gain is capped at $10,000,000 ('If the amount on line 7a is over $10,000,000, only enter $10,000,000') and then multiplied by 50 percent. Gain above $10,000,000 is not entered (https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000D_CapitalGains.pdf). The estimate applies the 50% deduction (cg_share 0.5). The estimate does not apply the $10,000,000 limit, so it also taxes 50% of the gain above $10,000,000. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Arkansas does not tax capital gain above $10,000,000. The estimate does not apply this limit. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf",
+   "checked": "2026-12-08"
+  },
+  "AZ": {
+   "name": "Arizona",
+   "tax_year": 2026,
+   "rate": 0.025,
+   "cg_share": 0.75,
+   "cg_share_acquired_after": "2011-12-31",
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.049,
+   "qsbs_conforms": false,
+   "note": "Subtraction of 25% of net long-term capital gain from assets acquired after December 31, 2011 (2025 Form 140 instructions, https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf). Arizona has its own subtraction for gain from investment in a qualified small business; that is a state program, not IRC 1202. The estimate applies the 25% subtraction (cg_share 0.75) only to assets acquired after December 31, 2011. For assets acquired on or before December 31, 2011, the estimate taxes the full gain. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the gain that the federal QSBS rule excludes.",
+   "owner_note": "The 25% Arizona deduction applies only to assets that you acquired after December 31, 2011. The estimate does not apply the separate Arizona deduction for gain from a qualified small business. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ES_f.pdf",
+   "checked": "2026-12-08"
+  },
+  "CA": {
+   "name": "California",
+   "tax_year": 2025,
+   "rate": 0.123,
+   "cg_share": 1.0,
+   "surtax_rate": 0.01,
+   "surtax_threshold": 1000000,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0884,
+   "qsbs_conforms": false,
+   "note": "",
+   "owner_note": "",
+   "source_url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+   "checked": "2026-12-08"
+  },
+  "CO": {
+   "name": "Colorado",
+   "tax_year": 2025,
+   "rate": 0.044,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.044,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://tax.colorado.gov/individual-income-tax-guide",
+   "checked": "2026-12-08"
+  },
+  "CT": {
+   "name": "Connecticut",
+   "tax_year": 2026,
+   "rate": 0.0699,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.075,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://portal.ct.gov/-/media/drs/forms/2025/wth/tpg-211_1225.pdf",
+   "checked": "2026-12-08"
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "tax_year": 2026,
+   "rate": 0.1075,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0825,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+   "checked": "2026-12-08"
+  },
+  "DE": {
+   "name": "Delaware",
+   "tax_year": 2026,
+   "rate": 0.066,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.087,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs/",
+   "checked": "2026-12-08"
+  },
+  "FL": {
+   "name": "Florida",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.055,
+   "qsbs_conforms": true,
+   "note": "No personal income tax. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf",
+   "checked": "2026-12-08"
+  },
+  "GA": {
+   "name": "Georgia",
+   "tax_year": 2026,
+   "rate": 0.0499,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0499,
+   "qsbs_conforms": false,
+   "note": "2025 fiduciary booklet: 'Georgia conforms to the Internal Revenue Code, as amended, provided for in Federal law enacted on or before January 1, 2025. Georgia has not adopted the Federal tax law changes in The Act of 2025 (also known as the One Big Beautiful Bill Act)'. The booklet does not name IRC 1202 in this statement.",
+   "owner_note": "Georgia does not follow the federal tax law changes of 2025. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://dor.georgia.gov/taxes/important-tax-updates",
+   "checked": "2026-12-08"
+  },
+  "HI": {
+   "name": "Hawaii",
+   "tax_year": 2025,
+   "rate": 0.11,
+   "cg_share": 0.659091,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.064,
+   "qsbs_conforms": false,
+   "note": "Alternative tax on capital gains: net capital gain taxed at 7.25% through the Tax on Capital Gains Worksheet (2025 Form N-11 instructions, https://files.hawaii.gov/tax/forms/2025/n11ins.pdf: 'Multiply line 14 by 7.25% (.0725)'). HRS 235-2.45(e) (unofficial compilation as of 12/31/2025): 'Section 1202 (with respect to partial exclusion for gain from certain small business stock) of the Internal Revenue Code shall be operative for purposes of this chapter, except that section 1202(a)(3) and (4) shall not be operative'. The 75% and 100% exclusion windows do not apply in Hawaii; see notes for the effect on stock acquired after July 4, 2025.",
+   "owner_note": "Hawaii allows the 50% federal QSBS exclusion. Hawaii does not allow the 75% and 100% exclusions. The estimate does not apply any QSBS exclusion to the Hawaii tax.",
+   "source_url": "https://tax.hawaii.gov/forms/d_25table-on/d_25table-on_p13/",
+   "checked": "2026-12-08"
+  },
+  "IA": {
+   "name": "Iowa",
+   "tax_year": 2026,
+   "rate": 0.038,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.071,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates",
+   "checked": "2026-12-08"
+  },
+  "ID": {
+   "name": "Idaho",
+   "tax_year": 2025,
+   "rate": 0.053,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.053,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf",
+   "checked": "2026-12-08"
+  },
+  "IL": {
+   "name": "Illinois",
+   "tax_year": 2026,
+   "rate": 0.0495,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.07,
+   "qsbs_conforms": false,
+   "note": "",
+   "owner_note": "",
+   "source_url": "https://tax.illinois.gov/research/taxrates/income.html",
+   "checked": "2026-12-08"
+  },
+  "IN": {
+   "name": "Indiana",
+   "tax_year": 2026,
+   "rate": 0.0295,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.049,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/",
+   "checked": "2026-12-08"
+  },
+  "KS": {
+   "name": "Kansas",
+   "tax_year": 2025,
+   "rate": 0.0558,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.065,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.ksrevenue.gov/pdf/ip25.pdf",
+   "checked": "2026-12-08"
+  },
+  "KY": {
+   "name": "Kentucky",
+   "tax_year": 2026,
+   "rate": 0.035,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.05,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf",
+   "checked": "2026-12-08"
+  },
+  "LA": {
+   "name": "Louisiana",
+   "tax_year": 2026,
+   "rate": 0.03,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.055,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/what-are-the-individual-income-tax-rates-and-brackets/",
+   "checked": "2026-12-08"
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "tax_year": 2026,
+   "rate": 0.05,
+   "cg_share": 1.0,
+   "surtax_rate": 0.04,
+   "surtax_threshold": 1000000,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.08,
+   "qsbs_conforms": false,
+   "note": "c.62 s.4: Part C taxable income is taxed at the Part B rate. Part A capital gains are taxed at 12 per cent, except gain from capital assets held 1 year or less at 8.5 per cent. c.62 s.4(c) gives a 3% rate on Part C gain from stock of a Massachusetts-domiciled corporation incorporated on or after January 1, 2011 with under $50 million in assets, held 3 years or more, that meets parts of IRC 1202. Statute base; the yearly inflation amount was not fetched. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Massachusetts taxes gain at 3% on some stock of small Massachusetts companies that you held 3 years or more. The estimate does not apply this rate. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section4",
+   "checked": "2026-12-08"
+  },
+  "MD": {
+   "name": "Maryland",
+   "tax_year": 2026,
+   "rate": 0.065,
+   "cg_share": 1.0,
+   "surtax_rate": 0.02,
+   "surtax_threshold": 350000,
+   "surtax_base": "capital_gains",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0825,
+   "qsbs_conforms": false,
+   "note": "Net capital gain is taxed at the regular rates plus an additional 2% when federal AGI exceeds $350,000 (Tax-General 10-105(a)(3) and (4)). The 2% surtax applies to net capital gain when federal AGI is over 350000. The estimate applies it to the gain above 350000. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Maryland adds a 2% tax on all of the capital gain when your federal adjusted gross income is more than $350,000. The estimate applies the 2% only to the gain above $350,000. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false",
+   "checked": "2026-12-08"
+  },
+  "ME": {
+   "name": "Maine",
+   "tax_year": 2026,
+   "rate": 0.0715,
+   "cg_share": 1.0,
+   "surtax_rate": 0.02,
+   "surtax_threshold": 1000000,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0893,
+   "qsbs_conforms": false,
+   "note": "The surtax threshold is the single filer amount of 1000000. The research lists 1500000 for joint and head of household filers. Split by acquisition date. Maine requires an income addition modification equal to the federally excluded gain for stock first acquired after July 4, 2025 (no conformity for that stock). The fetched pages do not state the treatment of older stock in a quotable sentence.",
+   "owner_note": "The estimate uses the $1,000,000 surtax threshold of single filers for all filers. Joint and head of household filers have a $1,500,000 threshold. Maine taxes the excluded QSBS gain on stock acquired after July 4, 2025. The estimate also includes that gain in the state tax for older stock.",
+   "source_url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+   "checked": "2026-12-08"
+  },
+  "MI": {
+   "name": "Michigan",
+   "tax_year": 2026,
+   "rate": 0.0425,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.06,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.michigan.gov/treasury/reference/taxpayer-notices/2026/04/15/425-income-tax-rate-for-individuals-and-fiduciaries-in-2026-tax-year",
+   "checked": "2026-12-08"
+  },
+  "MN": {
+   "name": "Minnesota",
+   "tax_year": 2026,
+   "rate": 0.0985,
+   "cg_share": 1.0,
+   "surtax_rate": 0.01,
+   "surtax_threshold": 1000000,
+   "surtax_base": "capital_gains",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.098,
+   "qsbs_conforms": false,
+   "note": "The 1% surtax applies to net investment income over 1000000. The estimate applies it to the gain above 1000000. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Minnesota applies its 1% surtax to all net investment income above $1,000,000. The estimate applies it only to the gain above $1,000,000. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+   "checked": "2026-12-08"
+  },
+  "MO": {
+   "name": "Missouri",
+   "tax_year": 2026,
+   "rate": 0.047,
+   "cg_share": 0.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.04,
+   "qsbs_conforms": true,
+   "note": "Individuals may subtract 100% of capital gains reported on the federal return (https://dor.mo.gov/faq/taxation/individual/capital-gains-subtraction.html). The same page gives two start years ('effective for the 2025 tax year' and 'tax years beginning on or after January 1, 2026'). For tax year 2026 both readings exempt the gain. The estimate applies the full subtraction (cg_share 0).",
+   "owner_note": "",
+   "source_url": "https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf",
+   "checked": "2026-12-08"
+  },
+  "MS": {
+   "name": "Mississippi",
+   "tax_year": 2026,
+   "rate": 0.04,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.05,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.dor.ms.gov/general-information",
+   "checked": "2026-12-08"
+  },
+  "MT": {
+   "name": "Montana",
+   "tax_year": 2025,
+   "rate": 0.059,
+   "cg_share": 0.694915,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0675,
+   "qsbs_conforms": false,
+   "note": "Net long-term capital gains: 3% on the first bracket and 4.1% above it; all net long-term gain takes 4.1% when Montana ordinary income exceeds $47,500 single, $95,000 married filing jointly, $71,250 head of household (2026 Publication 1, https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf). QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "The estimate taxes all of the long-term gain at the 4.1% Montana rate. Montana taxes a first part of the gain at 3% when your Montana ordinary income is $47,500 or less as a single filer. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.mt.gov/taxes/tax-tables-and-deductions/2025",
+   "checked": "2026-12-08"
+  },
+  "NC": {
+   "name": "North Carolina",
+   "tax_year": 2026,
+   "rate": 0.0399,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.02,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules",
+   "checked": "2026-12-08"
+  },
+  "ND": {
+   "name": "North Dakota",
+   "tax_year": 2025,
+   "rate": 0.025,
+   "cg_share": 0.6,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0431,
+   "qsbs_conforms": false,
+   "note": "40% exclusion of net long-term capital gain (2025 booklet worksheet: 'Multiply line 7 by 40% (.40)', https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf). The estimate applies the 40% exclusion (cg_share 0.6). QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the gain that the federal QSBS rule excludes.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.tax.nd.gov/individual-income-tax",
+   "checked": "2026-12-08"
+  },
+  "NE": {
+   "name": "Nebraska",
+   "tax_year": 2026,
+   "rate": 0.0455,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0455,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/2026_tax_calculation_schedule.pdf",
+   "checked": "2026-12-08"
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.075,
+   "qsbs_conforms": true,
+   "note": "No individual income tax after the repeal of RSA chapter 77. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://gc.nh.gov/rsa/html/V/77/77-mrg.htm",
+   "checked": "2026-12-08"
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "tax_year": 2026,
+   "rate": 0.1075,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.09,
+   "qsbs_conforms": true,
+   "note": "",
+   "owner_note": "",
+   "source_url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+   "checked": "2026-12-08"
+  },
+  "NM": {
+   "name": "New Mexico",
+   "tax_year": 2025,
+   "rate": 0.059,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.059,
+   "qsbs_conforms": false,
+   "note": "Capital gains deduction for tax year 2025: the greater of 100% of net capital gain up to $2,500, or 40% of up to $1,000,000 of net capital gain from the sale of a business (https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf). The estimate does not apply this deduction, because it applies only to the sale of a business and has a dollar cap. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "New Mexico lets you deduct 40% of up to $1,000,000 of gain from the sale of a business. The estimate does not apply this deduction. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://realfile.tax.newmexico.gov/2025trt.pdf",
+   "checked": "2026-12-08"
+  },
+  "NV": {
+   "name": "Nevada",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No corporate income tax rate on the fetched pages. Gross receipts and margin taxes are not modeled. No state tax on the gain.",
+   "owner_note": "The estimate includes no Nevada corporate tax. It also does not include gross receipts or margin taxes.",
+   "source_url": "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/",
+   "checked": "2026-12-08"
+  },
+  "NY": {
+   "name": "New York",
+   "tax_year": 2026,
+   "rate": 0.109,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0725,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf",
+   "checked": "2026-12-08"
+  },
+  "OH": {
+   "name": "Ohio",
+   "tax_year": 2026,
+   "rate": 0.0275,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0,
+   "qsbs_conforms": false,
+   "note": "Nonbusiness capital gains are taxed at the nonbusiness rate. Taxable business income is taxed at 3% under ORC 5747.02(A)(4)(a). The fetched pages do not state whether gain on the sale of a business is business income. No corporate income tax rate on the fetched pages. Gross receipts and margin taxes are not modeled. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Ohio taxes business income at 3%, which is more than the 2.75% rate in the estimate. The estimate includes no Ohio corporate tax, gross receipts tax, or margin tax. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02",
+   "checked": "2026-12-08"
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "tax_year": 2026,
+   "rate": 0.045,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.04,
+   "qsbs_conforms": false,
+   "note": "Oklahoma capital gain deduction (Form 511 packet, A12): qualifying gain includes gain on stock or ownership interest in an Oklahoma headquartered company, LLC or partnership owned at least two uninterrupted years, and gain on the sale of all or substantially all assets of an Oklahoma headquartered business. Other gain: no special rule found. The estimate does not apply this deduction, because it applies only to an Oklahoma headquartered business. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "Oklahoma lets you deduct gain from the sale of an Oklahoma headquartered business, if you meet its conditions. The estimate does not apply this deduction. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+   "checked": "2026-12-08"
+  },
+  "OR": {
+   "name": "Oregon",
+   "tax_year": 2025,
+   "rate": 0.099,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.076,
+   "qsbs_conforms": false,
+   "note": "",
+   "owner_note": "",
+   "source_url": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf",
+   "checked": "2026-12-08"
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "tax_year": 2026,
+   "rate": 0.0307,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0749,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
+   "checked": "2026-12-08"
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "tax_year": 2026,
+   "rate": 0.0599,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.07,
+   "qsbs_conforms": false,
+   "note": "Rhode Island 'has permanently decoupled from' the amount excluded from income under 26 U.S.C. 1202, for tax years beginning on or after 1/1/2027 (HB 7127 Sub A). The summary does not state the treatment for tax year 2026.",
+   "owner_note": "From tax year 2027, Rhode Island taxes the gain that the federal QSBS rule excludes. No state source confirms the Rhode Island rule for tax year 2026. The state tax in the estimate includes that gain.",
+   "source_url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-10/2026%20RI%20Tax%20Tables_Multi_d.pdf",
+   "checked": "2026-12-08"
+  },
+  "SC": {
+   "name": "South Carolina",
+   "tax_year": 2026,
+   "rate": 0.0521,
+   "cg_share": 0.56,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.05,
+   "qsbs_conforms": false,
+   "note": "'Net capital gains included in taxable income are reduced by 44%' (tax year 2025 packet, https://dor.sc.gov/sites/dor/files/forms/IITPacket_2025.pdf). The 2026 status of the 44% deduction is not confirmed. The estimate applies the 44% deduction (cg_share 0.56). QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the gain that the federal QSBS rule excludes.",
+   "owner_note": "The estimate applies the 44% South Carolina deduction of tax year 2025. No state source confirms this deduction for tax year 2026. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://dor.sc.gov/income-tax-individual-income-tax-reform",
+   "checked": "2026-12-08"
+  },
+  "SD": {
+   "name": "South Dakota",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://dor.sd.gov/individuals/taxes/",
+   "checked": "2026-12-08"
+  },
+  "TN": {
+   "name": "Tennessee",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.065,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://www.tn.gov/revenue/taxes/hall-income-tax.html",
+   "checked": "2026-12-08"
+  },
+  "TX": {
+   "name": "Texas",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No corporate income tax rate on the fetched pages. Gross receipts and margin taxes are not modeled. No state tax on the gain.",
+   "owner_note": "The estimate includes no Texas corporate tax. It also does not include gross receipts or margin taxes.",
+   "source_url": "https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf",
+   "checked": "2026-12-08"
+  },
+  "UT": {
+   "name": "Utah",
+   "tax_year": 2026,
+   "rate": 0.0445,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0445,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf",
+   "checked": "2026-12-08"
+  },
+  "VA": {
+   "name": "Virginia",
+   "tax_year": 2026,
+   "rate": 0.0575,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.06,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-760-instructions-early-release.pdf",
+   "checked": "2026-12-08"
+  },
+  "VT": {
+   "name": "Vermont",
+   "tax_year": 2025,
+   "rate": 0.0875,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.085,
+   "qsbs_conforms": false,
+   "note": "Vermont capital gains exclusion of 40%, up to $350,000 (2026 Legislative Highlights). The estimate does not apply this deduction, because it has a dollar cap.",
+   "owner_note": "Vermont lets you exclude 40% of capital gain, up to $350,000. The estimate does not apply this exclusion.",
+   "source_url": "https://tax.vermont.gov/sites/tax/files/documents/TaxRateSched-2025.pdf",
+   "checked": "2026-12-08"
+  },
+  "WA": {
+   "name": "Washington",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.029,
+   "surtax_threshold": 1000000,
+   "surtax_base": "capital_gains",
+   "cg_only_rate": 0.07,
+   "cg_only_exemption": 290000,
+   "corporate_rate": 0,
+   "qsbs_conforms": false,
+   "note": "Capital gains excise tax on long-term gains above the standard deduction of $290,000 for 2026 (https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/do-you-owe-capital-gains-tax). Exemptions are in RCW 82.87.050; the fetched pages do not list them. The 7% excise applies to long-term gain above the standard deduction. The 2.9% extra rate applies to gain above 1000000. No corporate income tax rate on the fetched pages. Gross receipts and margin taxes are not modeled. QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "The estimate does not apply the exemptions from the Washington capital gains tax. The estimate includes no Washington corporate tax, gross receipts tax, or margin tax. No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-tiered-rates-washingtons-capital-gains-tax",
+   "checked": "2026-12-08"
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "tax_year": 2025,
+   "rate": 0.0765,
+   "cg_share": 0.7,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.079,
+   "qsbs_conforms": true,
+   "note": "Deduction for 30% of the net capital gain from assets held more than one year (Publication 103, https://www.revenue.wi.gov/DOR%20Publications/pb103.pdf). The estimate applies the 30% deduction (cg_share 0.7).",
+   "owner_note": "The 30% Wisconsin deduction applies only to assets that you held more than 1 year.",
+   "source_url": "https://www.revenue.wi.gov/Documents/2025-Tax-Update-Three-Slides.pdf",
+   "checked": "2026-12-08"
+  },
+  "WV": {
+   "name": "West Virginia",
+   "tax_year": 2026,
+   "rate": 0.0458,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.065,
+   "qsbs_conforms": false,
+   "note": "QSBS conformity not confirmed on a state page. The estimate assumes the state taxes the full gain.",
+   "owner_note": "No state source confirms the state rule for QSBS gain. The state tax includes the gain that the federal QSBS rule excludes.",
+   "source_url": "https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx",
+   "checked": "2026-12-08"
+  },
+  "WY": {
+   "name": "Wyoming",
+   "tax_year": 2026,
+   "rate": 0.0,
+   "cg_share": 1.0,
+   "surtax_rate": 0.0,
+   "surtax_threshold": 0,
+   "surtax_base": "income",
+   "cg_only_rate": 0.0,
+   "cg_only_exemption": 0,
+   "corporate_rate": 0.0,
+   "qsbs_conforms": true,
+   "note": "No individual income tax. No state tax on the gain.",
+   "owner_note": "",
+   "source_url": "https://www.wyo.gov/about-wyoming",
+   "checked": "2026-12-08"
+  }
+ }
+}

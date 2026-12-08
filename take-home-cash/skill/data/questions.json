@@ -1,0 +1,122 @@
+[
+  {
+    "key": "country",
+    "question": "In which country do you pay tax?",
+    "why": "The tool estimates the tax for the United States only. Outside the United States, you give your own tax rates.",
+    "type": "country"
+  },
+  {
+    "key": "formation",
+    "question": "How is your company taxed?",
+    "why": "The tax rules differ for each company type.",
+    "values": [
+      "c_corp",
+      "s_corp",
+      "partnership",
+      "sole"
+    ]
+  },
+  {
+    "key": "sale_type",
+    "question": "Does the buyer buy your shares or the assets of the company?",
+    "why": "The sale type changes how the gain is taxed.",
+    "values": [
+      "stock",
+      "asset"
+    ]
+  },
+  {
+    "key": "state",
+    "question": "In which state do you live on the closing date?",
+    "why": "Most states tax the gain from a sale.",
+    "type": "state_code"
+  },
+  {
+    "key": "filing_status",
+    "question": "What is your tax filing status?",
+    "why": "The filing status sets the tax brackets.",
+    "values": [
+      "single",
+      "mfj",
+      "hoh"
+    ]
+  },
+  {
+    "key": "other_income",
+    "question": "How much other income do you expect in each year of the deal?",
+    "why": "Other income pushes the sale gain into higher brackets.",
+    "type": "dollars"
+  },
+  {
+    "key": "ownership_pct",
+    "question": "What share of the company do you own?",
+    "why": "The tax estimate covers only your share of the price.",
+    "type": "percent"
+  },
+  {
+    "key": "acquired",
+    "question": "On what date did you get your shares or start the company?",
+    "why": "The holding time sets the tax rate on the gain.",
+    "type": "date"
+  },
+  {
+    "key": "close_date",
+    "question": "On what date do you expect the sale to close?",
+    "why": "The close date sets the first tax year.",
+    "type": "date"
+  },
+  {
+    "key": "basis",
+    "question": "What is your tax basis in the company?",
+    "why": "Basis is what you paid in. It lowers the taxable gain.",
+    "type": "dollars"
+  },
+  {
+    "key": "material_participation",
+    "question": "Do you work in the business each week as a main job?",
+    "why": "This fact decides if the net investment income tax applies to the gain.",
+    "type": "boolean"
+  },
+  {
+    "key": "c_to_s_recent",
+    "question": "Did the company change from a C corp to an S corp in the last 5 years?",
+    "why": "A recent change can add a corporate tax on part of the gain.",
+    "type": "boolean"
+  },
+  {
+    "key": "qsbs.original_issuance",
+    "question": "Did you get your shares from the company when it first issued them? Answer this only for a C corp in the US.",
+    "why": "This fact matters only for a C corp. It is one test for the small business stock exclusion.",
+    "type": "boolean"
+  },
+  {
+    "key": "qsbs.gross_assets_ok",
+    "question": "Did the company hold gross assets at or below the limit when it issued your shares? The limit is $50 million for shares issued before July 5, 2025, and $75 million for shares issued on or after July 5, 2025. Answer this only for a C corp in the US.",
+    "why": "This fact matters only for a C corp. It is one test for the small business stock exclusion.",
+    "type": "boolean"
+  },
+  {
+    "key": "qsbs.qualified_business",
+    "question": "Does the company run a business that the IRS allows for the small business stock exclusion? Answer this only for a C corp in the US.",
+    "why": "This fact matters only for a C corp. Some service businesses do not qualify.",
+    "type": "boolean"
+  },
+  {
+    "key": "overrides.federal_cg_rate",
+    "question": "Do you want to use your own federal capital gain rate? Leave this blank to use the tool rate. If the 3.8% net investment income tax applies to you, include it in your rate.",
+    "why": "Your advisor may give you a rate that differs from the estimate. With your rate, the tool adds no net investment income tax. That tax can apply to a C corp stock sale, or when you do not work in the business.",
+    "type": "rate_or_blank"
+  },
+  {
+    "key": "overrides.state_rate",
+    "question": "Do you want to use your own state tax rate? Leave this blank to use the tool rate.",
+    "why": "Your advisor may give you a rate that differs from the estimate.",
+    "type": "rate_or_blank"
+  },
+  {
+    "key": "overrides.ordinary_rate",
+    "question": "Do you want to use your own federal rate on ordinary income? Leave this blank to use the tool rate.",
+    "why": "Your advisor may give you a rate that differs from the estimate.",
+    "type": "rate_or_blank"
+  }
+]
