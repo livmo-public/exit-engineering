@@ -1,0 +1,118 @@
+period,account,account_type,amount,basis
+2025-01,Subscription Revenue,revenue,100000,accrual
+2025-01,Hosting,cogs,20000,accrual
+2025-01,Payroll,opex,50000,accrual
+2025-01,Depreciation,depreciation,800,accrual
+2025-01,Amortization,amortization,500,accrual
+2025-01,Interest Expense,interest,300,accrual
+2025-01,Income Tax,income_tax,1000,accrual
+2025-01,Other Income,other_income,700,accrual
+2025-01,Other Expense,other_expense,400,accrual
+2025-02,Subscription Revenue,revenue,100000,accrual
+2025-02,Hosting,cogs,20000,accrual
+2025-02,Payroll,opex,50000,accrual
+2025-02,Depreciation,depreciation,800,accrual
+2025-02,Amortization,amortization,500,accrual
+2025-02,Interest Expense,interest,300,accrual
+2025-02,Income Tax,income_tax,1000,accrual
+2025-02,Other Income,other_income,700,accrual
+2025-02,Other Expense,other_expense,400,accrual
+2025-03,Subscription Revenue,revenue,100000,accrual
+2025-03,Hosting,cogs,20000,accrual
+2025-03,Payroll,opex,50000,accrual
+2025-03,Depreciation,depreciation,800,accrual
+2025-03,Amortization,amortization,500,accrual
+2025-03,Interest Expense,interest,300,accrual
+2025-03,Income Tax,income_tax,1000,accrual
+2025-03,Other Income,other_income,700,accrual
+2025-03,Other Expense,other_expense,400,accrual
+2025-04,Subscription Revenue,revenue,100000,accrual
+2025-04,Hosting,cogs,20000,accrual
+2025-04,Payroll,opex,50000,accrual
+2025-04,Depreciation,depreciation,800,accrual
+2025-04,Amortization,amortization,500,accrual
+2025-04,Interest Expense,interest,300,accrual
+2025-04,Income Tax,income_tax,1000,accrual
+2025-04,Other Income,other_income,700,accrual
+2025-04,Other Expense,other_expense,400,accrual
+2025-05,Subscription Revenue,revenue,100000,accrual
+2025-05,Hosting,cogs,20000,accrual
+2025-05,Payroll,opex,50000,accrual
+2025-05,Depreciation,depreciation,800,accrual
+2025-05,Amortization,amortization,500,accrual
+2025-05,Interest Expense,interest,300,accrual
+2025-05,Income Tax,income_tax,1000,accrual
+2025-05,Other Income,other_income,700,accrual
+2025-05,Other Expense,other_expense,400,accrual
+2025-06,Subscription Revenue,revenue,100000,accrual
+2025-06,Hosting,cogs,20000,accrual
+2025-06,Payroll,opex,50000,accrual
+2025-06,Depreciation,depreciation,800,accrual
+2025-06,Amortization,amortization,500,accrual
+2025-06,Interest Expense,interest,300,accrual
+2025-06,Income Tax,income_tax,1000,accrual
+2025-06,Other Income,other_income,700,accrual
+2025-06,Other Expense,other_expense,400,accrual
+2025-07,Subscription Revenue,revenue,100000,accrual
+2025-07,Hosting,cogs,20000,accrual
+2025-07,Payroll,opex,50000,accrual
+2025-07,Depreciation,depreciation,800,accrual
+2025-07,Amortization,amortization,500,accrual
+2025-07,Interest Expense,interest,300,accrual
+2025-07,Income Tax,income_tax,1000,accrual
+2025-07,Other Income,other_income,700,accrual
+2025-07,Other Expense,other_expense,400,accrual
+2025-08,Subscription Revenue,revenue,100000,accrual
+2025-08,Hosting,cogs,20000,accrual
+2025-08,Payroll,opex,50000,accrual
+2025-08,Depreciation,depreciation,800,accrual
+2025-08,Amortization,amortization,500,accrual
+2025-08,Interest Expense,interest,300,accrual
+2025-08,Income Tax,income_tax,1000,accrual
+2025-08,Other Income,other_income,700,accrual
+2025-08,Other Expense,other_expense,400,accrual
+2025-09,Subscription Revenue,revenue,100000,accrual
+2025-09,Hosting,cogs,20000,accrual
+2025-09,Payroll,opex,50000,accrual
+2025-09,Depreciation,depreciation,800,accrual
+2025-09,Amortization,amortization,500,accrual
+2025-09,Interest Expense,interest,300,accrual
+2025-09,Income Tax,income_tax,1000,accrual
+2025-09,Other Income,other_income,700,accrual
+2025-09,Other Expense,other_expense,400,accrual
+2025-10,Subscription Revenue,revenue,100000,accrual
+2025-10,Hosting,cogs,20000,accrual
+2025-10,Payroll,opex,50000,accrual
+2025-10,Depreciation,depreciation,800,accrual
+2025-10,Amortization,amortization,500,accrual
+2025-10,Interest Expense,interest,300,accrual
+2025-10,Income Tax,income_tax,1000,accrual
+2025-10,Other Income,other_income,700,accrual
+2025-10,Other Expense,other_expense,400,accrual
+2025-11,Subscription Revenue,revenue,100000,accrual
+2025-11,Hosting,cogs,20000,accrual
+2025-11,Payroll,opex,50000,accrual
+2025-11,Depreciation,depreciation,800,accrual
+2025-11,Amortization,amortization,500,accrual
+2025-11,Interest Expense,interest,300,accrual
+2025-11,Income Tax,income_tax,1000,accrual
+2025-11,Other Income,other_income,700,accrual
+2025-11,Other Expense,other_expense,400,accrual
+2025-12,Subscription Revenue,revenue,100000,accrual
+2025-12,Hosting,cogs,20000,accrual
+2025-12,Payroll,opex,50000,accrual
+2025-12,Depreciation,depreciation,800,accrual
+2025-12,Amortization,amortization,500,accrual
+2025-12,Interest Expense,interest,300,accrual
+2025-12,Income Tax,income_tax,1000,accrual
+2025-12,Other Income,other_income,700,accrual
+2025-12,Other Expense,other_expense,400,accrual
+2026-01,Subscription Revenue,revenue,100000,accrual
+2026-01,Hosting,cogs,20000,accrual
+2026-01,Payroll,opex,50000,accrual
+2026-01,Depreciation,depreciation,800,accrual
+2026-01,Amortization,amortization,500,accrual
+2026-01,Interest Expense,interest,300,accrual
+2026-01,Income Tax,income_tax,1000,accrual
+2026-01,Other Income,other_income,700,accrual
+2026-01,Other Expense,other_expense,400,accrual
