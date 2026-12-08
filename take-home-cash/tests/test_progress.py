@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 
 import deal
+import engine
+import estimates
 import progress
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -197,3 +199,72 @@ def test_pending_lists_open_keys():
     state = _unapprove(_ready(), "offers.0.legal")
     assert progress.pending(state) == ["offers.0.legal"]
     assert progress.pending(_ready()) == []
+
+
+def _answer_facts(state, facts, basis_known):
+    """Stage 2 in questions.json order. A non-C corp gets QSBS false without a question."""
+    questions = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))
+    for question in questions:
+        key = "facts." + question["key"]
+        if key == "facts.basis" and not basis_known:
+            continue
+        if key.startswith("facts.qsbs.") and facts["formation"] != "c_corp":
+            state = progress.approve(state, key, False)
+            continue
+        state = progress.approve(state, key, _read({"facts": facts}, key))
+    return state
+
+
+def _record_offer(state, target):
+    """Stage 4 offer record: start values, the buyer's parts on top, add, then approve the parts."""
+    structure = json.loads((DATA / "structure.json").read_text(encoding="utf-8"))
+    offer = estimates.starting_offer(target["price"], structure)
+    offer = dict(offer, name=target["name"], **{k: target[k] for k in progress.OFFER_PART_KEYS})
+    deal.check_offer(offer)
+    state = progress.add_offer(state, offer)
+    index = len(state["offers"]) - 1
+    for key in progress.OFFER_PART_KEYS:
+        state = progress.approve(state, f"offers.{index}.{key}", offer[key])
+    return state, index
+
+
+@pytest.mark.parametrize("basis_known", [True, False])
+@pytest.mark.parametrize("ebitda", [1000000, None])
+def test_flow_from_new_state(basis_known, ebitda, rules):
+    sample = _sample()
+    state = dict(progress.new_state(), start_shown=True)
+    assert progress.gate_passed(state, 1, DATA)
+
+    state = _answer_facts(state, sample["facts"], basis_known)
+    assert progress.gate_passed(state, 2, DATA)
+    assert ("facts.basis" in progress.pending(state)) is not basis_known
+
+    for file_id in progress.FILE_IDS:
+        state = progress.set_file(state, file_id, "missing")
+    assert progress.gate_passed(state, 3, DATA)
+
+    target = sample["offers"][0]
+    state, index = _record_offer(state, target)
+    assert progress.gate_passed(state, 4, DATA)
+    assert not progress.gate_passed(state, 5, DATA)
+
+    for key in deal.OFFER_KEYS:
+        if key not in progress.OFFER_PART_KEYS:
+            state = progress.approve(state, f"offers.{index}.{key}", target[key])
+    if not basis_known:
+        bs = estimates.read_rows(FIXTURES / "bs.csv")
+        latest = max(row["period"] for row in bs)
+        estimate = estimates.basis_estimate(bs, latest, state["facts"]["formation"])
+        state = progress.approve(state, "facts.basis", estimate)
+    if ebitda is not None:
+        state = progress.approve(state, "business.ttm_ebitda", ebitda)
+        assert not progress.gate_passed(state, 5, DATA)
+        state = progress.approve(state, "business.growth_rate", 0.05)
+    assert progress.pending(state) == []
+    assert progress.gate_passed(state, 5, DATA)
+
+    result = engine.evaluate(state["offers"][0], state["facts"], rules, "likely")
+    if basis_known:
+        assert result.closing_cash == pytest.approx(2300000)
+    state = dict(state, results_shown=True)
+    assert all(progress.gate_passed(state, stage, DATA) for stage in progress.STAGES)

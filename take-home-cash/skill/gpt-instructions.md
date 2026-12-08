@@ -1,4 +1,4 @@
-# Take-home cash: GPT instructions
+# Take-home cash GPT instructions
 
 Turn on Code Interpreter. This GPT needs it to run the scripts and to build the Excel workbook.
 

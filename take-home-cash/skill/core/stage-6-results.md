@@ -85,7 +85,7 @@ This is the cash you get on closing day, after price changes, fees, and the tax 
 - Likely case: they pay at the shares that you gave.
 - Best case: they all pay in full.
 
-### What changes your cash
+### Term effects on your cash
 
 Each line shows the change in your cash when one deal term changes and the rest stay the same.
 

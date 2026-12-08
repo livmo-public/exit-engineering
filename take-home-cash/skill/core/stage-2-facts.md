@@ -28,8 +28,8 @@ This stage collects the owner facts that set the tax path. The owner approves ea
 
 - `formation`: `c_corp` is a C corp. `s_corp` is an S corp. `partnership` is an LLC that files as a partnership. `sole` is a single-member LLC or a sole owner.
 - `sale_type`: the value is `stock` or `asset`. If the offer does not say, record the type that the owner expects. Stage 6 shows the effect of the other type.
-- `country`: the tool makes a tax estimate for the US only.
-- If the owner pays tax outside the US, record the country code. Then ask for all 3 override rates from the owner's tax advisor. The tool needs all 3.
+- `country`: the only value is `US`. The tool supports the US only.
+- If the owner pays tax outside the US, say that the tool supports the US only. Do not continue to stage 3.
 - `basis`: if the owner does not know the basis, leave `facts.basis` blank and do not approve it. Stage 5 estimates it from the balance sheet.
 - `qsbs.*`: ask these 3 questions only when `formation` is `c_corp`.
 - For any other formation, do not ask them. Record each as false and approve it with `progress.approve(state, "facts.qsbs." + flag, False)`.
@@ -61,7 +61,7 @@ for text, passed in progress.gate_checklist(state, 2, DATA):
 
 ## Owner text
 
-### Why I ask these questions
+### Reasons for the questions
 
 The tax on a sale depends on your company type, the sale type, your state, and your other income.
 I ask one question at a time. I tell you why each fact matters.

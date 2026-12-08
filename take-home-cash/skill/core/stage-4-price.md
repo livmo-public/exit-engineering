@@ -7,20 +7,19 @@ This stage records the price and the payment parts of each offer. Without an off
 ## Steps for the model
 
 1. Load the state. Check that the stage 3 gate passed. If it did not, return to stage 3.
-2. If F1 has the status `uploaded`, follow "With an offer". Else follow "Without an offer".
-3. Define each deal term the first time it appears. Use `core/terms.md`.
+2. If F1 has the status `uploaded`, follow "Offer from a buyer". Else follow "Rough price and starting structure".
+3. Then follow "Offer record" for each offer, in the order of its steps.
+4. Define each deal term the first time it appears. Use `core/terms.md`.
 
-### With an offer
+### Offer from a buyer
 
 1. Read each offer. The state holds up to 3 offers.
 2. Read these parts from each offer: `price`, `cash_at_close`, `holdback_amount`, `holdback_months`, `earnout_max`, `earnout_years`.
 3. Also read `note_amount`, `note_years`, `note_rate`, `note_after_bank`, `rollover_value`, `retention_amount`, `retention_years`.
 4. Use dollars at 100% of the company. Use a number from 0 to 1 for a rate.
 5. If the offer does not state a part, ask the owner. A part that the offer does not have is 0.
-6. Show each part back to the owner, one part at a time. Quote the line in the offer that gives it.
-7. Approve each part after a clear yes, with `progress.approve(state, "offers.0.price", value)`.
 
-### Without an offer
+### Rough price and starting structure
 
 1. Ask if the business is a SaaS business. Approve the answer as `business.is_saas`.
 2. Get the TTM revenue with `estimates.ttm(estimates.read_rows("work/pl.csv"))`. Without F3, ask the owner. Approve it as `business.ttm_revenue`.
@@ -32,18 +31,22 @@ This stage records the price and the payment parts of each offer. Without an off
 8. Ask the owner to choose a price. Then run `estimates.starting_offer(price, structure)` with the data in `data/structure.json`.
 9. Show the structure: `cash_pct`, `holdback_pct` for `holdback_months`, and `earnout_pct` over `earnout_years`.
 10. Say the `label` from `data/structure.json` word for word: "A starting point to edit, not a market statistic."
-11. Say the `source`. Ask the owner to approve or change each part. Approve each part as in "With an offer".
+11. Say the `source`. Ask the owner to approve or change each part.
 
-### Offer check
+### Offer record
 
-1. The offer needs every key in `deal.OFFER_KEYS`. Stage 5 estimates the keys that are not payment parts.
-2. Until stage 5, give those keys the start values from `estimates.starting_offer`. Do not approve them.
-3. Tell the owner that stage 5 replaces each start value with a number that the owner approves.
-4. Add each offer with `progress.add_offer(state, offer)`. Save the state with `deal.save_state`.
+1. Make the offer dict with `estimates.starting_offer(price, structure)`. For an offer from a buyer, use its headline price.
+2. For an offer from a buyer, replace each of the 13 parts with the value from the offer. Set `name` to the offer name.
+3. The offer needs every key in `deal.OFFER_KEYS`. The other keys keep their start values until stage 5. Do not approve them.
+4. Tell the owner that stage 5 replaces each start value with a number that the owner approves.
 5. Run `deal.check_offer(offer)`. If it raises `InputError`, show the message in plain words.
 6. If the price is not the sum of the parts, ask the owner which part to fix.
-7. Rollover equity is not cash. Say that the results show it on its own line.
-8. Show the gate checklist. If every item passes, set `state["stage"]` to 5. Save the state and open stage 5.
+7. Add the offer with `progress.add_offer(state, offer)`. Its index is `len(state["offers"]) - 1`.
+8. Show each part back to the owner, one part at a time. Quote the line in the offer that gives it.
+9. After a clear yes, approve the part with `progress.approve(state, f"offers.{index}.{key}", value)`.
+10. Save the state with `deal.save_state` after each approval.
+11. Rollover equity is not cash. Say that the results show it on its own line.
+12. Show the gate checklist. If every item passes, set `state["stage"]` to 5. Save the state and open stage 5.
 
 Code for the starting offer and the gate check:
 

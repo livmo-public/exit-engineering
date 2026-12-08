@@ -37,18 +37,19 @@ This stage estimates each number that the engine reads. The owner approves each 
 18. Keep number inputs: `ttm_ebitda` is the `ebitda` value of `estimates.ttm(pl)`: revenue less `cogs` and `opex`.
 19. Ask the owner for `growth_rate`, a yearly rate such as 0.05. No script estimates it.
 20. Ask if the keep number shows the year-5 business value. Approve the answer as `business.include_exit_value`.
-21. The keep number is used when `business.ttm_ebitda` has a value. If the owner does not want it, leave `ttm_ebitda` blank.
+21. The skill uses the keep number when `business.ttm_ebitda` has a value. If the owner does not want it, leave `ttm_ebitda` blank.
 
 ### Tax estimate
 
 1. When `progress.pending(state)` is empty, load the rules with `tax.load_rules`.
 2. Run `engine.evaluate(offer, state["facts"], rules, "likely")` for each offer.
-3. Show the tax for each year from 0 to 5: `fed_cg`, `fed_ord`, `niit`, `state`, and `tax`.
-4. Put this label on every tax line, word for word: "Estimate. Confirm with a tax advisor."
-5. Show each text in `flags` word for word. Then explain it in one plain sentence.
-6. If an owner rate override is set, say which tax line it replaces.
-7. Never call the estimate a tax return. Give no tax, legal, or accounting advice.
-8. Show the gate checklist. If every item passes, set `state["stage"]` to 6. Save the state and open stage 6.
+3. If it raises `InputError`, show the message in plain words. Return to the stage that holds the field, and fix it with the owner.
+4. Show the tax for each year from 0 to 5: `fed_cg`, `fed_ord`, `niit`, `state`, and `tax`.
+5. Put this label on every tax line, word for word: "Estimate. Confirm with a tax advisor."
+6. Show each text in `flags` word for word. Then explain it in one plain sentence.
+7. If the owner gave a rate override, say which tax line it replaces.
+8. Never call the estimate a tax return. Give no tax, legal, or accounting advice.
+9. Show the gate checklist. If every item passes, set `state["stage"]` to 6. Save the state and open stage 6.
 
 Code for the estimates, the tax estimate, and the gate check:
 
@@ -83,7 +84,7 @@ for text, passed in progress.gate_checklist(state, 5, DATA):
 
 ## Owner text
 
-### How the estimates work
+### Estimate method
 
 I estimate each number from your files. For each number, I show the formula and the line in your file that it comes from.
 You approve each number, or you give me another number. I use only the numbers that you approve.
