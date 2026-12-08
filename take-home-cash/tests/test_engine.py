@@ -87,6 +87,18 @@ def test_sample_math_with_simple_rules(simple_rules):
     assert results["best"].total_cash == approx(3368750)
 
 
+def test_niit_gate_on_brackets(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["overrides"]["federal_cg_rate"] = None
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert result.years[0]["fed_cg"] == approx(480000)
+    assert result.years[0]["niit"] == approx(0)
+    assert result.years[0]["tax"] == approx(600000)
+    facts["material_participation"] = False
+    passive = engine.evaluate(offer, facts, simple_rules)
+    assert passive.years[0]["niit"] == approx(0.038 * 2400000)
+
+
 def test_years_carry_every_line(simple_rules):
     facts, offer, _ = simple_sample()
     result = engine.evaluate(offer, facts, simple_rules)
