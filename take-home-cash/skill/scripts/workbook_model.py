@@ -88,8 +88,8 @@ def state_tax(gain: str, income: str, exemption: str, layout: lay.RulesLayout) -
 
 
 def federal_cg(normal: str, rate28: str, base: str, layout: lay.RulesLayout) -> str:
-    """tax.federal_cg: the normal gain stacks on base; the 28% part uses its own rate."""
-    start = f"MAX(0,{base})"
+    """tax.federal_cg: the normal gain stacks on base plus the 28% gain (IRC 1(h)(1)(B))."""
+    start = f"MAX(0,{base})+MAX(0,{rate28})"
     stacked = f"{start}+MAX(0,{normal})"
     return (f"{bracket_tax('capital_gain', stacked, layout)}"
             f"-{bracket_tax('capital_gain', start, layout)}"

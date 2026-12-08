@@ -183,3 +183,10 @@ def test_qsbs_only_in_the_us(simple_rules, country):
 @pytest.mark.parametrize("country", ["usa", " United States ", "U.S."])
 def test_qsbs_us_aliases(simple_rules, country):
     assert tax.qsbs_percent(qsbs_facts(country=country), simple_rules) == (1.0, 10000000)
+
+
+def test_normal_gain_stacks_on_the_28_percent_gain(simple_rules):
+    """M2: IRC 1(h)(1): the normal gain stacks on ordinary income plus the 28% gain."""
+    # Normal gain from 60,000 to 110,000: 10,000 above the 100,000 bound at 20%.
+    got = tax.federal_cg(50000, 60000, 0, "single", simple_rules)
+    assert got == pytest.approx(0.2 * 10000 + 0.28 * 60000)

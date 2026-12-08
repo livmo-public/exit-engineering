@@ -55,9 +55,14 @@ def federal_ordinary(amount, other, filing, rules):
 
 
 def federal_cg(normal, rate28, base, filing, rules):
-    """Capital gain tax. The normal gain stacks on base; the 28% part uses its own rate."""
+    """Capital gain tax. The 28% part uses its own rate.
+
+    The stack order follows IRC 1(h)(1)(B) and the IRS Schedule D Tax Worksheet: ordinary
+    income (base) first, then the 28% gain, then the normal gain. The 0%, 15%, and 20%
+    bands apply to the normal gain above base plus the 28% gain.
+    """
     brackets = _brackets(rules, "capital_gain", filing)
-    start = _positive(base)
+    start = _positive(base) + _positive(rate28)
     stacked = bracket_tax(start + _positive(normal), brackets) - bracket_tax(start, brackets)
     return stacked + rules["federal"]["rate_28"] * _positive(rate28)
 

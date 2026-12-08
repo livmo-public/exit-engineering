@@ -369,3 +369,17 @@ def test_seven_month_hold(simple_rules):
     facts["overrides"]["federal_cg_rate"] = 0.37
     result = engine.evaluate(offer, facts, simple_rules)
     assert result.years[0]["fed_cg"] == approx(0.37 * result.years[0]["cg"])
+
+
+def test_partial_qsbs_above_the_cap_stacks(simple_rules):
+    """M2: a 50% QSBS window and a gain above the 15,000,000 cap."""
+    facts = plain_facts(formation="c_corp", acquired="2025-08-01", close_date="2029-01-01",
+                        basis=0)
+    facts["qsbs"] = {"original_issuance": True, "gross_assets_ok": True, "qualified_business": True}
+    result = engine.evaluate(cash_offer(20000000), facts, simple_rules)
+    year = result.years[0]
+    assert year["excl"] == approx(7500000)
+    assert year["rate28"] == approx(7500000)
+    assert year["normal"] == approx(5000000)
+    # The 28% gain fills the 0% band, so all of the normal gain takes 20%.
+    assert year["fed_cg"] == approx(0.28 * 7500000 + 0.2 * 5000000)
