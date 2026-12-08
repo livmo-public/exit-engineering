@@ -19,7 +19,10 @@ from helpers import cell_value, error_cells, recalculate
 FIXTURES = Path(__file__).parent / "fixtures"
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = "sample_state"
-OTHER_PATHS = ("state_ca_qsbs", "state_ny_c_corp_asset", "state_wa_partnership_asset")
+OTHER_PATHS = ("state_ca_qsbs", "state_ny_c_corp_asset", "state_wa_partnership_asset",
+               # QSBS window with 3 pairs (75% after about 4 years) in a state that follows
+               # QSBS; one QSBS fact is false, so the qsbs_met term column is built.
+               "state_nj_qsbs_partial")
 TOTAL_KEYS = ("closing_cash", "total_cash", "total_tax", "total_fees", "rollover_value", "cash_kept")
 TABS = ("Start", "Owner facts", "Inputs", "Tax rules", "Model", "Waterfall", "Cases", "Timeline",
         "What changes the cash", "Compare", "Keep", "Terms", "Sources")
