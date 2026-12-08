@@ -472,6 +472,18 @@ def test_override_niit_flag(formation, participates, shown):
     assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
 
 
+@pytest.mark.parametrize("name", ["FLAG_C_CORP_ASSET", "FLAG_QSBS", "FLAG_C_TO_S", "FLAG_ROLLOVER",
+                                  "FLAG_OVERRIDE", "FLAG_OVERRIDE_NIIT", "FLAG_STATE_QSBS"])
+def test_tax_flags_carry_the_tax_label(name):
+    """Every flag that states a tax effect ends with the tax label."""
+    assert getattr(engine, name).endswith(" " + engine.TAX_LABEL), name
+
+
+def test_note_after_bank_flag_has_no_tax_label():
+    """The seller note flag is about payment risk, not tax."""
+    assert engine.TAX_LABEL not in engine.FLAG_NOTE_AFTER_BANK
+
+
 def test_override_flag_carries_the_tax_label():
     """P-4a: the owner rate override flag ends with the tax label."""
     assert engine.FLAG_OVERRIDE.endswith(" " + engine.TAX_LABEL)

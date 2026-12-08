@@ -38,20 +38,24 @@ FLAG_NOTE_AFTER_BANK = (
     "The seller note is paid after the bank loan. "
     "If the business cannot pay the bank, the note can stop."
 )
+# Every flag that states a tax effect ends with TAX_LABEL. The seller note flag is about
+# payment risk, so it has no label.
+TAX_LABEL = "Estimate. Confirm with a tax advisor."
 FLAG_C_TO_S = (
-    "C to S conversion in the last 5 years: built-in gains tax can apply. "
-    "Confirm with a tax advisor."
+    "C to S conversion in the last 5 years: built-in gains tax can apply. " + TAX_LABEL
 )
 FLAG_ROLLOVER = (
     "Rollover equity is present. It is not cash. "
-    "Confirm the tax deferral with a tax advisor."
+    "The estimate puts no tax on it at closing. " + TAX_LABEL
 )
 FLAG_C_CORP_ASSET = (
     "C corp asset sale: the corporation pays tax on the sale, "
-    "and the owner pays tax again on the payout (two levels of tax)."
+    "and the owner pays tax again on the payout (two levels of tax). " + TAX_LABEL
 )
-FLAG_QSBS = "QSBS applied: part of the gain has no federal tax. Confirm that the stock qualifies."
-TAX_LABEL = "Estimate. Confirm with a tax advisor."
+FLAG_QSBS = (
+    "QSBS applied: part of the gain has no federal tax. Confirm that the stock qualifies. "
+    + TAX_LABEL
+)
 FLAG_OVERRIDE = (
     "Owner rate override used: an owner rate replaces the estimate for that tax. " + TAX_LABEL
 )

@@ -287,14 +287,18 @@ def test_files_json_keys():
 # P-2: the owner sees owner_note in the state note flag. The research note stays in "note".
 OWNER_NOTE_BANNED = ("fetched", "page", "modeled", "schema", "cg_share", "research")
 PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being)\s+(?:not\s+)?\w+ed\b", re.I)
+# One fact per sentence: no "because" clause and no second fact after ", and" or ", but".
+JOINED = re.compile(r"\bbecause\b|, (?:and|but)\b|\bbut not\b", re.I)
+MAX_OWNER_SENTENCES = 4
 
 
 def owner_note_problems(text):
     """ASD-STE100 checks for one owner_note. An empty note passes."""
     problems = []
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
-    if len(sentences) > 3:
-        problems.append("more than 3 sentences")
+    if len(sentences) > MAX_OWNER_SENTENCES:
+        problems.append(f"more than {MAX_OWNER_SENTENCES} sentences")
+    problems += [f"joined facts: {m.group(0)}" for m in JOINED.finditer(text)]
     problems += [f"long: {s}" for s in sentences if len(s.split()) > 25]
     problems += [f"banned word: {w}" for w in OWNER_NOTE_BANNED if w in text.lower()]
     problems += [f"mark: {m}" for m in (";", "—", "–") if m in text]
@@ -309,7 +313,10 @@ def test_owner_note_checks_find_problems():
     assert owner_note_problems("The estimate does not apply this deduction.") == []
     assert owner_note_problems("Gross receipts taxes are not modeled.")
     assert owner_note_problems("A rule; another rule.")
-    assert owner_note_problems("One. Two. Three. Four.")
+    assert owner_note_problems("One. Two. Three. Four. Five.")
+    assert owner_note_problems("The tax includes it, because no source confirms the rule.")
+    assert owner_note_problems("Washington has exemptions, and the estimate does not apply them.")
+    assert owner_note_problems("Hawaii allows the 50% exclusion, but not the 75% exclusion.")
     assert owner_note_problems(" ".join(["word"] * 26) + ".")
     assert owner_note_problems("The fetched pages say so.")
 
@@ -328,5 +335,8 @@ def test_owner_notes_keep_the_rules_that_change_the_tax(rules):
         assert "corporate tax" in states[code]["owner_note"], code
     for code in ("VT", "NM", "OK"):
         assert "The estimate does not apply this" in states[code]["owner_note"], code
+    rhode_island = states["RI"]["owner_note"]
+    assert rhode_island.startswith("From tax year 2027, Rhode Island taxes")
+    assert "excludes from tax year" not in rhode_island
     for code in ("AK", "FL", "SD", "TN", "WY", "CA", "IL", "NJ", "OR"):
         assert states[code]["owner_note"] == "", code
