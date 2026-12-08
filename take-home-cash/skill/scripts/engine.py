@@ -309,8 +309,8 @@ def evaluate(offer: dict, facts: dict, rules: dict, case: str = "likely") -> Res
         total_cash=sum(year["cash"] for year in years),
         total_tax=sum(year["tax"] for year in years),
         total_fees=sum(year["fees"] for year in years),
-        rollover_value=offer["rollover_value"],
-        cash_kept=offer["cash_kept"],
+        rollover_value=ctx.own * offer["rollover_value"],
+        cash_kept=ctx.own * offer["cash_kept"],
         flags=_flags(offer, facts, ctx),
     )
 
@@ -360,7 +360,10 @@ def _term_applies(term_id: str, facts: dict) -> bool:
 
 
 def term_effects(offer: dict, facts: dict, rules: dict) -> list[Effect]:
-    """Likely-case change in closing and total cash for each term that changes the offer."""
+    """Likely-case change in closing and total cash for each term that changes the offer.
+
+    A term whose scenario raises InputError is left out; the other terms are returned.
+    """
     base = evaluate(offer, facts, rules, "likely")
     effects = []
     for term_id, label in TERM_CHANGES:
@@ -369,7 +372,11 @@ def term_effects(offer: dict, facts: dict, rules: dict) -> list[Effect]:
         new_offer, new_facts = apply_term(term_id, offer, facts)
         if new_offer == offer and new_facts == facts:
             continue
-        term = evaluate(new_offer, new_facts, rules, "likely")
+        try:
+            term = evaluate(new_offer, new_facts, rules, "likely")
+        except InputError:
+            # The term scenario lacks data (for example a null state corporate rate).
+            continue
         effects.append(Effect(
             id=term_id,
             label=label,
@@ -437,13 +444,21 @@ def _exit_value_after_tax(value: float, offer: dict, facts: dict, rules: dict) -
 
 
 def keep_number(business: dict, offer: dict, facts: dict, rules: dict) -> Keep:
-    """After-tax profit for years 1 to 5 if the owner keeps the business."""
+    """After-tax profit for years 1 to 5 if the owner keeps the business.
+
+    Profit is the owner's share before tax: ttm_ebitda * (1 + growth_rate) ** t * ownership_pct.
+    Pass-through: federal ordinary tax and state tax, no NIIT. C corp: corporate tax
+    (federal plus state corporate rate), then the rest as a qualified dividend: federal
+    capital gain brackets, NIIT, and state tax with the dividend taxed as ordinary income.
+    The exit value uses the company profit in year 5; evaluate applies ownership_pct.
+    """
     deal.check_facts(facts, rules)
     deal.check_offer(offer)
     ebitda, growth, include_exit = _business_numbers(business)
     profits = tuple(ebitda * (1 + growth) ** t for t in range(1, deal.HORIZON + 1))
     after_tax = _c_corp_after_tax if facts["formation"] == "c_corp" else _pass_through_after_tax
-    kept = tuple(after_tax(profit, facts, rules) for profit in profits)
+    own = facts["ownership_pct"]
+    kept = tuple(after_tax(own * profit, facts, rules) for profit in profits)
     exit_value = None
     if include_exit and ebitda > 0:
         value = offer["price"] / ebitda * profits[-1]

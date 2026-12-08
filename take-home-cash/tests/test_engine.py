@@ -231,6 +231,18 @@ def test_qsbs_term_only_for_c_corp_stock(simple_rules):
     assert "stock_to_asset" not in ids
 
 
+def test_term_effects_skip_term_without_data(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["formation"] = "c_corp"
+    facts["state"] = "CC"
+    new_offer, new_facts = engine.apply_term("stock_to_asset", offer, facts)
+    with pytest.raises(InputError, match="CC"):
+        engine.evaluate(new_offer, new_facts, simple_rules)
+    ids = {effect.id for effect in engine.term_effects(offer, facts, simple_rules)}
+    assert "stock_to_asset" not in ids
+    assert {"qsbs_met", "dr_not_debt", "peg_to_actual"} <= ids
+
+
 def test_rollover_and_cash_kept_outside_totals(simple_rules):
     facts, offer, _ = simple_sample()
     base = engine.evaluate(offer, facts, simple_rules)
@@ -241,6 +253,10 @@ def test_rollover_and_cash_kept_outside_totals(simple_rules):
     assert result.rollover_value == approx(500000)
     assert result.cash_kept == approx(100000)
     assert any("Rollover" in flag for flag in result.flags)
+    facts["ownership_pct"] = 0.5
+    half = engine.evaluate(changed, facts, simple_rules)
+    assert half.rollover_value == approx(250000)
+    assert half.cash_kept == approx(50000)
 
 
 def test_note_interest_and_holdback_year(simple_rules):
@@ -290,6 +306,10 @@ def test_keep_number_pass_through(simple_rules):
         assert value == approx(100000 - 10000 - 5000)
     assert keep.total == approx(5 * 85000)
     assert keep.exit_value_after_tax is None
+    half = engine.keep_number(business, offer, dict(facts, ownership_pct=0.5), simple_rules)
+    # Owner share 50,000: 10% federal and 5% state.
+    for value in half.profit_after_tax:
+        assert value == approx(50000 - 5000 - 2500)
 
 
 def test_keep_number_c_corp(simple_rules):
@@ -301,6 +321,10 @@ def test_keep_number_c_corp(simple_rules):
     # 26% corporate tax, then a 74,000 dividend: 0% federal bracket, no NIIT, 5% state.
     for value in keep.profit_after_tax:
         assert value == approx(74000 - 3700)
+    half = engine.keep_number(business, offer, dict(facts, ownership_pct=0.5), simple_rules)
+    # Owner share 50,000: 13,000 corporate tax, then a 37,000 dividend at 5% state.
+    for value in half.profit_after_tax:
+        assert value == approx(37000 - 1850)
 
 
 def test_keep_number_exit_value(simple_rules):
