@@ -2,3 +2,5 @@
 examples/**/*.csv -text
 examples/**/*.json -text
 examples/**/*.md -text
+# Data files must match their sources byte for byte on a Windows checkout.
+skill/data/*.json -text
