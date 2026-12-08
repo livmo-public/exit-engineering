@@ -282,3 +282,51 @@ def test_files_json_keys():
         assert set(keys) <= known, (file_id, set(keys) - known)
         assert len(keys) == len(set(keys)), file_id
     assert "ordinary_part" in gives["F2"] and "ordinary_part" not in gives["F1"]
+
+
+# P-2: the owner sees owner_note in the state note flag. The research note stays in "note".
+OWNER_NOTE_BANNED = ("fetched", "page", "modeled", "schema", "cg_share", "research")
+PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being)\s+(?:not\s+)?\w+ed\b", re.I)
+
+
+def owner_note_problems(text):
+    """ASD-STE100 checks for one owner_note. An empty note passes."""
+    problems = []
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    if len(sentences) > 3:
+        problems.append("more than 3 sentences")
+    problems += [f"long: {s}" for s in sentences if len(s.split()) > 25]
+    problems += [f"banned word: {w}" for w in OWNER_NOTE_BANNED if w in text.lower()]
+    problems += [f"mark: {m}" for m in (";", "—", "–") if m in text]
+    problems += [f"passive: {m.group(0)}" for m in PASSIVE.finditer(text)]
+    if text and not text.endswith("."):
+        problems.append("no full stop at the end")
+    return problems
+
+
+def test_owner_note_checks_find_problems():
+    assert owner_note_problems("") == []
+    assert owner_note_problems("The estimate does not apply this deduction.") == []
+    assert owner_note_problems("Gross receipts taxes are not modeled.")
+    assert owner_note_problems("A rule; another rule.")
+    assert owner_note_problems("One. Two. Three. Four.")
+    assert owner_note_problems(" ".join(["word"] * 26) + ".")
+    assert owner_note_problems("The fetched pages say so.")
+
+
+def test_every_state_has_an_owner_note(rules):
+    for code, row in rules["states"].items():
+        assert isinstance(row.get("owner_note"), str), code
+        assert owner_note_problems(row["owner_note"]) == [], (code, owner_note_problems(row["owner_note"]))
+
+
+def test_owner_notes_keep_the_rules_that_change_the_tax(rules):
+    states = rules["states"]
+    assert "$10,000,000" in states["AR"]["owner_note"]
+    assert "December 31, 2011" in states["AZ"]["owner_note"]
+    for code in ("NV", "TX", "WA", "OH"):
+        assert "corporate tax" in states[code]["owner_note"], code
+    for code in ("VT", "NM", "OK"):
+        assert "The estimate does not apply this" in states[code]["owner_note"], code
+    for code in ("AK", "FL", "SD", "TN", "WY", "CA", "IL", "NJ", "OR"):
+        assert states[code]["owner_note"] == "", code

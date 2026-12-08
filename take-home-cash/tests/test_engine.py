@@ -416,15 +416,27 @@ def _real_rules():
 
 
 def test_state_note_flag():
-    """I3: the engine shows the state note as a flag when the note is not empty."""
+    """I3 and P-2: the state note flag shows the owner_note, not the research note."""
     rules = _real_rules()
     facts = plain_facts(state="WI")
     flags = engine.evaluate(cash_offer(1000000), facts, rules).flags
-    note = rules["states"]["WI"]["note"]
+    note = rules["states"]["WI"]["owner_note"]
+    assert note and note != rules["states"]["WI"]["note"]
     assert engine.FLAG_STATE_NOTE + note + " " + engine.TAX_LABEL in flags
-    facts = plain_facts(state="CA")
-    flags = engine.evaluate(cash_offer(1000000), facts, rules).flags
-    assert not any(flag.startswith(engine.FLAG_STATE_NOTE) for flag in flags)
+    assert not any(rules["states"]["WI"]["note"] in flag for flag in flags)
+    # AK has a research note and an empty owner_note: no flag.
+    for code in ("CA", "AK"):
+        flags = engine.evaluate(cash_offer(1000000), plain_facts(state=code), rules).flags
+        assert not any(flag.startswith(engine.FLAG_STATE_NOTE) for flag in flags), code
+
+
+def test_state_rate_override_note_flag():
+    """P-2: with an owner state rate, the flag shows the override note."""
+    facts = plain_facts(state="NY")
+    facts["overrides"]["state_rate"] = 0.05
+    flags = engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
+    import tax
+    assert engine.FLAG_STATE_NOTE + tax.OVERRIDE_NOTE + " " + engine.TAX_LABEL in flags
 
 
 def _qsbs_owner(state):

@@ -62,7 +62,8 @@ FLAG_OVERRIDE_NIIT = (
 FLAG_STATE_QSBS = (
     "Your state may tax the gain that the federal QSBS rule excludes. " + TAX_LABEL
 )
-# The state note flag is this prefix, the note of the state row, a space, and TAX_LABEL.
+# The state note flag is this prefix, the owner_note of the state row, a space, and TAX_LABEL.
+# An empty owner_note gives no flag. The research "note" stays on the Tax rules tab only.
 FLAG_STATE_NOTE = "State note: "
 
 # The exit value is taxed as an all-cash stock sale with no adjustments and no costs.
@@ -306,7 +307,7 @@ def _flags(offer: dict, facts: dict, ctx: _Context) -> tuple:
          FLAG_OVERRIDE_NIIT),
         (ctx.qsbs_p > 0 and not ctx.state_rules["qsbs_conforms"], FLAG_STATE_QSBS),
     )
-    note = ctx.state_rules.get("note") or ""
+    note = ctx.state_rules.get("owner_note") or ""
     flags = tuple(text for active, text in checks if active)
     return flags + ((f"{FLAG_STATE_NOTE}{note} {TAX_LABEL}",) if note else ())
 

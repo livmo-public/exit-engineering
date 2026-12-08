@@ -339,11 +339,12 @@ def _states_table(ws, rules: dict, row: int) -> tuple[dict, int]:
         data.append([code, values["name"]] + [values[key] for key in STATE_COLUMNS]
                     + [f'=IF(A{r}={state_cell},1,0)', values.get("tax_year"),
                        values.get("source_url"), values.get("checked"), values.get("note"),
-                       _iso_date(values.get(tax.DATE_RULE_KEY))])
+                       _iso_date(values.get(tax.DATE_RULE_KEY)), values.get("owner_note")])
     data.append(["No match", "State not in the table (set an owner state rate)",
-                 0, 0, 0, 0, "income", 0, 0, 0, False, 1, None, None, None, None, None])
+                 0, 0, 0, 0, "income", 0, 0, 0, False, 1, None, None, None, None, None, None])
     header = (["Code", "Name"] + list(STATE_COLUMNS)
-              + ["Match", "Tax year", "Source", "Checked", "Note", "Gain share only if acquired after"])
+              + ["Match", "Tax year", "Source", "Checked", "Note", "Gain share only if acquired after",
+                 "Owner note"])
     first = _write_table(ws, row, "States (the last row catches no match)", header, data)
     last = first + len(data) - 1
     for key in ("rate", "cg_share", "surtax_rate", "cg_only_rate", "corporate_rate"):
@@ -355,6 +356,7 @@ def _states_table(ws, rules: dict, row: int) -> tuple[dict, int]:
     at["note"] = f"$P${first}:$P${last}"
     _format_range(ws, "Q", first, last, DATE_FORMAT)
     at["share_after"] = f"$Q${first}:$Q${last}"
+    at["owner_note"] = f"$R${first}:$R${last}"
     return at, last + 3
 
 
@@ -434,10 +436,11 @@ def _active_formulas(layout: lay.RulesLayout, fed: dict, qsbs: dict, states: dic
         "cg_only_rate": state_value("cg_only_rate", "0"),
         "cg_only_exemption": state_value("cg_only_exemption", "0"),
         "qsbs_conforms": state_value("qsbs_conforms", "FALSE"),
-        # A blank note cell reads as 0 through INDEX, so the formula tests it for "" first.
+        # The flag shows the owner note. A blank cell reads as 0 through INDEX, so the
+        # formula tests it for "" first.
         "state_note": (f'=IF({setting},"{tax.OVERRIDE_NOTE}",'
-                       f'IF(INDEX({_r(states["note"])},{a["state_row"]})="","",'
-                       f'INDEX({_r(states["note"])},{a["state_row"]})))'),
+                       f'IF(INDEX({_r(states["owner_note"])},{a["state_row"]})="","",'
+                       f'INDEX({_r(states["owner_note"])},{a["state_row"]})))'),
         "state_corporate_rate": f"=INDEX({_r(states['corporate_rate'])},{a['state_row']})",
         "federal_corporate_rate": f"={_r(fed['corporate'])}", "rate_28": f"={_r(fed['rate_28'])}",
         "niit_rate": f"={_r(fed['niit_rate'])}",
@@ -535,7 +538,7 @@ def write_rules(ws, rules: dict, layout: lay.RulesLayout) -> None:
     formulas = _active_formulas(layout, fed, qsbs, states, rules["states"], leap)
     _write_active(ws, layout, formulas, fed)
     _widths(ws, {"A": 40, "B": 16, "C": 14, "D": 16, "E": 12, "F": 14, "G": 14, "H": 12,
-                 "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60, "Q": 16})
+                 "I": 14, "J": 14, "K": 14, "L": 12, "M": 10, "N": 40, "O": 12, "P": 60, "Q": 16, "R": 60})
 
 
 # ---------------------------------------------------------------- Terms and Sources

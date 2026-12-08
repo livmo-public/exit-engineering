@@ -29,7 +29,7 @@ This stage shows the cash on closing day and the total cash in 3 cases. It also 
 ### Flags
 
 1. Show each text in `flags` of the likely result word for word. Then explain it in one plain sentence.
-2. The flags include the state note of the owner's state and the QSBS state flag. Show them with the cases.
+2. The flags can include a state note for the owner's state and the QSBS state flag. Show them with the cases.
 
 ### Term effects
 

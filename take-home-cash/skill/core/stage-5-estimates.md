@@ -51,7 +51,7 @@ This stage estimates each number that the engine reads. The owner approves each 
 4. Show the tax for each year from 0 to 5: `fed_cg`, `fed_ord`, `niit`, `state`, and `tax`.
 5. Put this label on every tax line, word for word: "Estimate. Confirm with a tax advisor."
 6. Show each text in `flags` word for word. Then explain it in one plain sentence.
-7. The flags include the state note of the owner's state and the QSBS state flag. Show them too.
+7. The flags can include a state note for the owner's state and the QSBS state flag. Show them too.
 8. The QSBS state flag says that the state may tax the gain that the federal QSBS rule excludes.
 9. If the owner gave a rate override, say which tax line it replaces.
 10. With a federal capital gain override, the tool adds no net investment income tax. A flag tells the owner to include it.

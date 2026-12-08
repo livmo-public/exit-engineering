@@ -135,6 +135,7 @@ def state_rules_for(facts, rules):
             "corporate_rate": real["corporate_rate"] if real is not None else 0,
             "qsbs_conforms": False,
             "note": OVERRIDE_NOTE,
+            "owner_note": OVERRIDE_NOTE,
         }
     if real is None:
         raise InputError(
