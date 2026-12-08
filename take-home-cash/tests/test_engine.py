@@ -58,7 +58,6 @@ def total(result, line):
     return sum(year[line] for year in result.years)
 
 
-@pytest.mark.skipif(not REAL_RULES.exists(), reason="tax_rules.json not yet added")
 def test_sample_matches_newsletter():
     with open(REAL_RULES, encoding="utf-8") as handle:
         rules = json.load(handle)

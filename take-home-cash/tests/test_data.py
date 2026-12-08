@@ -2,9 +2,12 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skill" / "data"
 SAAS_COMPS = ROOT.parent / "saas-valuation-metrics" / "skill" / "data" / "comps.json"
+RESEARCH = Path(r"C:\Users\khale\Projects\exit-engineering-specs\research\tax_defaults.json")
 DENYLIST = Path(r"C:\Users\khale\Projects\exit-engineering-specs\denylist.txt")
 
 # comps.json must stay a byte copy, so it cannot hold a "checked" key.
@@ -74,3 +77,118 @@ def test_no_denylist_names():
         text = (path.name + "\n" + path.read_bytes().decode("utf-8", "ignore")).lower()
         for name, pat in zip(names, patterns):
             assert not pat.search(text), (str(path), name)
+
+
+FILING_MAP = {"single": "single", "mfj": "married_filing_jointly", "hoh": "head_of_household"}
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _research():
+    if not RESEARCH.exists():
+        pytest.skip("research file not on this machine")
+    return json.loads(RESEARCH.read_text(encoding="utf-8"))
+
+
+def _brackets_ascend(brackets):
+    assert brackets and brackets[0][0] == 0
+    bounds = [bound for bound, _ in brackets]
+    assert bounds == sorted(set(bounds))
+    assert all(0 <= rate <= 1 for _, rate in brackets)
+
+
+def test_tax_rules_shape(rules):
+    assert rules["tax_year"] == 2026
+    for status in ("single", "mfj", "hoh"):
+        _brackets_ascend(rules["federal"]["ordinary"][status])
+        _brackets_ascend(rules["federal"]["capital_gain"][status])
+        assert rules["federal"]["niit"]["threshold"][status] > 0
+    for block in (rules["federal"], rules["qsbs"]):
+        assert DATE.fullmatch(block["checked"]) and block["source_url"]
+    states = rules["states"]
+    assert len(states) == 51
+    assert "DC" in states
+    for code, row in states.items():
+        assert row["source_url"], code
+        assert DATE.fullmatch(row["checked"]), code
+        assert row["tax_year"] in (2025, 2026), code
+        for key in ("rate", "corporate_rate", "cg_only_rate", "surtax_rate"):
+            assert row[key] is None or 0 <= row[key] <= 0.2, (code, key)
+        assert 0 <= row["cg_share"] <= 1, code
+        assert row["surtax_base"] in {"income", "capital_gains"}, code
+        assert isinstance(row["qsbs_conforms"], bool), code
+        assert row["surtax_threshold"] is not None and row["cg_only_exemption"] is not None
+        assert "\u2014" not in row["note"], code
+
+
+def test_federal_values_match_research(rules):
+    research = _research()["federal"]
+    fed = rules["federal"]
+    for status, long_name in FILING_MAP.items():
+        want_ord = [[b["over"], b["rate"]] for b in research["ordinary_brackets"]["value"][long_name]]
+        assert fed["ordinary"][status] == want_ord
+        cg = research["ltcg_thresholds"]["value"][long_name]
+        assert fed["capital_gain"][status] == [
+            [0, 0.0], [cg["zero_rate_max"], 0.15], [cg["fifteen_rate_max"], 0.20]
+        ]
+        assert fed["niit"]["threshold"][status] == research["niit"]["thresholds"]["value"][long_name]
+    assert fed["niit"]["rate"] == research["niit"]["rate"]["value"]
+    assert fed["corporate_rate"] == research["corporate_rate"]["value"]
+    assert fed["rate_28"] == research["collectibles_and_1202_rate"]["value"]
+
+
+def test_qsbs_windows_match_research(rules):
+    research = _research()["qsbs"]
+    windows = rules["qsbs"]["windows"]
+    new = windows[-1]
+    assert new["acquired_from"] == "2025-07-05" and new["acquired_to"] is None
+    after = research["acquired_after_2025_07_04"]
+    want = [[r["years_held_min"], r["exclusion_pct"]] for r in after["exclusion_by_years_held"]["value"]]
+    assert new["schedule"] == want
+    assert new["dollar_cap"] == after["per_issuer_cap"]["dollar_cap"]
+    assert new["gross_assets_cap"] == after["gross_assets_limit"]["value"]
+    old = research["acquired_before_2025_07_05"]
+    full = [w for w in windows if w["acquired_to"] == "2025-07-04"][0]
+    assert full["schedule"] == [[old["holding_period_years"]["value"], 1.0]]
+    assert full["dollar_cap"] == old["per_issuer_cap"]["dollar_cap"]
+    assert full["gross_assets_cap"] == old["gross_assets_limit"]["value"]
+
+
+def test_state_values_match_research(rules):
+    research = _research()["states"]
+    assert set(research) == set(rules["states"])
+    for code, src in research.items():
+        row = rules["states"][code]
+        assert row["tax_year"] == src["tax_year"], code
+        assert row["rate"] == src["top_individual_rate"], code
+        corp = src["top_corporate_rate"]
+        assert row["corporate_rate"] == (0 if corp is None else corp), code
+        ltcg = src["long_term_capital_gain_rate"]
+        if ltcg is not None and code != "WA":
+            assert row["cg_share"] == pytest.approx(ltcg / src["top_individual_rate"], abs=1e-6), code
+        else:
+            assert row["cg_share"] == 1.0, code
+        assert row["source_url"] == src["source_url"] and row["checked"] == src["checked"]
+
+
+def test_state_special_cases(rules):
+    states = rules["states"]
+    wa = states["WA"]
+    assert (wa["rate"], wa["cg_only_rate"], wa["cg_only_exemption"]) == (0, 0.07, 290000)
+    assert (wa["surtax_rate"], wa["surtax_threshold"], wa["surtax_base"]) == (0.029, 1000000, "capital_gains")
+    ma = states["MA"]
+    assert (ma["surtax_rate"], ma["surtax_threshold"], ma["surtax_base"]) == (0.04, 1000000, "income")
+    assert "Statute base" in ma["note"]
+    for code in ("NV", "TX", "WA", "OH"):
+        assert states[code]["corporate_rate"] == 0
+        assert "Gross receipts and margin taxes are not modeled." in states[code]["note"]
+    for code in ("AK", "FL", "NH", "NV", "SD", "TN", "TX", "WY"):
+        assert states[code]["qsbs_conforms"] is True
+        assert "No state tax on the gain." in states[code]["note"]
+    for code in ("AL", "GA", "HI", "ME", "RI", "MN", "MA"):
+        assert states[code]["qsbs_conforms"] is False
+
+
+def test_sample_bracket_assumption(rules):
+    mfj_cg = rules["federal"]["capital_gain"]["mfj"]
+    assert mfj_cg[-1][1] == 0.20
+    assert mfj_cg[-1][0] < 800000
