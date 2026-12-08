@@ -51,8 +51,10 @@ FLAG_C_CORP_ASSET = (
     "and the owner pays tax again on the payout (two levels of tax)."
 )
 FLAG_QSBS = "QSBS applied: part of the gain has no federal tax. Confirm that the stock qualifies."
-FLAG_OVERRIDE = "Owner rate override used: an owner rate replaces the estimate for that tax."
 TAX_LABEL = "Estimate. Confirm with a tax advisor."
+FLAG_OVERRIDE = (
+    "Owner rate override used: an owner rate replaces the estimate for that tax. " + TAX_LABEL
+)
 FLAG_OVERRIDE_NIIT = (
     "Owner capital gain rate used: the tool adds no net investment income tax. "
     "Include the 3.8% net investment income tax in your rate when it applies. " + TAX_LABEL

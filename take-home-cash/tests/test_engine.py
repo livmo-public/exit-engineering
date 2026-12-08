@@ -444,6 +444,15 @@ def test_override_niit_flag(formation, participates, shown):
     assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
 
 
+def test_override_flag_carries_the_tax_label():
+    """P-4a: the owner rate override flag ends with the tax label."""
+    assert engine.FLAG_OVERRIDE.endswith(" " + engine.TAX_LABEL)
+    facts = plain_facts(state="TX")
+    facts["overrides"]["state_rate"] = 0.05
+    flags = engine.evaluate(cash_offer(1000000), facts, _real_rules()).flags
+    assert engine.FLAG_OVERRIDE in flags
+
+
 def test_no_override_niit_flag_outside_the_us():
     facts, offer = canada_c_corp()
     assert engine.FLAG_OVERRIDE_NIIT not in engine.evaluate(offer, facts, _real_rules()).flags
