@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -7,12 +8,24 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skill" / "data"
 SAAS_COMPS = ROOT.parent / "saas-valuation-metrics" / "skill" / "data" / "comps.json"
-RESEARCH = Path(r"C:\Users\khale\Projects\exit-engineering-specs\research\tax_defaults.json")
-DENYLIST = Path(r"C:\Users\khale\Projects\exit-engineering-specs\denylist.txt")
+# Files outside the repository. Set the environment variables to run the tests that read them.
+RESEARCH_ENV = "TAKE_HOME_CASH_RESEARCH"  # the folder that holds tax_defaults.json
+DENYLIST_ENV = "TAKE_HOME_CASH_DENYLIST"  # the path of denylist.txt
 
 # comps.json must stay a byte copy, so it cannot hold a "checked" key.
 # Its top-level "source" satisfies the source rule; the "checked" rule skips it.
 CHECKED_EXEMPT = {"comps.json"}
+
+
+def _outside_file(env: str, name: str = "") -> Path:
+    """The file named by an environment variable. Skip the test when it is not set or absent."""
+    value = os.environ.get(env)
+    if not value:
+        pytest.skip(f"{env} is not set. Set it to run this test.")
+    path = Path(value) / name if name else Path(value)
+    if not path.is_file():
+        pytest.skip(f"{env} points to {path}, and that file does not exist.")
+    return path
 
 
 def _data_files():
@@ -76,11 +89,10 @@ def test_every_default_has_source():
 
 
 def test_no_denylist_names():
-    if not DENYLIST.exists():
-        return
+    denylist = _outside_file(DENYLIST_ENV)
     names = [
         line.strip().lower()
-        for line in DENYLIST.read_text(encoding="utf-8").splitlines()
+        for line in denylist.read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
     patterns = [re.compile(r"\b" + re.escape(n) + r"\b") for n in names]
@@ -115,9 +127,8 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def _research():
-    if not RESEARCH.exists():
-        pytest.skip("research file not on this machine")
-    return json.loads(RESEARCH.read_text(encoding="utf-8"))
+    path = _outside_file(RESEARCH_ENV, "tax_defaults.json")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _brackets_ascend(brackets):
