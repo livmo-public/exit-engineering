@@ -47,12 +47,8 @@ def test_sample_rebuild_is_byte_stable(rebuilt):
     out, written = rebuilt
     assert sorted(path.name for path in written) == sorted(INPUT_FILES + (WORKBOOK,))
     for name in INPUT_FILES:
-        # offer.md is not in .gitattributes, so a Windows checkout can turn its LF into CRLF.
-        # The csv and json files are `-text`, so their bytes stay as written.
-        committed_bytes = (SAMPLE / name).read_bytes()
-        if name == "offer.md":
-            committed_bytes = committed_bytes.replace(b"\r\n", b"\n")
-        assert (out / name).read_bytes() == committed_bytes, name
+        # .gitattributes marks the sample csv, json, and md files -text, so their bytes stay as written.
+        assert (out / name).read_bytes() == (SAMPLE / name).read_bytes(), name
     committed, fresh = _model_values(SAMPLE / WORKBOOK), _model_values(out / WORKBOOK)
     assert committed, "the committed workbook has Model cells"
     assert fresh == committed
@@ -113,4 +109,14 @@ def test_offer_letter_has_the_newsletter_terms():
     for term in ("$5,000,000", "$3,500,000", "$500,000", "$1,000,000", "$600,000", "12 months"):
         assert term in text, term
     assert "Sample Co." in text
-    assert "\r" not in text and "—" not in text
+    assert b"\r" not in (SAMPLE / "offer.md").read_bytes()
+    assert "—" not in text
+
+
+def test_sample_ordinary_part_is_the_depreciation(state):
+    """I2: the sample sets ordinary_part from its balance sheet depreciation."""
+    bs = estimates.read_rows(SAMPLE / "bs.csv")
+    latest = max(row["period"] for row in bs)
+    depreciation = estimates.balances(bs, latest)["accumulated_depreciation"]
+    assert state["offers"][0]["ordinary_part"] == depreciation == 40000
+    assert state["offers"][0]["corp_asset_basis"] == 0

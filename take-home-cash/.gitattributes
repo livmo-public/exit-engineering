@@ -1,3 +1,4 @@
 *.xlsx -text
 examples/**/*.csv -text
 examples/**/*.json -text
+examples/**/*.md -text
