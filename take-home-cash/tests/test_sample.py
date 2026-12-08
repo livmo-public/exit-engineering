@@ -47,7 +47,12 @@ def test_sample_rebuild_is_byte_stable(rebuilt):
     out, written = rebuilt
     assert sorted(path.name for path in written) == sorted(INPUT_FILES + (WORKBOOK,))
     for name in INPUT_FILES:
-        assert (out / name).read_bytes() == (SAMPLE / name).read_bytes(), name
+        # offer.md is not in .gitattributes, so a Windows checkout can turn its LF into CRLF.
+        # The csv and json files are `-text`, so their bytes stay as written.
+        committed_bytes = (SAMPLE / name).read_bytes()
+        if name == "offer.md":
+            committed_bytes = committed_bytes.replace(b"\r\n", b"\n")
+        assert (out / name).read_bytes() == committed_bytes, name
     committed, fresh = _model_values(SAMPLE / WORKBOOK), _model_values(out / WORKBOOK)
     assert committed, "the committed workbook has Model cells"
     assert fresh == committed
