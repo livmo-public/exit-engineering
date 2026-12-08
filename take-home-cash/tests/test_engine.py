@@ -1,0 +1,302 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+import engine
+from deal import InputError
+
+FIXTURES = Path(__file__).parent / "fixtures"
+REAL_RULES = Path(__file__).parent.parent / "skill" / "data" / "tax_rules.json"
+CENTS = 0.01
+
+
+def approx(value):
+    return pytest.approx(value, abs=CENTS)
+
+
+def load_sample():
+    """Return (facts, offer, business) from the sample state file."""
+    with open(FIXTURES / "sample_state.json", encoding="utf-8") as handle:
+        state = json.load(handle)
+    return state["facts"], state["offers"][0], state["business"]
+
+
+def simple_sample():
+    """The sample with state AA and fixed owner rates: 20% federal capital gain, 5% state."""
+    facts, offer, business = load_sample()
+    facts["state"] = "AA"
+    facts["overrides"]["federal_cg_rate"] = 0.20
+    facts["overrides"]["state_rate"] = 0.05
+    return facts, offer, business
+
+
+def plain_facts(**changes):
+    """S corp owner in state AA with no overrides and no other income."""
+    facts, _, _ = load_sample()
+    facts["state"] = "AA"
+    facts["other_income"] = 0
+    facts["overrides"] = {"federal_cg_rate": None, "state_rate": None, "ordinary_rate": None}
+    facts.update(changes)
+    return facts
+
+
+def cash_offer(amount, **changes):
+    """An all-cash offer with no adjustments and no costs."""
+    _, offer, _ = load_sample()
+    offer.update({
+        "price": amount, "cash_at_close": amount, "holdback_amount": 0, "earnout_max": 0,
+        "earnout_years": 0, "wc_peg": 0, "wc_actual": 0, "dr_balance": 0, "dr_treatment": "none",
+        "fee_rate": 0, "legal": 0, "accounting": 0,
+    })
+    offer.update(changes)
+    return offer
+
+
+def total(result, line):
+    return sum(year[line] for year in result.years)
+
+
+@pytest.mark.skipif(not REAL_RULES.exists(), reason="tax_rules.json not yet added")
+def test_sample_matches_newsletter():
+    with open(REAL_RULES, encoding="utf-8") as handle:
+        rules = json.load(handle)
+    facts, offer, _ = load_sample()
+    result = engine.evaluate(offer, facts, rules)
+    assert result.closing_cash == approx(2300000)
+    assert result.years[0]["fees"] == approx(300000)
+    assert result.years[0]["tax"] == approx(600000)
+    results = engine.cases(offer, facts, rules)
+    assert results["worst"].total_cash == approx(2300000)
+    assert results["likely"].total_cash == approx(3012500)
+    assert results["best"].total_cash == approx(3368750)
+
+
+def test_sample_math_with_simple_rules(simple_rules):
+    facts, offer, _ = simple_sample()
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert result.closing_cash == approx(2300000)
+    assert result.years[0]["fees"] == approx(300000)
+    assert result.years[0]["gain"] == approx(2400000)
+    assert result.years[0]["tax"] == approx(600000)
+    results = engine.cases(offer, facts, simple_rules)
+    assert set(results) == {"worst", "likely", "best"}
+    assert results["worst"].total_cash == approx(2300000)
+    assert results["likely"].total_cash == approx(3012500)
+    assert results["best"].total_cash == approx(3368750)
+
+
+def test_years_carry_every_line(simple_rules):
+    facts, offer, _ = simple_sample()
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert len(result.years) == 6
+    for year in result.years:
+        assert tuple(year) == engine.YEAR_LINES
+    assert result.total_tax == approx(total(result, "tax"))
+    assert result.total_fees == approx(total(result, "fees"))
+    assert result.total_cash == approx(total(result, "cash"))
+
+
+def test_basis_carries_forward(simple_rules):
+    facts, offer, _ = simple_sample()
+    base = engine.evaluate(offer, facts, simple_rules, case="best")
+    facts["basis"] = 4000000
+    result = engine.evaluate(offer, facts, simple_rules, case="best")
+    assert result.years[0]["owner_sale"] == approx(2900000)
+    assert result.years[0]["gain"] == approx(0)
+    assert base.years[1]["gain"] == approx(1425000)
+    assert base.years[1]["gain"] - result.years[1]["gain"] == approx(1100000)
+
+
+def test_no_negative_tax(simple_rules):
+    facts, offer, _ = simple_sample()
+    offer["debt_payoff"] = 4000000
+    result = engine.evaluate(offer, facts, simple_rules, case="best")
+    assert result.years[0]["proceeds"] == approx(-800000)
+    for year in result.years:
+        for line in ("tax", "fed_ord", "fed_cg", "niit", "state", "gain"):
+            assert year[line] >= 0
+    # The negative year 0 uses no basis, so all 500,000 of basis reduces year 1.
+    assert result.years[1]["gain"] == approx(1425000 - 500000)
+
+
+def test_c_corp_asset_double_tax(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["formation"] = "c_corp"
+    facts["sale_type"] = "asset"
+    asset = engine.evaluate(offer, facts, simple_rules)
+    facts["sale_type"] = "stock"
+    stock = engine.evaluate(offer, facts, simple_rules)
+    # Corporate rate 21% federal plus 5% for state AA on a 2,900,000 corporate gain.
+    assert asset.years[0]["corp_tax"] == approx(2900000 * 0.26)
+    assert asset.years[0]["corp_tax"] > 0
+    assert asset.total_cash < stock.total_cash
+    assert any("two levels of tax" in flag for flag in asset.flags)
+
+
+def test_c_corp_asset_needs_state_corporate_rate(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["state"] = "CC"
+    engine.evaluate(offer, facts, simple_rules)
+    facts["formation"] = "c_corp"
+    facts["sale_type"] = "asset"
+    with pytest.raises(InputError, match="CC"):
+        engine.evaluate(offer, facts, simple_rules)
+
+
+def test_qsbs_cap(simple_rules):
+    facts = plain_facts(formation="c_corp", basis=100000)
+    facts["qsbs"] = {"original_issuance": True, "gross_assets_ok": True, "qualified_business": True}
+    offer = cash_offer(12100000)
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert total(result, "gain") == approx(12000000)
+    assert total(result, "excl") == approx(10000000)
+    assert total(result, "normal") == approx(2000000)
+    assert total(result, "rate28") == approx(0)
+    assert any("QSBS" in flag for flag in result.flags)
+
+
+def test_dr_counted_once(simple_rules):
+    facts, offer, _ = simple_sample()
+    expected = {"debt": -300000, "working_capital": -100000, "none": -100000}
+    for treatment, adj in expected.items():
+        changed = dict(offer, dr_treatment=treatment)
+        result = engine.evaluate(changed, facts, simple_rules)
+        assert result.years[0]["adj"] == approx(adj)
+        assert all(year["adj"] == 0 for year in result.years[1:])
+    base = engine.evaluate(offer, facts, simple_rules)
+    new_offer, new_facts = engine.apply_term("dr_not_debt", offer, facts)
+    term = engine.evaluate(new_offer, new_facts, simple_rules)
+    assert term.years[0]["proceeds"] - base.years[0]["proceeds"] == approx(200000)
+
+
+def test_term_effects_sorted_and_sample_dr(simple_rules):
+    facts, offer, _ = simple_sample()
+    effects = engine.term_effects(offer, facts, simple_rules)
+    totals = [effect.total_delta for effect in effects]
+    assert totals == sorted(totals, reverse=True)
+    ids = {effect.id for effect in effects}
+    assert ids == {
+        "stock_to_asset", "holdback_half", "earnout_half_to_cash", "dr_not_debt",
+        "peg_to_actual", "fee_cash_only",
+    }
+    by_id = {effect.id: effect for effect in effects}
+    assert by_id["dr_not_debt"].closing_delta == approx(150000)
+    assert by_id["peg_to_actual"].closing_delta == approx(75000)
+    assert by_id["fee_cash_only"].total_delta == approx(37500)
+    base = engine.evaluate(offer, facts, simple_rules)
+    new_offer, new_facts = engine.apply_term("peg_to_actual", offer, facts)
+    term = engine.evaluate(new_offer, new_facts, simple_rules)
+    assert term.years[0]["proceeds"] - base.years[0]["proceeds"] == approx(100000)
+
+
+def test_apply_term_does_not_change_inputs():
+    facts, offer, _ = simple_sample()
+    facts["formation"] = "c_corp"
+    facts_before, offer_before = copy.deepcopy(facts), copy.deepcopy(offer)
+    for term_id, _ in engine.TERM_CHANGES:
+        new_offer, new_facts = engine.apply_term(term_id, offer, facts)
+        assert new_offer["price"] == offer["price"]
+    assert facts == facts_before
+    assert offer == offer_before
+    _, qsbs_facts = engine.apply_term("qsbs_met", offer, facts)
+    assert all(qsbs_facts["qsbs"].values())
+    assert not any(facts["qsbs"].values())
+    with pytest.raises(InputError):
+        engine.apply_term("no_such_term", offer, facts)
+
+
+def test_qsbs_term_only_for_c_corp_stock(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["formation"] = "c_corp"
+    ids = {effect.id for effect in engine.term_effects(offer, facts, simple_rules)}
+    assert "qsbs_met" in ids
+    facts["sale_type"] = "asset"
+    ids = {effect.id for effect in engine.term_effects(offer, facts, simple_rules)}
+    assert "qsbs_met" not in ids
+    assert "asset_to_stock" in ids
+    assert "stock_to_asset" not in ids
+
+
+def test_rollover_and_cash_kept_outside_totals(simple_rules):
+    facts, offer, _ = simple_sample()
+    base = engine.evaluate(offer, facts, simple_rules)
+    changed = dict(offer, price=5500000, rollover_value=500000, cash_kept=100000)
+    result = engine.evaluate(changed, facts, simple_rules)
+    assert result.closing_cash == approx(base.closing_cash)
+    assert result.total_cash == approx(base.total_cash)
+    assert result.rollover_value == approx(500000)
+    assert result.cash_kept == approx(100000)
+    assert any("Rollover" in flag for flag in result.flags)
+
+
+def test_note_interest_and_holdback_year(simple_rules):
+    facts = plain_facts(ownership_pct=0.5, basis=0)
+    offer = cash_offer(
+        2500000, cash_at_close=1000000, note_amount=1000000, note_years=2, note_rate=0.1,
+        holdback_amount=500000, holdback_months=18, note_after_bank=True,
+    )
+    result = engine.evaluate(offer, facts, simple_rules, case="best")
+    assert [year["interest"] for year in result.years] == [
+        approx(0), approx(100000), approx(50000), approx(0), approx(0), approx(0)]
+    assert result.years[1]["ordinary"] == approx(50000)
+    assert result.years[1]["gross"] == approx(500000)
+    assert result.years[2]["gross"] == approx(1000000)
+    assert result.years[0]["owner_sale"] == approx(500000)
+    assert any("after the bank loan" in flag for flag in result.flags)
+
+
+def test_part_owner_sample(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["ownership_pct"] = 0.5
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert result.years[0]["fees"] == approx(300000)
+    assert result.years[0]["owner_sale"] == approx(1450000)
+    assert result.years[0]["gain"] == approx(950000)
+    assert result.closing_cash == approx(1450000 - 0.25 * 950000)
+
+
+def test_flags(simple_rules):
+    facts, offer, _ = simple_sample()
+    facts["c_to_s_recent"] = True
+    result = engine.evaluate(offer, facts, simple_rules)
+    assert any("C to S" in flag for flag in result.flags)
+    assert any("Owner rate" in flag for flag in result.flags)
+    plain = engine.evaluate(offer, plain_facts(), simple_rules)
+    assert plain.flags == ()
+
+
+def test_keep_number_pass_through(simple_rules):
+    facts = plain_facts()
+    _, offer, _ = load_sample()
+    business = {"is_saas": True, "ttm_revenue": 400000, "ttm_ebitda": 100000,
+                "growth_rate": 0.0, "include_exit_value": False}
+    keep = engine.keep_number(business, offer, facts, simple_rules)
+    assert len(keep.profit_after_tax) == 5
+    for value in keep.profit_after_tax:
+        assert value == approx(100000 - 10000 - 5000)
+    assert keep.total == approx(5 * 85000)
+    assert keep.exit_value_after_tax is None
+
+
+def test_keep_number_c_corp(simple_rules):
+    facts = plain_facts(formation="c_corp")
+    _, offer, _ = load_sample()
+    business = {"is_saas": True, "ttm_revenue": 400000, "ttm_ebitda": 100000,
+                "growth_rate": 0.0, "include_exit_value": False}
+    keep = engine.keep_number(business, offer, facts, simple_rules)
+    # 26% corporate tax, then a 74,000 dividend: 0% federal bracket, no NIIT, 5% state.
+    for value in keep.profit_after_tax:
+        assert value == approx(74000 - 3700)
+
+
+def test_keep_number_exit_value(simple_rules):
+    facts, offer, _ = simple_sample()
+    business = {"is_saas": True, "ttm_revenue": 4000000, "ttm_ebitda": 1000000,
+                "growth_rate": 0.0, "include_exit_value": True}
+    keep = engine.keep_number(business, offer, facts, simple_rules)
+    # 5x multiple on 1,000,000 gives 5,000,000; gain 4,500,000 at 25%.
+    assert keep.exit_value_after_tax == approx(5000000 - 0.25 * 4500000)
+    business["ttm_ebitda"] = 0
+    assert engine.keep_number(business, offer, facts, simple_rules).exit_value_after_tax is None
